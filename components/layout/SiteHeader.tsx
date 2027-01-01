@@ -1,15 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  ArrowUpRight,
+  Bird,
   ChevronDown,
+  Crown,
   Egg,
   Feather,
   House,
   Info,
   Layers,
+  MapPin,
   Menu,
   Phone,
   Scale,
@@ -19,6 +23,7 @@ import {
 import { Logo } from "@/components/shared/Logo";
 import { WhatsAppButton } from "@/components/shared/WhatsAppButton";
 import { Button } from "@/components/ui/button";
+import { regionHref, type RegionKind } from "@/components/layout/region-links";
 import { cn } from "@/lib/utils";
 import {
   getDictionary,
@@ -44,6 +49,14 @@ interface NavItem {
   exact?: boolean;
 }
 
+interface DesktopItem {
+  key: string;
+  label: string;
+  icon: LucideIcon;
+  href?: string;
+  kind?: RegionKind;
+}
+
 function persistLocalePreference(next: Locale): void {
   try {
     window.localStorage.setItem("pnk_locale", next);
@@ -62,6 +75,11 @@ export function SiteHeader({ locale, whatsappNumber, collections }: SiteHeaderPr
   const closeMenu = () => setOpenFor(null);
   const toggleMenu = () => setOpenFor((current) => (current === pathname ? null : pathname));
   const [scrolled, setScrolled] = useState(false);
+
+  // Desktop region dropdown (Hens / Roosters), tied to the pathname it was opened on.
+  const [openRegion, setOpenRegion] = useState<{ kind: RegionKind; path: string } | null>(null);
+  const activeRegion = openRegion && openRegion.path === pathname ? openRegion.kind : null;
+  const regionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -86,6 +104,24 @@ export function SiteHeader({ locale, whatsappNumber, collections }: SiteHeaderPr
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  useEffect(() => {
+    if (!activeRegion) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (regionRef.current && !regionRef.current.contains(event.target as Node)) {
+        setOpenRegion(null);
+      }
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpenRegion(null);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [activeRegion]);
+
   const nav: NavItem[] = [
     { key: "home", href: localePath(locale), label: dict.nav.home, icon: House, exact: true },
     { key: "collections", href: localePath(locale, "/collections"), label: dict.nav.collections, icon: Layers },
@@ -96,10 +132,14 @@ export function SiteHeader({ locale, whatsappNumber, collections }: SiteHeaderPr
     { key: "contact", href: localePath(locale, "/contact"), label: dict.nav.contact, icon: Phone },
   ];
 
-  // Desktop header keeps five icon links in the middle; Home is the logo and About lives in the footer/menu.
-  const desktopNav = nav.filter((item) =>
-    ["collections", "eggs", "chicks", "kgSale", "contact"].includes(item.key),
-  );
+  // Desktop header middle: KG Sale | పెట్ట | పుంజు | Eggs | Chicks (పుంజు in the centre).
+  const desktopNav: DesktopItem[] = [
+    { key: "kgSale", href: localePath(locale, "/kg-sale"), label: dict.nav.kgSale, icon: Scale },
+    { key: "hens", kind: "hens", label: dict.nav.hens, icon: Bird },
+    { key: "roosters", kind: "roosters", label: dict.nav.roosters, icon: Crown },
+    { key: "eggs", href: localePath(locale, "/eggs"), label: dict.nav.eggs, icon: Egg },
+    { key: "chicks", href: localePath(locale, "/chicks"), label: dict.nav.chicks, icon: Feather },
+  ];
 
   const isActive = (href: string, exact?: boolean) =>
     exact ? pathname === href : pathname === href || pathname.startsWith(href + "/");
@@ -118,71 +158,95 @@ export function SiteHeader({ locale, whatsappNumber, collections }: SiteHeaderPr
         <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <Logo locale={locale} />
 
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
-            {desktopNav.map((item) =>
-              item.key === "collections" ? (
-                <div key={item.href} className="group relative">
-                  <Link
-                    href={item.href}
-                    className={cn(
-                      "inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium transition-colors",
-                      isActive(item.href)
-                        ? "bg-green/8 text-green"
-                        : "text-ink/70 hover:bg-ink/[0.04] hover:text-ink",
-                    )}
-                  >
-                    <item.icon className="size-4" />
-                    {item.label}
-                    <ChevronDown className="size-3.5 transition-transform duration-300 group-hover:rotate-180" />
-                  </Link>
-                  <div className="invisible absolute left-0 top-full w-72 translate-y-2 pt-2 opacity-0 transition-all duration-300 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
-                    <div className="overflow-hidden rounded-2xl border border-ink/10 bg-cream p-2 shadow-lift">
-                      {collections.map((collection) => (
-                        <Link
-                          key={collection.id}
-                          href={localePath(locale, "/collections/" + collection.id)}
-                          className="flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-green/5"
-                        >
-                          <span>
-                            <span className="block text-sm font-semibold text-ink">
-                              {localized(collection.name, locale)}
-                            </span>
-                            <span className="mt-0.5 block text-[11px] text-ink/50">
-                              {localized(collection.region, locale)}
-                            </span>
-                          </span>
-                          <span className="size-1.5 rounded-full bg-gold" />
-                        </Link>
-                      ))}
-                      <Link
-                        href={item.href}
-                        className="mt-1 flex items-center justify-between rounded-xl bg-green/5 px-3 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-green transition-colors hover:bg-green/10"
+          <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Primary" ref={regionRef}>
+            {desktopNav.map((item) => {
+              if (item.kind) {
+                const kind = item.kind;
+                const isOpen = activeRegion === kind;
+                return (
+                  <div key={item.key} className="relative">
+                    <button
+                      type="button"
+                      aria-haspopup="menu"
+                      aria-expanded={isOpen}
+                      onClick={() =>
+                        setOpenRegion((current) =>
+                          current && current.kind === kind && current.path === pathname
+                            ? null
+                            : { kind, path: pathname },
+                        )
+                      }
+                      className={cn(
+                        "inline-flex items-center gap-1.5 rounded-full px-2.5 py-2 text-sm font-medium transition-colors xl:px-3",
+                        isOpen
+                          ? "bg-green/8 text-green"
+                          : "text-ink/70 hover:bg-ink/[0.04] hover:text-ink",
+                      )}
+                    >
+                      <item.icon className="size-4" />
+                      {item.label}
+                      <ChevronDown
+                        className={cn("size-3.5 transition-transform duration-300", isOpen && "rotate-180")}
+                      />
+                    </button>
+                    {isOpen && (
+                      <div
+                        role="menu"
+                        aria-label={item.label}
+                        className="animate-fade-up absolute left-1/2 top-full z-50 mt-2 w-64 -translate-x-1/2 rounded-2xl border border-ink/10 bg-cream p-2 shadow-lift"
                       >
-                        {dict.common.viewAll}
-                        <span aria-hidden="true">→</span>
-                      </Link>
-                    </div>
+                        <p className="px-3 pb-1.5 pt-1 text-[10px] font-bold uppercase tracking-[0.18em] text-ink/40">
+                          {dict.common.chooseRegion}
+                        </p>
+                        {collections.map((collection) => (
+                          <Link
+                            key={collection.id}
+                            role="menuitem"
+                            href={regionHref(locale, kind, collection.id)}
+                            onClick={() => setOpenRegion(null)}
+                            className="group/option flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-green/5"
+                          >
+                            <span className="flex min-w-0 items-center gap-2.5">
+                              <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-gold/15 text-gold">
+                                <MapPin className="size-4" />
+                              </span>
+                              <span className="min-w-0">
+                                <span className="block truncate text-sm font-semibold text-ink">
+                                  {localized(collection.name, locale)}
+                                </span>
+                                <span className="mt-0.5 block truncate text-[11px] text-ink/50">
+                                  {localized(collection.region, locale)}
+                                </span>
+                              </span>
+                            </span>
+                            <ArrowUpRight className="size-4 shrink-0 text-ink/30 transition-all duration-300 group-hover/option:translate-x-0.5 group-hover/option:-translate-y-0.5 group-hover/option:text-green" />
+                          </Link>
+                        ))}
+                      </div>
+                    )}
                   </div>
-                </div>
-              ) : (
+                );
+              }
+              const href = item.href || localePath(locale);
+              return (
                 <Link
-                  key={item.href}
-                  href={item.href}
+                  key={item.key}
+                  href={href}
                   className={cn(
-                    "relative inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium transition-colors",
-                    isActive(item.href, item.exact)
+                    "relative inline-flex items-center gap-1.5 rounded-full px-2.5 py-2 text-sm font-medium transition-colors xl:px-3",
+                    isActive(href)
                       ? "bg-green/8 text-green"
                       : "text-ink/70 hover:bg-ink/[0.04] hover:text-ink",
                   )}
                 >
                   <item.icon className="size-4" />
                   {item.label}
-                  {isActive(item.href, item.exact) && (
+                  {isActive(href) && (
                     <span className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-gold" />
                   )}
                 </Link>
-              ),
-            )}
+              );
+            })}
           </nav>
 
           <div className="flex items-center gap-2">

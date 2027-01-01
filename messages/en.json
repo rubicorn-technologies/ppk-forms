@@ -12,7 +12,9 @@
     "kgSale": "KG Sale",
     "about": "About Us",
     "contact": "Contact Us",
-    "admin": "Admin"
+    "admin": "Admin",
+    "hens": "Hens",
+    "roosters": "Roosters"
   },
   "common": {
     "explore": "Explore",
@@ -61,7 +63,8 @@
     "viewCollection": "View collection",
     "shopNow": "Shop now",
     "readMore": "Read more",
-    "noImage": "No image"
+    "noImage": "No image",
+    "chooseRegion": "Choose a region"
   },
   "units": {
     "days": "days",
@@ -156,7 +159,8 @@
     "exploreCollection": "Explore collection",
     "allBirds": "All birds",
     "allBirdsSubtitle": "Every native bird from both collections — filter by category or collection.",
-    "browseCollections": "Browse collections"
+    "browseCollections": "Browse collections",
+    "allRegions": "All regions"
   },
   "bird": {
     "eyebrow": "Bird details",
@@ -225,7 +229,8 @@
     "note": "Illustrative price only. Confirm the final price on WhatsApp.",
     "empty": "No KG sale listings yet",
     "emptyText": "Availability will be added soon.",
-    "enquireWithWeight": "Enquire with this weight"
+    "enquireWithWeight": "Enquire with this weight",
+    "minPrice": "Starting at"
   },
   "about": {
     "eyebrow": "About us",

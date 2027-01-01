@@ -69,7 +69,7 @@ export default async function LocaleLayout({
       <main className="min-h-[60vh]">{children}</main>
       <SiteFooter locale={locale} settings={settings} collections={publishedCollections} />
       <div className="h-[76px] lg:hidden" aria-hidden="true" />
-      <MobileBottomNav locale={locale} />
+      <MobileBottomNav locale={locale} collections={publishedCollections} />
       <WhatsAppFab
         locale={locale}
         whatsappNumber={settings.whatsappNumber}

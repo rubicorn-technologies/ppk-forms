@@ -11,7 +11,7 @@
     },
     "collectionId": "bhimavaram",
     "saleType": "live",
-    "pricePerKg": 600,
+    "pricePerKg": 700,
     "minimumWeightKg": 1,
     "images": [
       "/images/kg/live-chicken.svg"
@@ -35,7 +35,7 @@
     },
     "collectionId": "bhimavaram",
     "saleType": "dressed",
-    "pricePerKg": 750,
+    "pricePerKg": 800,
     "minimumWeightKg": 1,
     "images": [
       "/images/kg/dressed-chicken.svg"
@@ -59,7 +59,7 @@
     },
     "collectionId": "salem",
     "saleType": "live",
-    "pricePerKg": 680,
+    "pricePerKg": 750,
     "minimumWeightKg": 1.5,
     "images": [
       "/images/kg/aseel-live.svg"

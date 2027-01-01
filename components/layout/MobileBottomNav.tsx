@@ -1,71 +1,120 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { Egg, Feather, House, Layers, Phone, Scale, type LucideIcon } from "lucide-react";
+import { usePathname, useSearchParams } from "next/navigation";
+import {
+  ArrowRight,
+  Bird,
+  Crown,
+  Egg,
+  Feather,
+  House,
+  MapPin,
+  Scale,
+  X,
+  type LucideIcon,
+} from "lucide-react";
+import { regionHref, type RegionKind } from "@/components/layout/region-links";
 import { cn } from "@/lib/utils";
 import { getDictionary, localePath } from "@/lib/i18n/config";
-import type { Locale } from "@/types";
+import { localized } from "@/lib/i18n/format";
+import type { Collection, Locale } from "@/types";
 
 interface BottomItem {
   key: string;
-  href: string;
   label: string;
   icon: LucideIcon;
-  exact?: boolean;
+  href?: string;
+  kind?: RegionKind;
 }
 
 const SHORT_LABELS: Record<Locale, Record<string, string>> = {
   te: {
     home: "హోమ్",
-    collections: "సేకరణలు",
+    kgSale: "కిలో",
+    hens: "పెట్ట",
+    roosters: "పుంజు",
     eggs: "గుడ్లు",
     chicks: "పిల్లలు",
-    kgSale: "కిలో",
-    contact: "సంప్రదింపు",
   },
   en: {
     home: "Home",
-    collections: "Collections",
+    kgSale: "KG Sale",
+    hens: "Hens",
+    roosters: "Roosters",
     eggs: "Eggs",
     chicks: "Chicks",
-    kgSale: "KG Sale",
-    contact: "Contact",
   },
 };
 
-export function MobileBottomNav({ locale }: { locale: Locale }) {
+export function MobileBottomNav({ locale, collections }: { locale: Locale; collections: Collection[] }) {
   const dict = getDictionary(locale);
   const pathname = usePathname() || "/" + locale;
+  const searchParams = useSearchParams();
+  const search = searchParams.toString();
   const labels = SHORT_LABELS[locale];
 
+  // The region sheet is tied to the URL it was opened on, so navigating closes it.
+  const [sheet, setSheet] = useState<{ kind: RegionKind; key: string } | null>(null);
+  const activeSheet = sheet && sheet.key === pathname + "?" + search ? sheet.kind : null;
+  const closeSheet = () => setSheet(null);
+
+  useEffect(() => {
+    if (!activeSheet) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSheet(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [activeSheet]);
+
+  const homeHref = localePath(locale);
+  const collectionsHref = localePath(locale, "/collections");
+  const kgHref = localePath(locale, "/kg-sale");
+  const eggsHref = localePath(locale, "/eggs");
+  const chicksHref = localePath(locale, "/chicks");
+
+  const category = searchParams.get("category");
+  const isActive = (key: string) => {
+    if (key === "home") return pathname === homeHref;
+    if (key === "kgSale") return pathname === kgHref || pathname.startsWith(kgHref + "/");
+    if (key === "eggs") return pathname === eggsHref || pathname.startsWith(eggsHref + "/");
+    if (key === "chicks") return pathname === chicksHref || pathname.startsWith(chicksHref + "/");
+    if (key === "hens") return pathname === collectionsHref && category === "female";
+    if (key === "roosters") {
+      return pathname.startsWith(collectionsHref + "/") || (pathname === collectionsHref && category === "male");
+    }
+    return false;
+  };
+
   const items: BottomItem[] = [
-    { key: "home", href: localePath(locale), label: labels.home, icon: House, exact: true },
-    { key: "collections", href: localePath(locale, "/collections"), label: labels.collections, icon: Layers },
-    { key: "eggs", href: localePath(locale, "/eggs"), label: labels.eggs, icon: Egg },
-    { key: "chicks", href: localePath(locale, "/chicks"), label: labels.chicks, icon: Feather },
-    { key: "kgSale", href: localePath(locale, "/kg-sale"), label: labels.kgSale, icon: Scale },
-    { key: "contact", href: localePath(locale, "/contact"), label: labels.contact, icon: Phone },
+    { key: "home", label: labels.home, icon: House, href: homeHref },
+    { key: "kgSale", label: labels.kgSale, icon: Scale, href: kgHref },
+    { key: "hens", label: labels.hens, icon: Bird, kind: "hens" },
+    { key: "roosters", label: labels.roosters, icon: Crown, kind: "roosters" },
+    { key: "eggs", label: labels.eggs, icon: Egg, href: eggsHref },
+    { key: "chicks", label: labels.chicks, icon: Feather, href: chicksHref },
   ];
 
-  const isActive = (href: string, exact?: boolean) =>
-    exact ? pathname === href : pathname === href || pathname.startsWith(href + "/");
+  const sheetTitle = activeSheet === "roosters" ? dict.nav.roosters : dict.nav.hens;
 
   return (
-    <nav
-      aria-label={dict.common.menu}
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-ink/10 bg-cream/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-14px_36px_-26px_rgba(27,26,20,0.55)] backdrop-blur-xl lg:hidden"
-    >
-      <ul className="mx-auto grid max-w-lg grid-cols-6 px-1.5">
-        {items.map((item) => {
-          const active = isActive(item.href, item.exact);
-          return (
-            <li key={item.key}>
-              <Link
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                className="group flex flex-col items-center gap-1 px-0.5 py-2.5 transition-transform duration-200 active:scale-95"
-              >
+    <>
+      <nav
+        aria-label="Mobile bottom"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-ink/10 bg-cream/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-14px_36px_-26px_rgba(27,26,20,0.55)] backdrop-blur-xl lg:hidden"
+      >
+        <ul className="mx-auto grid max-w-lg grid-cols-6 px-1.5">
+          {items.map((item) => {
+            const active = isActive(item.key) || (item.kind && activeSheet === item.kind);
+            const inner = (
+              <>
                 <span
                   className={cn(
                     "grid h-8 w-12 place-items-center rounded-full transition-all duration-300",
@@ -84,11 +133,102 @@ export function MobileBottomNav({ locale }: { locale: Locale }) {
                 >
                   {item.label}
                 </span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-    </nav>
+              </>
+            );
+            const className =
+              "group flex w-full flex-col items-center gap-1 px-0.5 py-2.5 transition-transform duration-200 active:scale-95";
+            return (
+              <li key={item.key}>
+                {item.kind ? (
+                  <button
+                    type="button"
+                    aria-haspopup="dialog"
+                    aria-expanded={activeSheet === item.kind}
+                    onClick={() =>
+                      setSheet((current) =>
+                        current && current.kind === item.kind && current.key === pathname + "?" + search
+                          ? null
+                          : { kind: item.kind as RegionKind, key: pathname + "?" + search },
+                      )
+                    }
+                    className={className}
+                  >
+                    {inner}
+                  </button>
+                ) : (
+                  <Link
+                    href={item.href || homeHref}
+                    aria-current={active ? "page" : undefined}
+                    className={className}
+                  >
+                    {inner}
+                  </Link>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+
+      {activeSheet && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={sheetTitle}
+          className="fixed inset-0 z-50 lg:hidden"
+        >
+          <button
+            type="button"
+            aria-label={dict.common.close}
+            onClick={closeSheet}
+            className="animate-fade-in absolute inset-0 bg-ink/45 backdrop-blur-sm"
+          />
+          <div className="animate-fade-up absolute inset-x-0 bottom-0 rounded-t-[2rem] border-t border-ink/10 bg-cream px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-3 shadow-lift">
+            <div className="mx-auto h-1.5 w-10 rounded-full bg-ink/15" />
+            <div className="mt-4 flex items-start justify-between gap-3">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gold">
+                  {dict.common.chooseRegion}
+                </p>
+                <h2 className="mt-1 font-display text-2xl font-semibold tracking-tight text-ink">{sheetTitle}</h2>
+              </div>
+              <button
+                type="button"
+                onClick={closeSheet}
+                aria-label={dict.common.close}
+                className="grid size-9 shrink-0 place-items-center rounded-full border border-ink/10 text-ink/60 transition hover:border-ink/25 hover:text-ink"
+              >
+                <X className="size-4" />
+              </button>
+            </div>
+            <div className="mt-4 grid gap-2.5">
+              {collections.map((collection) => (
+                <Link
+                  key={collection.id}
+                  href={regionHref(locale, activeSheet, collection.id)}
+                  onClick={closeSheet}
+                  className="flex items-center justify-between gap-3 rounded-2xl border border-ink/10 bg-cream px-4 py-3.5 transition-all duration-200 hover:border-gold/50 active:scale-[0.98]"
+                >
+                  <span className="flex min-w-0 items-center gap-3">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-green/8 text-green">
+                      <MapPin className="size-4" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block truncate text-sm font-semibold text-ink">
+                        {localized(collection.name, locale)}
+                      </span>
+                      <span className="mt-0.5 block truncate text-xs text-ink/50">
+                        {localized(collection.region, locale)}
+                      </span>
+                    </span>
+                  </span>
+                  <ArrowRight className="size-4 shrink-0 text-gold" />
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }

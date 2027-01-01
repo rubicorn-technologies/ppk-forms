@@ -12,7 +12,7 @@ import { Reveal } from "@/components/shared/Reveal";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { WhatsAppButton } from "@/components/shared/WhatsAppButton";
 import { getPublicCatalogue } from "@/lib/catalogue/service";
-import { collectionBirds } from "@/lib/catalogue/queries";
+import { collectionBirds, filterBirds } from "@/lib/catalogue/queries";
 import { getDictionary, isLocale, localePath } from "@/lib/i18n/config";
 import { localized } from "@/lib/i18n/format";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -25,17 +25,22 @@ export default async function CollectionsPage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ category?: string }>;
+  searchParams: Promise<{ category?: string; collection?: string }>;
 }) {
   const { locale: raw } = await params;
   if (!isLocale(raw)) notFound();
   const locale = raw as Locale;
   const dict = getDictionary(locale);
-  const { category: rawCategory } = await searchParams;
+  const { category: rawCategory, collection: rawCollection } = await searchParams;
   const { collections, birds, settings } = await getPublicCatalogue();
 
   const activeCategory =
     rawCategory && (CATEGORIES as readonly string[]).includes(rawCategory) ? rawCategory : "all";
+  const activeCollection = collections.some((item) => item.id === rawCollection)
+    ? (rawCollection as string)
+    : "all";
+  const scopedBirds =
+    activeCollection === "all" ? birds : birds.filter((bird) => bird.collectionId === activeCollection);
 
   const categories = [
     { id: "male", label: dict.collections.male, desc: dict.collections.maleDesc },
@@ -52,22 +57,58 @@ export default async function CollectionsPage({
   const sortedBirds = [...birds].sort(
     (a, b) => Number(b.featured) - Number(a.featured) || b.createdAt.localeCompare(a.createdAt),
   );
-  const filteredBirds =
-    activeCategory === "all" ? sortedBirds : sortedBirds.filter((bird) => bird.category === activeCategory);
+  const filteredBirds = filterBirds(sortedBirds, {
+    collectionId: activeCollection === "all" ? undefined : activeCollection,
+    category: activeCategory,
+  });
 
   const collectionName = (id: string) => {
     const collection = collections.find((item) => item.id === id);
     return collection ? localized(collection.name, locale) : "";
   };
+  const activeCollectionName = activeCollection === "all" ? "" : collectionName(activeCollection);
+  const showOverview = activeCategory === "all" && activeCollection === "all";
 
   const base = localePath(locale, "/collections");
+  const categoryHref = (categoryId: string | null) => {
+    const params = new URLSearchParams();
+    if (categoryId) params.set("category", categoryId);
+    if (activeCollection !== "all") params.set("collection", activeCollection);
+    const qs = params.toString();
+    return base + (qs ? "?" + qs : "");
+  };
+  const regionHref = (collectionId: string | null) => {
+    const params = new URLSearchParams();
+    if (activeCategory !== "all") params.set("category", activeCategory);
+    if (collectionId) params.set("collection", collectionId);
+    const qs = params.toString();
+    return base + (qs ? "?" + qs : "");
+  };
   const tabs = [
-    { href: base, label: dict.collections.allBirds, count: birds.length, active: activeCategory === "all" },
+    { href: categoryHref(null), label: dict.collections.allBirds, count: scopedBirds.length, active: activeCategory === "all" },
     ...categories.map((category) => ({
-      href: base + "?category=" + category.id,
+      href: categoryHref(category.id),
       label: category.label,
-      count: birds.filter((bird) => bird.category === category.id).length,
+      count: scopedBirds.filter((bird) => bird.category === category.id).length,
       active: activeCategory === category.id,
+    })),
+  ];
+  const regionTabs = [
+    {
+      href: regionHref(null),
+      label: dict.collections.allRegions,
+      count: activeCategory === "all" ? birds.length : birds.filter((bird) => bird.category === activeCategory).length,
+      active: activeCollection === "all",
+    },
+    ...collections.map((collection) => ({
+      href: regionHref(collection.id),
+      label: localized(collection.name, locale),
+      count: birds.filter(
+        (bird) =>
+          (activeCategory === "all" || bird.category === activeCategory) &&
+          bird.collectionId === collection.id,
+      ).length,
+      active: activeCollection === collection.id,
     })),
   ];
 
@@ -95,7 +136,7 @@ export default async function CollectionsPage({
         </div>
       </section>
 
-      {activeCategory === "all" ? (
+      {showOverview ? (
         <>
           <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
             <div className="grid gap-8">
@@ -205,13 +246,23 @@ export default async function CollectionsPage({
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h2 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-                {activeMeta?.label}
+                {activeCategory === "all"
+                  ? activeCollectionName
+                  : (activeMeta?.label || "") + (activeCollectionName ? " · " + activeCollectionName : "")}
               </h2>
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink/60 sm:text-base">{activeMeta?.desc}</p>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink/60 sm:text-base">
+                {activeCategory === "all"
+                  ? localized(collections.find((item) => item.id === activeCollection)?.description, locale)
+                  : activeMeta?.desc}
+              </p>
             </div>
             <span className="text-xs text-ink/45">
               {filteredBirds.length} {dict.collections.birdsCount}
             </span>
+          </div>
+
+          <div className="mt-6">
+            <FilterTabs tabs={regionTabs} />
           </div>
 
           {filteredBirds.length > 0 ? (

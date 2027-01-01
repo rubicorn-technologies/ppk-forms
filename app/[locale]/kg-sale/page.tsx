@@ -7,8 +7,9 @@ import { EmptyState } from "@/components/shared/EmptyState";
 import { Reveal } from "@/components/shared/Reveal";
 import { WhatsAppButton } from "@/components/shared/WhatsAppButton";
 import { getPublicCatalogue } from "@/lib/catalogue/service";
+import { lowestPrice } from "@/lib/catalogue/queries";
 import { getDictionary, isLocale, localePath } from "@/lib/i18n/config";
-import { localized } from "@/lib/i18n/format";
+import { formatPrice, localized } from "@/lib/i18n/format";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import type { Locale } from "@/types";
 
@@ -36,6 +37,7 @@ export default async function KgSalePage({
       (activeSaleType === "all" || item.saleType === activeSaleType),
   );
   const generalHref = buildWhatsAppUrl(settings.whatsappNumber, dict.whatsapp.general);
+  const minPrice = lowestPrice(kg);
   const collectionName = (id: string) => {
     const collection = collections.find((item) => item.id === id);
     return collection ? localized(collection.name, locale) : "";
@@ -69,6 +71,12 @@ export default async function KgSalePage({
                 {dict.kg.title}
               </h1>
               <p className="mt-4 text-pretty text-base leading-relaxed text-ink/60">{dict.kg.subtitle}</p>
+              {minPrice !== null && (
+                <span className="mt-5 inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-4 py-2 text-xs font-semibold text-ink/75">
+                  <Scale className="size-3.5 text-gold" />
+                  {dict.kg.minPrice} {formatPrice(minPrice)} / {dict.common.perKg}
+                </span>
+              )}
             </div>
             <div className="hidden size-20 shrink-0 place-items-center rounded-3xl bg-gold/15 text-gold sm:grid">
               <Scale className="size-9" />
