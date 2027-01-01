@@ -585,7 +585,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                       </span>
                       <div>
                         <p className="text-sm font-semibold text-ink">{localized(settings.businessName, locale)}</p>
-                        <p className="text-[11px] text-ink/45">+{settings.whatsappNumber}</p>
+                        <p className="text-[11px] text-ink/45">{settings.phone}</p>
                       </div>
                       <span className="ml-auto size-2 rounded-full bg-teal" />
                     </div>

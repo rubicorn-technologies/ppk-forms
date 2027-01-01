@@ -117,7 +117,7 @@ export function SiteFooter({ locale, settings, collections }: SiteFooterProps) {
                   <WhatsAppIcon className="mt-0.5 size-4 shrink-0 text-gold" />
                   <span>
                     <span className="block font-medium text-cream">{dict.common.whatsapp}</span>
-                    <span className="text-xs text-cream/50">+{settings.whatsappNumber}</span>
+                    <span className="text-xs text-cream/50">{settings.phone}</span>
                   </span>
                 </a>
               </li>
@@ -149,8 +149,12 @@ export function SiteFooter({ locale, settings, collections }: SiteFooterProps) {
           <p>© {year} {localized(settings.businessName, locale)}. {dict.footer.rights}</p>
           <div className="flex items-center gap-5">
             <Link href="/admin/login" className="transition-colors hover:text-cream">{dict.footer.admin}</Link>
-            <span className="hidden sm:inline">·</span>
-            <span>{dict.brand.latin}</span>
+            {locale === "en" && (
+              <>
+                <span className="hidden sm:inline">·</span>
+                <span>{dict.brand.latin}</span>
+              </>
+            )}
           </div>
         </div>
       </div>

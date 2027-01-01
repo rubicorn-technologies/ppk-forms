@@ -21,7 +21,7 @@ export function ChickCard({ chick, locale, whatsappNumber, collectionName, prior
   const dict = getDictionary(locale);
   const href = localePath(locale, "/chicks/" + chick.id);
   const name = localized(chick.name, locale);
-  const secondary = locale === "te" ? chick.name.en : chick.name.te;
+  const secondary = locale === "te" ? "" : chick.name.te;
   const message = buildProductEnquiryMessage({ name, id: chick.id, locale, template: dict.whatsapp.product });
   const whatsappHref = buildWhatsAppUrl(whatsappNumber, message);
   const vaccination = localized(chick.vaccination, locale);
@@ -51,7 +51,7 @@ export function ChickCard({ chick, locale, whatsappNumber, collectionName, prior
             <h3 className="font-display text-xl font-semibold leading-snug tracking-tight text-ink">
               <Link href={href} className="transition-colors hover:text-green">{name}</Link>
             </h3>
-            <p className="mt-0.5 truncate text-xs text-ink/45">{secondary}</p>
+            {secondary && <p className="mt-0.5 truncate text-xs text-ink/45">{secondary}</p>}
           </div>
           <span className="shrink-0 text-right">
             <span className="block font-display text-xl font-semibold text-green">{formatPrice(chick.price)}</span>

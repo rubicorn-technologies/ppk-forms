@@ -64,6 +64,9 @@ export default async function LocaleLayout({
       <SiteHeader
         locale={locale}
         whatsappNumber={settings.whatsappNumber}
+        phone={settings.phone}
+        email={settings.email}
+        address={settings.address}
         collections={publishedCollections}
       />
       <main className="min-h-[60vh]">{children}</main>

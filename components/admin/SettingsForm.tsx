@@ -110,7 +110,7 @@ export function SettingsForm({ initialSettings }: { initialSettings: Settings })
                 id="settings-whatsapp"
                 value={settings.whatsappNumber}
                 onChange={(event) => setSettings((current) => ({ ...current, whatsappNumber: event.target.value.replace(/[^\d]/g, "") }))}
-                placeholder="919876543210"
+                placeholder="917093585710"
                 inputMode="numeric"
               />
               <p className="text-[11px] text-ink/45">10–15 digits with country code, no + or spaces. Used for every WhatsApp enquiry link.</p>
@@ -121,7 +121,7 @@ export function SettingsForm({ initialSettings }: { initialSettings: Settings })
                 id="settings-phone"
                 value={settings.phone}
                 onChange={(event) => setSettings((current) => ({ ...current, phone: event.target.value }))}
-                placeholder="+91 98765 43210"
+                placeholder="+91 70935 85710"
               />
             </div>
             <div className="space-y-2">

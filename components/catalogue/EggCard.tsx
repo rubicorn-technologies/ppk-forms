@@ -22,7 +22,7 @@ export function EggCard({ egg, locale, whatsappNumber, mother, father, priority 
   const dict = getDictionary(locale);
   const href = localePath(locale, "/eggs/" + egg.id);
   const name = localized(egg.name, locale);
-  const secondary = locale === "te" ? egg.name.en : egg.name.te;
+  const secondary = locale === "te" ? "" : egg.name.te;
   const message = buildProductEnquiryMessage({ name, id: egg.id, locale, template: dict.whatsapp.product });
   const whatsappHref = buildWhatsAppUrl(whatsappNumber, message);
 
@@ -53,7 +53,7 @@ export function EggCard({ egg, locale, whatsappNumber, mother, father, priority 
             <h3 className="font-display text-xl font-semibold leading-snug tracking-tight text-ink">
               <Link href={href} className="transition-colors hover:text-green">{name}</Link>
             </h3>
-            <p className="mt-0.5 truncate text-xs text-ink/45">{secondary}</p>
+            {secondary && <p className="mt-0.5 truncate text-xs text-ink/45">{secondary}</p>}
           </div>
           <span className="shrink-0 text-right">
             <span className="block font-display text-xl font-semibold text-green">{formatPrice(egg.price)}</span>

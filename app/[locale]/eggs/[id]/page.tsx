@@ -33,7 +33,7 @@ export default async function EggDetailPage({
   const mother = birds.find((bird) => bird.id === egg.motherBirdId);
   const father = birds.find((bird) => bird.id === egg.fatherBirdId);
   const name = localized(egg.name, locale);
-  const secondary = locale === "te" ? egg.name.en : egg.name.te;
+  const secondary = locale === "te" ? "" : egg.name.te;
   const message = buildProductEnquiryMessage({ name, id: egg.id, locale, template: dict.whatsapp.product });
   const whatsappHref = buildWhatsAppUrl(settings.whatsappNumber, message);
   const related = eggs.filter((item) => item.id !== egg.id).slice(0, 3);
@@ -69,7 +69,7 @@ export default async function EggDetailPage({
             </div>
 
             <h1 className="mt-5 font-display text-4xl font-semibold leading-[1.08] tracking-tight text-ink sm:text-5xl">{name}</h1>
-            <p className="mt-2 text-sm text-ink/45">{secondary}</p>
+            {secondary && <p className="mt-2 text-sm text-ink/45">{secondary}</p>}
 
             <div className="mt-6 flex flex-wrap items-end gap-x-4 gap-y-2">
               <span className="font-display text-4xl font-semibold leading-none text-green">{formatPrice(egg.price)}</span>

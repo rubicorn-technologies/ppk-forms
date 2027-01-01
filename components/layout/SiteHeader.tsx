@@ -13,6 +13,7 @@ import {
   House,
   Info,
   Layers,
+  Mail,
   MapPin,
   Menu,
   Phone,
@@ -33,11 +34,14 @@ import {
   switchLocalePath,
 } from "@/lib/i18n/config";
 import { localized } from "@/lib/i18n/format";
-import type { Collection, Locale } from "@/types";
+import type { Collection, Locale, LocalizedText } from "@/types";
 
 interface SiteHeaderProps {
   locale: Locale;
   whatsappNumber: string;
+  phone: string;
+  email: string;
+  address: LocalizedText;
   collections: Collection[];
 }
 
@@ -66,7 +70,7 @@ function persistLocalePreference(next: Locale): void {
   }
 }
 
-export function SiteHeader({ locale, whatsappNumber, collections }: SiteHeaderProps) {
+export function SiteHeader({ locale, whatsappNumber, phone, email, address, collections }: SiteHeaderProps) {
   const dict = getDictionary(locale);
   const pathname = usePathname() || "/" + locale;
   // The menu is tied to the pathname it was opened on, so navigating (including back/forward) closes it.
@@ -146,6 +150,7 @@ export function SiteHeader({ locale, whatsappNumber, collections }: SiteHeaderPr
 
   const generalHref =
     "https://wa.me/" + whatsappNumber.replace(/[^\d]/g, "") + "?text=" + encodeURIComponent(dict.whatsapp.general);
+  const telHref = "tel:" + phone.replace(/\s+/g, "");
 
   return (
     <>
@@ -155,7 +160,7 @@ export function SiteHeader({ locale, whatsappNumber, collections }: SiteHeaderPr
           scrolled && "shadow-[0_12px_32px_-26px_rgba(27,26,20,0.55)]",
         )}
       >
-        <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:px-8">
           <Logo locale={locale} />
 
           <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Primary" ref={regionRef}>
@@ -249,8 +254,11 @@ export function SiteHeader({ locale, whatsappNumber, collections }: SiteHeaderPr
             })}
           </nav>
 
-          <div className="flex items-center gap-2">
-            <div className="hidden items-center rounded-full border border-ink/10 bg-cream p-0.5 sm:flex" aria-label={dict.common.language}>
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <div
+              className="flex items-center rounded-full border border-ink/10 bg-cream p-0.5"
+              aria-label={dict.common.language}
+            >
               {(["te", "en"] as Locale[]).map((code) => (
                 <Link
                   key={code}
@@ -258,7 +266,7 @@ export function SiteHeader({ locale, whatsappNumber, collections }: SiteHeaderPr
                   onClick={() => persistLocalePreference(code)}
                   aria-current={locale === code ? "true" : undefined}
                   className={cn(
-                    "rounded-full px-2.5 py-1.5 text-[11px] font-bold tracking-wide transition-all duration-300",
+                    "rounded-full px-2 py-1 text-[10px] font-bold tracking-wide transition-all duration-300 sm:px-2.5 sm:py-1.5 sm:text-[11px]",
                     locale === code ? "bg-green text-cream shadow-sm" : "text-ink/50 hover:text-ink",
                   )}
                 >
@@ -266,6 +274,15 @@ export function SiteHeader({ locale, whatsappNumber, collections }: SiteHeaderPr
                 </Link>
               ))}
             </div>
+
+            <a
+              href={telHref}
+              aria-label={dict.common.call + " " + phone}
+              className="inline-flex items-center gap-1.5 rounded-full border border-ink/10 px-2.5 py-2 text-sm font-medium text-ink/70 transition-colors hover:border-green/40 hover:text-green"
+            >
+              <Phone className="size-4" />
+              <span className="hidden xl:inline">{phone}</span>
+            </a>
 
             <WhatsAppButton href={generalHref} size="sm" className="hidden xl:inline-flex">
               {dict.common.whatsapp}
@@ -332,6 +349,27 @@ export function SiteHeader({ locale, whatsappNumber, collections }: SiteHeaderPr
                   <span className="mt-1 block text-xs text-ink/50">{localized(collection.region, locale)}</span>
                 </Link>
               ))}
+            </div>
+
+            <div className="mt-6 grid gap-1 rounded-2xl border border-ink/10 bg-cream p-2 text-sm">
+              <a
+                href={telHref}
+                className="flex items-center gap-3 rounded-xl px-3 py-2.5 font-medium text-ink/75 transition-colors hover:bg-green/5 hover:text-green"
+              >
+                <Phone className="size-4 shrink-0 text-gold" />
+                {phone}
+              </a>
+              <a
+                href={"mailto:" + email}
+                className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-ink/75 transition-colors hover:bg-green/5 hover:text-green"
+              >
+                <Mail className="size-4 shrink-0 text-gold" />
+                <span className="break-all">{email}</span>
+              </a>
+              <p className="flex items-start gap-3 px-3 py-2.5 text-xs leading-relaxed text-ink/60">
+                <MapPin className="mt-0.5 size-4 shrink-0 text-gold" />
+                {localized(address, locale)}
+              </p>
             </div>
 
             <div className="mt-6 flex items-center justify-between rounded-2xl border border-ink/10 bg-cream p-2">

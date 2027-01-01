@@ -9,7 +9,6 @@ import {
   Crown,
   Egg,
   Feather,
-  House,
   MapPin,
   Scale,
   X,
@@ -27,11 +26,11 @@ interface BottomItem {
   icon: LucideIcon;
   href?: string;
   kind?: RegionKind;
+  bulge?: boolean;
 }
 
 const SHORT_LABELS: Record<Locale, Record<string, string>> = {
   te: {
-    home: "హోమ్",
     kgSale: "కిలో",
     hens: "పెట్ట",
     roosters: "పుంజు",
@@ -39,7 +38,6 @@ const SHORT_LABELS: Record<Locale, Record<string, string>> = {
     chicks: "పిల్లలు",
   },
   en: {
-    home: "Home",
     kgSale: "KG Sale",
     hens: "Hens",
     roosters: "Roosters",
@@ -74,7 +72,6 @@ export function MobileBottomNav({ locale, collections }: { locale: Locale; colle
     };
   }, [activeSheet]);
 
-  const homeHref = localePath(locale);
   const collectionsHref = localePath(locale, "/collections");
   const kgHref = localePath(locale, "/kg-sale");
   const eggsHref = localePath(locale, "/eggs");
@@ -82,7 +79,6 @@ export function MobileBottomNav({ locale, collections }: { locale: Locale; colle
 
   const category = searchParams.get("category");
   const isActive = (key: string) => {
-    if (key === "home") return pathname === homeHref;
     if (key === "kgSale") return pathname === kgHref || pathname.startsWith(kgHref + "/");
     if (key === "eggs") return pathname === eggsHref || pathname.startsWith(eggsHref + "/");
     if (key === "chicks") return pathname === chicksHref || pathname.startsWith(chicksHref + "/");
@@ -93,11 +89,11 @@ export function MobileBottomNav({ locale, collections }: { locale: Locale; colle
     return false;
   };
 
+  // 5 items: KG Sale | పెట్ట | పుంజు (raised centre) | Eggs | Chicks.
   const items: BottomItem[] = [
-    { key: "home", label: labels.home, icon: House, href: homeHref },
     { key: "kgSale", label: labels.kgSale, icon: Scale, href: kgHref },
     { key: "hens", label: labels.hens, icon: Bird, kind: "hens" },
-    { key: "roosters", label: labels.roosters, icon: Crown, kind: "roosters" },
+    { key: "roosters", label: labels.roosters, icon: Crown, kind: "roosters", bulge: true },
     { key: "eggs", label: labels.eggs, icon: Egg, href: eggsHref },
     { key: "chicks", label: labels.chicks, icon: Feather, href: chicksHref },
   ];
@@ -110,33 +106,44 @@ export function MobileBottomNav({ locale, collections }: { locale: Locale; colle
         aria-label="Mobile bottom"
         className="fixed inset-x-0 bottom-0 z-40 border-t border-ink/10 bg-cream/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-14px_36px_-26px_rgba(27,26,20,0.55)] backdrop-blur-xl lg:hidden"
       >
-        <ul className="mx-auto grid max-w-lg grid-cols-6 px-1.5">
+        <ul className="mx-auto grid max-w-lg grid-cols-5 px-1.5">
           {items.map((item) => {
             const active = isActive(item.key) || (item.kind && activeSheet === item.kind);
             const inner = (
               <>
                 <span
                   className={cn(
-                    "grid h-8 w-12 place-items-center rounded-full transition-all duration-300",
-                    active
-                      ? "bg-green text-cream shadow-[0_8px_18px_-10px_rgba(14,74,43,0.9)]"
-                      : "text-ink/55 group-hover:bg-ink/5 group-hover:text-ink",
+                    "grid place-items-center transition-all duration-300",
+                    item.bulge
+                      ? "-mt-7 size-14 rounded-full bg-green text-cream shadow-[0_14px_26px_-10px_rgba(14,74,43,0.95)] ring-4 ring-cream group-hover:scale-105 group-active:scale-95"
+                      : "h-8 w-12 rounded-full",
+                    !item.bulge &&
+                      (active
+                        ? "bg-green text-cream shadow-[0_8px_18px_-10px_rgba(14,74,43,0.9)]"
+                        : "text-ink/55 group-hover:bg-ink/5 group-hover:text-ink"),
+                    item.bulge && active && "ring-gold",
                   )}
                 >
-                  <item.icon className="size-[18px]" strokeWidth={active ? 2.4 : 2} />
+                  <item.icon
+                    className={item.bulge ? "size-6" : "size-[18px]"}
+                    strokeWidth={active || item.bulge ? 2.4 : 2}
+                  />
                 </span>
                 <span
                   className={cn(
                     "max-w-full truncate text-[10px] font-semibold leading-none tracking-tight",
                     active ? "text-green" : "text-ink/55",
+                    item.bulge && "font-bold",
                   )}
                 >
                   {item.label}
                 </span>
               </>
             );
-            const className =
-              "group flex w-full flex-col items-center gap-1 px-0.5 py-2.5 transition-transform duration-200 active:scale-95";
+            const className = cn(
+              "group flex w-full flex-col items-center gap-1 px-0.5 py-2.5 transition-transform duration-200 active:scale-95",
+              item.bulge && "gap-1.5",
+            );
             return (
               <li key={item.key}>
                 {item.kind ? (
@@ -157,7 +164,7 @@ export function MobileBottomNav({ locale, collections }: { locale: Locale; colle
                   </button>
                 ) : (
                   <Link
-                    href={item.href || homeHref}
+                    href={item.href || kgHref}
                     aria-current={active ? "page" : undefined}
                     className={className}
                   >

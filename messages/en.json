@@ -33,6 +33,7 @@
     "perTray": "per tray",
     "perChick": "per chick",
     "perKg": "per kg",
+    "kg": "kg",
     "minWeight": "Minimum weight",
     "age": "Age",
     "weight": "Weight",
@@ -275,7 +276,7 @@
     "formSubmit": "Open in WhatsApp",
     "formNote": "This form does not save any data. The message opens directly in WhatsApp.",
     "placeholderName": "e.g. Ramu",
-    "placeholderPhone": "e.g. 98765 43210",
+    "placeholderPhone": "e.g. 70935 85710",
     "placeholderMessage": "e.g. I need 2 male native birds from Bhimavaram."
   },
   "footer": {

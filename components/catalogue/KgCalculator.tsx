@@ -70,7 +70,7 @@ export function KgCalculator({ item, locale, whatsappNumber }: KgCalculatorProps
             className="hide-number-spin h-10 pr-12 text-center font-semibold"
             aria-label={dict.kg.weightLabel}
           />
-          <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-ink/40">kg</span>
+          <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-ink/40">{dict.common.kg}</span>
         </div>
         <button
           type="button"
@@ -106,7 +106,7 @@ export function KgCalculator({ item, locale, whatsappNumber }: KgCalculatorProps
                 : "border-ink/12 text-ink/55 hover:border-green/40 hover:text-green")
             }
           >
-            {value} kg
+            {value} {dict.common.kg}
           </button>
         ))}
       </div>
@@ -115,7 +115,7 @@ export function KgCalculator({ item, locale, whatsappNumber }: KgCalculatorProps
         <div>
           <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-ink/45">{dict.kg.total}</span>
           <span className="mt-0.5 block text-[11px] text-ink/45">
-            {weight} kg × {formatPrice(item.pricePerKg)}
+            {weight} {dict.common.kg} × {formatPrice(item.pricePerKg)}
           </span>
         </div>
         <AnimatedNumber

@@ -22,7 +22,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
       icon: WhatsAppIcon,
       title: dict.contact.whatsappTitle,
       text: dict.contact.whatsappText,
-      value: "+" + settings.whatsappNumber,
+      value: settings.phone,
       href: generalHref,
       external: true,
     },

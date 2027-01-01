@@ -41,7 +41,7 @@ export default async function BirdDetailPage({
   const collection = collections.find((item) => item.id === bird.collectionId);
   const collectionName = collection ? localized(collection.name, locale) : "";
   const name = localized(bird.name, locale);
-  const secondary = locale === "te" ? bird.name.en : bird.name.te;
+  const secondary = locale === "te" ? "" : bird.name.te;
   const message = buildProductEnquiryMessage({ name, id: bird.id, locale, template: dict.whatsapp.product });
   const whatsappHref = buildWhatsAppUrl(settings.whatsappNumber, message);
   const related = birds
@@ -88,7 +88,7 @@ export default async function BirdDetailPage({
             <h1 className="mt-5 font-display text-4xl font-semibold leading-[1.08] tracking-tight text-ink sm:text-5xl">
               {name}
             </h1>
-            <p className="mt-2 text-sm text-ink/45">{secondary}</p>
+            {secondary && <p className="mt-2 text-sm text-ink/45">{secondary}</p>}
 
             <div className="mt-6 flex flex-wrap items-end gap-x-4 gap-y-2">
               <span className="font-display text-4xl font-semibold leading-none text-green">{formatPrice(bird.price)}</span>

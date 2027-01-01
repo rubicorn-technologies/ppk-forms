@@ -21,7 +21,7 @@ export function BirdCard({ bird, locale, whatsappNumber, collectionName, priorit
   const dict = getDictionary(locale);
   const href = localePath(locale, "/birds/" + bird.id);
   const name = localized(bird.name, locale);
-  const secondary = locale === "te" ? bird.name.en : bird.name.te;
+  const secondary = locale === "te" ? "" : bird.name.te;
   const message = buildProductEnquiryMessage({
     name,
     id: bird.id,
@@ -56,7 +56,7 @@ export function BirdCard({ bird, locale, whatsappNumber, collectionName, priorit
             <h3 className="font-display text-xl font-semibold leading-snug tracking-tight text-ink">
               <Link href={href} className="transition-colors hover:text-green">{name}</Link>
             </h3>
-            <p className="mt-0.5 truncate text-xs text-ink/45">{secondary}</p>
+            {secondary && <p className="mt-0.5 truncate text-xs text-ink/45">{secondary}</p>}
           </div>
           <span className="shrink-0 text-right">
             <span className="block font-display text-xl font-semibold text-green">{formatPrice(bird.price)}</span>
