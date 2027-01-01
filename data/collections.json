@@ -15,9 +15,9 @@
     },
     "image": "/images/collections/bhimavaram.svg",
     "order": 1,
-    "published": false,
+    "published": true,
     "createdAt": "2026-11-01T06:00:00.000Z",
-    "updatedAt": "2027-01-01T07:17:44.488Z"
+    "updatedAt": "2027-01-01T07:17:50.184Z"
   },
   {
     "id": "salem",
