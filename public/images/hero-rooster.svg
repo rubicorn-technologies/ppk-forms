@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img">
+  
+    <circle cx="400" cy="400" r="300" fill="#F2A516" opacity="0.16"/>
+    <circle cx="400" cy="400" r="250" fill="#0E4A2B" opacity="0.1"/>
+    <g transform="translate(400 420) scale(1.18) translate(-420 -390)">
+      <g transform="translate(0 0) scale(1 1) translate(0 0)">
+    <!-- tail feathers -->
+    <path d="M330 330 C210 250 150 300 140 390 C210 380 250 400 300 420 Z" fill="#0E7A5F"/>
+    <path d="M330 320 C220 190 120 210 90 300 C170 300 230 330 300 380 Z" fill="#0E4A2B"/>
+    <path d="M340 310 C260 150 160 120 110 170 C190 200 240 260 300 350 Z" fill="#F2A516"/>
+    <path d="M330 360 C240 340 190 390 190 450 C250 430 290 430 330 420 Z" fill="#0E4A2B" opacity="0.85"/>
+    <!-- legs -->
+    <path d="M420 470 L410 540 M410 540 L380 556 M410 540 L440 556 M470 470 L478 540 M478 540 L448 556 M478 540 L508 556" stroke="#E85D1F" stroke-width="12" stroke-linecap="round" fill="none"/>
+    <!-- body -->
+    <ellipse cx="420" cy="390" rx="150" ry="118" fill="#E85D1F"/>
+    <!-- wing -->
+    <path d="M380 350 C450 320 530 350 540 410 C520 460 430 470 380 430 C410 410 410 380 380 350 Z" fill="#c24a14"/>
+    <path d="M420 380 C460 370 500 385 510 410 M410 410 C450 405 485 415 500 435" stroke="#F2A516" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.7"/>
+    <!-- neck -->
+    <path d="M500 330 C520 280 540 250 570 235 L620 290 C590 320 570 360 560 400 Z" fill="#E85D1F"/>
+    <!-- head -->
+    <circle cx="590" cy="235" r="48" fill="#E85D1F"/>
+    <!-- comb -->
+    <path d="M560 195 C552 160 580 150 588 178 C592 142 626 146 622 180 C640 158 664 176 646 202 C632 214 600 210 560 195 Z" fill="#D92D20"/>
+    <!-- beak -->
+    <path d="M632 232 L690 246 L634 262 Z" fill="#F2A516"/>
+    <path d="M634 248 L668 251" stroke="#1B1A14" stroke-width="3" opacity="0.35"/>
+    <!-- wattle -->
+    <path d="M622 262 C640 286 630 312 612 300 C604 290 606 274 612 262 Z" fill="#D92D20"/>
+    <!-- eye -->
+    <circle cx="606" cy="226" r="9" fill="#FBF5E6"/>
+    <circle cx="609" cy="227" r="4.5" fill="#1B1A14"/>
+    <!-- chest highlight -->
+    <path d="M520 360 C540 400 540 440 520 470" stroke="#FBF5E6" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.18"/>
+  </g>
+    </g>
+    <g fill="#F2A516" opacity="0.85">
+      <circle cx="150" cy="200" r="7"/><circle cx="660" cy="170" r="9"/><circle cx="690" cy="560" r="6"/><circle cx="120" cy="560" r="8"/>
+    </g>
+    <g fill="none" stroke="#0E4A2B" stroke-width="3" opacity="0.35">
+      <path d="M120 330 C160 300 200 300 240 330"/><path d="M560 640 C600 610 640 610 680 640"/>
+    </g>
+</svg>

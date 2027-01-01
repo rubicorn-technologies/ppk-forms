@@ -1,0 +1,162 @@
+[
+  {
+    "id": "CHK-001",
+    "name": {
+      "te": "స్థానిక కోడి పిల్ల — 15 రోజులు",
+      "en": "Native Chick — 15 Days"
+    },
+    "description": {
+      "te": "BRD-002 మరియు BRD-001 జోడీ నుండి 15 రోజుల నాటు పిల్ల. మారెక్స్ & రాణీఖేత్ టీకాలు ధృవీకరించబడ్డాయి.",
+      "en": "A 15-day native chick from the BRD-002 and BRD-001 pair. Marek's and Ranikhet vaccination verified."
+    },
+    "collectionId": "bhimavaram",
+    "ageDays": 15,
+    "gender": "unsexed",
+    "price": 150,
+    "priceUnit": "chick",
+    "quantity": 25,
+    "vaccination": {
+      "te": "మారెక్స్ & రాణీఖేత్ (ధృవీకరించబడింది)",
+      "en": "Marek's & Ranikhet (verified)"
+    },
+    "motherBirdId": "BRD-002",
+    "fatherBirdId": "BRD-001",
+    "images": [
+      "/images/chicks/chick-15.svg"
+    ],
+    "availability": "available",
+    "published": true,
+    "featured": true,
+    "stockUpdatedAt": "2026-12-28T08:00:00.000Z",
+    "createdAt": "2026-12-15T08:00:00.000Z",
+    "updatedAt": "2026-12-28T08:00:00.000Z"
+  },
+  {
+    "id": "CHK-002",
+    "name": {
+      "te": "స్థానిక కోడి పిల్ల — 7 రోజులు",
+      "en": "Native Chick — 7 Days"
+    },
+    "description": {
+      "te": "ఒక వారం వయస్సు గల ఆరోగ్యవంతమైన నాటు పిల్ల. వెచ్చని వాతావరణం అవసరం.",
+      "en": "A healthy one-week-old native chick. Needs a warm brooder."
+    },
+    "collectionId": "bhimavaram",
+    "ageDays": 7,
+    "gender": "unsexed",
+    "price": 110,
+    "priceUnit": "chick",
+    "quantity": 40,
+    "vaccination": {
+      "te": "మారెక్స్ టీకా (ధృవీకరించబడింది)",
+      "en": "Marek's vaccination (verified)"
+    },
+    "motherBirdId": "BRD-002",
+    "fatherBirdId": "BRD-001",
+    "images": [
+      "/images/chicks/chick-7.svg"
+    ],
+    "availability": "available",
+    "published": true,
+    "featured": false,
+    "stockUpdatedAt": "2026-12-29T08:00:00.000Z",
+    "createdAt": "2026-12-21T08:00:00.000Z",
+    "updatedAt": "2026-12-29T08:00:00.000Z"
+  },
+  {
+    "id": "CHK-003",
+    "name": {
+      "te": "అసీల్ కోడి పిల్ల — 30 రోజులు",
+      "en": "Aseel Chick — 30 Days"
+    },
+    "description": {
+      "te": "BRD-005 మరియు BRD-004 అసీల్ జోడీ నుండి 30 రోజుల పిల్ల. బలమైన ఎముకలు, మంచి ఎదుగుదల.",
+      "en": "A 30-day Aseel chick from the BRD-005 and BRD-004 pair. Strong frame and good growth."
+    },
+    "collectionId": "salem",
+    "ageDays": 30,
+    "gender": "unsexed",
+    "price": 260,
+    "priceUnit": "chick",
+    "quantity": 18,
+    "vaccination": {
+      "te": "రాణీఖేత్ & గంబోరో (ధృవీకరించబడింది)",
+      "en": "Ranikhet & Gumboro (verified)"
+    },
+    "motherBirdId": "BRD-005",
+    "fatherBirdId": "BRD-004",
+    "images": [
+      "/images/chicks/chick-30.svg"
+    ],
+    "availability": "available",
+    "published": true,
+    "featured": true,
+    "stockUpdatedAt": "2026-12-27T08:00:00.000Z",
+    "createdAt": "2026-12-23T08:00:00.000Z",
+    "updatedAt": "2026-12-27T08:00:00.000Z"
+  },
+  {
+    "id": "CHK-004",
+    "name": {
+      "te": "స్థానిక కోడి పిల్ల — 45 రోజులు",
+      "en": "Native Chick — 45 Days"
+    },
+    "description": {
+      "te": "45 రోజుల నాటు పిల్ల. ఫారం ఆహారం అలవాటు చేయబడింది. ఇంటి వద్ద పెంచడానికి సిద్ధం.",
+      "en": "A 45-day native chick. Used to farm feed and ready for backyard rearing."
+    },
+    "collectionId": "bhimavaram",
+    "ageDays": 45,
+    "gender": "unsexed",
+    "price": 320,
+    "priceUnit": "chick",
+    "quantity": 12,
+    "vaccination": {
+      "te": "రాణీఖేత్ (ధృవీకరించబడింది)",
+      "en": "Ranikhet (verified)"
+    },
+    "motherBirdId": "BRD-002",
+    "fatherBirdId": "BRD-001",
+    "images": [
+      "/images/chicks/chick-45.svg"
+    ],
+    "availability": "available",
+    "published": true,
+    "featured": false,
+    "stockUpdatedAt": "2026-12-26T08:00:00.000Z",
+    "createdAt": "2026-12-26T08:00:00.000Z",
+    "updatedAt": "2026-12-26T08:00:00.000Z"
+  },
+  {
+    "id": "CHK-005",
+    "name": {
+      "te": "అసీల్ కోడి పిల్ల — 60 రోజులు",
+      "en": "Aseel Chick — 60 Days"
+    },
+    "description": {
+      "te": "60 రోజుల అసీల్ పిల్ల. ప్రస్తుతం అన్నీ అమ్ముడయ్యాయి. తదుపరి బ్యాచ్ కోసం అడగండి.",
+      "en": "A 60-day Aseel chick. Currently sold out. Ask about the next batch."
+    },
+    "collectionId": "salem",
+    "ageDays": 60,
+    "gender": "unsexed",
+    "price": 420,
+    "priceUnit": "chick",
+    "quantity": 0,
+    "vaccination": {
+      "te": "రాణీఖేత్ & గంబోరో (ధృవీకరించబడింది)",
+      "en": "Ranikhet & Gumboro (verified)"
+    },
+    "motherBirdId": "BRD-005",
+    "fatherBirdId": "BRD-004",
+    "images": [
+      "/images/chicks/chick-60.svg"
+    ],
+    "availability": "sold_out",
+    "published": true,
+    "featured": false,
+    "stockUpdatedAt": "2026-12-30T08:00:00.000Z",
+    "createdAt": "2026-12-28T08:00:00.000Z",
+    "updatedAt": "2026-12-30T08:00:00.000Z"
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "ACT-001",
+    "at": "2026-12-30T10:00:00.000Z",
+    "actor": "super-admin",
+    "action": "updated",
+    "entity": "birds",
+    "entityId": "BRD-010",
+    "summary": "Marked Bhimavaram Native Female as sold out"
+  },
+  {
+    "id": "ACT-002",
+    "at": "2026-12-29T08:00:00.000Z",
+    "actor": "super-admin",
+    "action": "created",
+    "entity": "birds",
+    "entityId": "BRD-010",
+    "summary": "Added Bhimavaram Native Female"
+  },
+  {
+    "id": "ACT-003",
+    "at": "2026-12-28T08:00:00.000Z",
+    "actor": "super-admin",
+    "action": "updated",
+    "entity": "kg-sale",
+    "entityId": "KG-001",
+    "summary": "Updated Native Chicken (Live) price"
+  }
+]

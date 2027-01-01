@@ -1,0 +1,74 @@
+[
+  {
+    "id": "KG-001",
+    "name": {
+      "te": "నాటు కోడి (సజీవం)",
+      "en": "Native Chicken (Live)"
+    },
+    "description": {
+      "te": "భీమవరం ఫారం నుండి సజీవ నాటు కోడి. కిలో ధర ప్రకారం లెక్క. కనీసం 1 కి.గ్రా.",
+      "en": "Live native chicken from our Bhimavaram farm. Priced per kg. Minimum 1 kg."
+    },
+    "collectionId": "bhimavaram",
+    "saleType": "live",
+    "pricePerKg": 600,
+    "minimumWeightKg": 1,
+    "images": [
+      "/images/kg/live-chicken.svg"
+    ],
+    "availability": "available",
+    "published": true,
+    "featured": true,
+    "stockUpdatedAt": "2026-12-28T08:00:00.000Z",
+    "createdAt": "2026-12-08T08:00:00.000Z",
+    "updatedAt": "2026-12-28T08:00:00.000Z"
+  },
+  {
+    "id": "KG-002",
+    "name": {
+      "te": "నాటు కోడి (శుద్ధి చేసినది)",
+      "en": "Native Chicken (Dressed)"
+    },
+    "description": {
+      "te": "శుద్ధి చేసిన నాటు కోడి. వంటకు సిద్ధం. కిలో ధర ప్రకారం లెక్క. కనీసం 1 కి.గ్రా.",
+      "en": "Cleaned and dressed native chicken, ready to cook. Priced per kg. Minimum 1 kg."
+    },
+    "collectionId": "bhimavaram",
+    "saleType": "dressed",
+    "pricePerKg": 750,
+    "minimumWeightKg": 1,
+    "images": [
+      "/images/kg/dressed-chicken.svg"
+    ],
+    "availability": "available",
+    "published": true,
+    "featured": false,
+    "stockUpdatedAt": "2026-12-28T08:00:00.000Z",
+    "createdAt": "2026-12-09T08:00:00.000Z",
+    "updatedAt": "2026-12-28T08:00:00.000Z"
+  },
+  {
+    "id": "KG-003",
+    "name": {
+      "te": "అసీల్ నాటు కోడి (సజీవం)",
+      "en": "Aseel Native Chicken (Live)"
+    },
+    "description": {
+      "te": "తమిళనాడు (సేలం) సేకరణ నుండి సజీవ అసీల్ నాటు కోడి. కిలో ధర ప్రకారం లెక్క. కనీసం 1.5 కి.గ్రా.",
+      "en": "Live Aseel native chicken from the Tamil Nadu (Salem) collection. Priced per kg. Minimum 1.5 kg."
+    },
+    "collectionId": "salem",
+    "saleType": "live",
+    "pricePerKg": 680,
+    "minimumWeightKg": 1.5,
+    "images": [
+      "/images/kg/aseel-live.svg"
+    ],
+    "availability": "available",
+    "published": true,
+    "featured": false,
+    "stockUpdatedAt": "2026-12-27T08:00:00.000Z",
+    "createdAt": "2026-12-11T08:00:00.000Z",
+    "updatedAt": "2026-12-27T08:00:00.000Z"
+  }
+]

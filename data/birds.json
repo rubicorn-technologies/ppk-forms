@@ -1,0 +1,319 @@
+[
+  {
+    "id": "BRD-001",
+    "name": {
+      "te": "స్థానిక మగ కోడి",
+      "en": "Native Male Bird"
+    },
+    "description": {
+      "te": "భీమవరం ఫారం నుండి 12 నెలల వయస్సు గల బలమైన నాటు మగ కోడి. సహజ ఆహారం, స్వేచ్ఛగా తిరిగే వాతావరణంలో పెరిగింది. బ్రీడింగ్ కోసం మంచి ఎంపిక.",
+      "en": "A strong 12-month native male from our Bhimavaram farm. Raised on natural feed in free-range surroundings. A good choice for breeding."
+    },
+    "collectionId": "bhimavaram",
+    "category": "male",
+    "age": {
+      "value": 12,
+      "unit": "months"
+    },
+    "weightKg": 3.2,
+    "price": 5000,
+    "currency": "INR",
+    "gender": "male",
+    "images": [
+      "/images/birds/rooster-bhimavaram.svg",
+      "/images/birds/rooster-bhimavaram-2.svg"
+    ],
+    "availability": "available",
+    "published": true,
+    "featured": true,
+    "quantity": 4,
+    "stockUpdatedAt": "2026-12-28T08:00:00.000Z",
+    "createdAt": "2026-12-01T08:00:00.000Z",
+    "updatedAt": "2026-12-28T08:00:00.000Z"
+  },
+  {
+    "id": "BRD-002",
+    "name": {
+      "te": "స్థానిక ఆడ కోడి",
+      "en": "Native Female Bird"
+    },
+    "description": {
+      "te": "10 నెలల వయస్సు గల ఆరోగ్యవంతమైన ఆడ నాటు కోడి. క్రమంగా గుడ్లు పెడుతుంది. ఫలదీకరణ గుడ్ల ఉత్పత్తికి అనుకూలం.",
+      "en": "A healthy 10-month native hen that lays steadily. Suitable for fertile egg production."
+    },
+    "collectionId": "bhimavaram",
+    "category": "female",
+    "age": {
+      "value": 10,
+      "unit": "months"
+    },
+    "weightKg": 2.4,
+    "price": 3500,
+    "currency": "INR",
+    "gender": "female",
+    "images": [
+      "/images/birds/hen-bhimavaram.svg",
+      "/images/birds/hen-bhimavaram-2.svg"
+    ],
+    "availability": "available",
+    "published": true,
+    "featured": true,
+    "quantity": 6,
+    "stockUpdatedAt": "2026-12-27T08:00:00.000Z",
+    "createdAt": "2026-12-02T08:00:00.000Z",
+    "updatedAt": "2026-12-27T08:00:00.000Z"
+  },
+  {
+    "id": "BRD-003",
+    "name": {
+      "te": "భీమవరం బ్రీడర్ జోడి",
+      "en": "Bhimavaram Breeder Pair"
+    },
+    "description": {
+      "te": "ధృవీకరించిన మగ-ఆడ నాటు జోడి. BRD-001 మగ కోడి మరియు BRD-002 ఆడ కోడి కలయిక. ఫలదీకరణ గుడ్లు, ఆరోగ్యవంతమైన పిల్లల కోసం ఎంపిక చేయబడింది.",
+      "en": "A verified male-female native pair. BRD-001 male with BRD-002 female. Selected for fertile eggs and healthy chicks."
+    },
+    "collectionId": "bhimavaram",
+    "category": "breeder",
+    "age": {
+      "value": 14,
+      "unit": "months"
+    },
+    "weightKg": 5.6,
+    "price": 8500,
+    "currency": "INR",
+    "gender": "pair",
+    "images": [
+      "/images/birds/pair-bhimavaram.svg"
+    ],
+    "availability": "available",
+    "published": true,
+    "featured": true,
+    "quantity": 2,
+    "maleBirdId": "BRD-001",
+    "femaleBirdId": "BRD-002",
+    "stockUpdatedAt": "2026-12-26T08:00:00.000Z",
+    "createdAt": "2026-12-03T08:00:00.000Z",
+    "updatedAt": "2026-12-26T08:00:00.000Z"
+  },
+  {
+    "id": "BRD-004",
+    "name": {
+      "te": "అసీల్ మగ కోడి",
+      "en": "Aseel Male Bird"
+    },
+    "description": {
+      "te": "తమిళనాడు (సేలం) ప్రాంతం నుండి 15 నెలల అసీల్ మగ కోడి. పొడవైన కాళ్లు, బలమైన ఛాతీ, మంచి నడక. పోరాట స్వభావం లేని, ప్రశాంతమైన జాతి.",
+      "en": "A 15-month Aseel male from Tamil Nadu (Salem). Long legs, broad chest and confident stance. A calm line without fighting temperament."
+    },
+    "collectionId": "salem",
+    "category": "male",
+    "age": {
+      "value": 15,
+      "unit": "months"
+    },
+    "weightKg": 3.8,
+    "price": 6500,
+    "currency": "INR",
+    "gender": "male",
+    "images": [
+      "/images/birds/rooster-salem.svg",
+      "/images/birds/rooster-salem-2.svg"
+    ],
+    "availability": "available",
+    "published": true,
+    "featured": true,
+    "quantity": 3,
+    "stockUpdatedAt": "2026-12-25T08:00:00.000Z",
+    "createdAt": "2026-12-04T08:00:00.000Z",
+    "updatedAt": "2026-12-25T08:00:00.000Z"
+  },
+  {
+    "id": "BRD-005",
+    "name": {
+      "te": "అసీల్ ఆడ కోడి",
+      "en": "Aseel Female Bird"
+    },
+    "description": {
+      "te": "12 నెలల అసీల్ ఆడ కోడి. గుడ్లు పెట్టడంలో స్థిరమైనది, పిల్లలను కాపాడుకునే తల్లి. తమిళనాడు (సేలం) సేకరణ నుండి.",
+      "en": "A 12-month Aseel hen. A steady layer and a protective mother. From the Tamil Nadu (Salem) collection."
+    },
+    "collectionId": "salem",
+    "category": "female",
+    "age": {
+      "value": 12,
+      "unit": "months"
+    },
+    "weightKg": 2.8,
+    "price": 4500,
+    "currency": "INR",
+    "gender": "female",
+    "images": [
+      "/images/birds/hen-salem.svg"
+    ],
+    "availability": "available",
+    "published": true,
+    "featured": false,
+    "quantity": 5,
+    "stockUpdatedAt": "2026-12-24T08:00:00.000Z",
+    "createdAt": "2026-12-05T08:00:00.000Z",
+    "updatedAt": "2026-12-24T08:00:00.000Z"
+  },
+  {
+    "id": "BRD-006",
+    "name": {
+      "te": "తమిళనాడు (సేలం) బ్రీడర్ జోడి",
+      "en": "Tamil Nadu (Salem) Breeder Pair"
+    },
+    "description": {
+      "te": "తమిళనాడు (సేలం) ప్రాంతం నుండి ధృవీకరించిన అసీల్ బ్రీడర్ జోడి. BRD-004 మగ కోడి మరియు BRD-005 ఆడ కోడి కలయిక. బలమైన తరతరాల లైన్ కోసం.",
+      "en": "A verified Aseel breeder pair from Tamil Nadu (Salem). BRD-004 male with BRD-005 female. Built for a strong parent line."
+    },
+    "collectionId": "salem",
+    "category": "breeder",
+    "age": {
+      "value": 16,
+      "unit": "months"
+    },
+    "weightKg": 6.4,
+    "price": 10500,
+    "currency": "INR",
+    "gender": "pair",
+    "images": [
+      "/images/birds/pair-salem.svg"
+    ],
+    "availability": "available",
+    "published": true,
+    "featured": true,
+    "quantity": 1,
+    "maleBirdId": "BRD-004",
+    "femaleBirdId": "BRD-005",
+    "stockUpdatedAt": "2026-12-23T08:00:00.000Z",
+    "createdAt": "2026-12-06T08:00:00.000Z",
+    "updatedAt": "2026-12-23T08:00:00.000Z"
+  },
+  {
+    "id": "BRD-007",
+    "name": {
+      "te": "దేశీ మగ కోడి",
+      "en": "Country Male Bird"
+    },
+    "description": {
+      "te": "9 నెలల దేశీ మగ కోడి. తక్కువ నిర్వహణ, మంచి ఆరోగ్యం. ఇంటి వద్ద పెంచుకోవడానికి అనుకూలం.",
+      "en": "A 9-month country male. Low maintenance and good health. Suitable for backyard rearing."
+    },
+    "collectionId": "bhimavaram",
+    "category": "male",
+    "age": {
+      "value": 9,
+      "unit": "months"
+    },
+    "weightKg": 2.7,
+    "price": 4200,
+    "currency": "INR",
+    "gender": "male",
+    "images": [
+      "/images/birds/rooster-country.svg"
+    ],
+    "availability": "available",
+    "published": true,
+    "featured": false,
+    "quantity": 7,
+    "stockUpdatedAt": "2026-12-29T08:00:00.000Z",
+    "createdAt": "2026-12-20T08:00:00.000Z",
+    "updatedAt": "2026-12-29T08:00:00.000Z"
+  },
+  {
+    "id": "BRD-008",
+    "name": {
+      "te": "దేశీ ఆడ కోడి",
+      "en": "Country Female Bird"
+    },
+    "description": {
+      "te": "8 నెలల దేశీ ఆడ కోడి. తమిళనాడు (సేలం) సేకరణ నుండి. టేబుల్ గుడ్లు మరియు ఇంటి పెంపకం కోసం అనుకూలం.",
+      "en": "An 8-month country hen from the Tamil Nadu (Salem) collection. Suitable for table eggs and backyard rearing."
+    },
+    "collectionId": "salem",
+    "category": "female",
+    "age": {
+      "value": 8,
+      "unit": "months"
+    },
+    "weightKg": 2.1,
+    "price": 3200,
+    "currency": "INR",
+    "gender": "female",
+    "images": [
+      "/images/birds/hen-country.svg"
+    ],
+    "availability": "reserved",
+    "published": true,
+    "featured": false,
+    "quantity": 1,
+    "stockUpdatedAt": "2026-12-29T09:00:00.000Z",
+    "createdAt": "2026-12-22T08:00:00.000Z",
+    "updatedAt": "2026-12-29T09:00:00.000Z"
+  },
+  {
+    "id": "BRD-009",
+    "name": {
+      "te": "తమిళనాడు (సేలం) నాటు మగ కోడి",
+      "en": "Tamil Nadu (Salem) Native Male"
+    },
+    "description": {
+      "te": "11 నెలల తమిళనాడు (సేలం) నాటు మగ కోడి. మంచి బరువు, ఆరోగ్యవంతమైన ఈకలు. ఫారం నుండి నేరుగా.",
+      "en": "An 11-month Tamil Nadu (Salem) native male. Good weight and healthy plumage. Direct from the farm."
+    },
+    "collectionId": "salem",
+    "category": "male",
+    "age": {
+      "value": 11,
+      "unit": "months"
+    },
+    "weightKg": 3,
+    "price": 5200,
+    "currency": "INR",
+    "gender": "male",
+    "images": [
+      "/images/birds/rooster-salem-2.svg"
+    ],
+    "availability": "available",
+    "published": true,
+    "featured": false,
+    "quantity": 5,
+    "stockUpdatedAt": "2026-12-30T08:00:00.000Z",
+    "createdAt": "2026-12-27T08:00:00.000Z",
+    "updatedAt": "2026-12-30T08:00:00.000Z"
+  },
+  {
+    "id": "BRD-010",
+    "name": {
+      "te": "భీమవరం నాటు ఆడ కోడి",
+      "en": "Bhimavaram Native Female"
+    },
+    "description": {
+      "te": "9 నెలల భీమవరం నాటు ఆడ కోడి. ప్రస్తుతం అన్నీ అమ్ముడయ్యాయి. తదుపరి లభ్యత కోసం వాట్సాప్‌లో అడగండి.",
+      "en": "A 9-month Bhimavaram native hen. Currently sold out. Ask on WhatsApp for the next availability."
+    },
+    "collectionId": "bhimavaram",
+    "category": "female",
+    "age": {
+      "value": 9,
+      "unit": "months"
+    },
+    "weightKg": 2.2,
+    "price": 3400,
+    "currency": "INR",
+    "gender": "female",
+    "images": [
+      "/images/birds/hen-bhimavaram-2.svg"
+    ],
+    "availability": "sold_out",
+    "published": true,
+    "featured": false,
+    "quantity": 0,
+    "stockUpdatedAt": "2026-12-30T10:00:00.000Z",
+    "createdAt": "2026-12-29T08:00:00.000Z",
+    "updatedAt": "2026-12-30T10:00:00.000Z"
+  }
+]

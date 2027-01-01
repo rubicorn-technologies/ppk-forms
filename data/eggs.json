@@ -1,0 +1,106 @@
+[
+  {
+    "id": "EGG-001",
+    "name": {
+      "te": "స్థానిక ఫలదీకరణ గుడ్డు",
+      "en": "Native Fertile Egg"
+    },
+    "description": {
+      "te": "BRD-002 ఆడ కోడి మరియు BRD-001 మగ కోడి నుండి వచ్చిన ఫలదీకరణ గుడ్డు. సహజంగా పొదిగేందుకు అనుకూలం.",
+      "en": "A fertile egg from BRD-002 hen and BRD-001 cock. Suitable for natural incubation."
+    },
+    "images": [
+      "/images/eggs/fertile-egg.svg"
+    ],
+    "motherBirdId": "BRD-002",
+    "fatherBirdId": "BRD-001",
+    "eggType": "fertile",
+    "price": 30,
+    "priceUnit": "egg",
+    "quantity": 60,
+    "availability": "available",
+    "published": true,
+    "featured": true,
+    "stockUpdatedAt": "2026-12-28T08:00:00.000Z",
+    "createdAt": "2026-12-10T08:00:00.000Z",
+    "updatedAt": "2026-12-28T08:00:00.000Z"
+  },
+  {
+    "id": "EGG-002",
+    "name": {
+      "te": "అసీల్ ఫలదీకరణ గుడ్డు",
+      "en": "Aseel Fertile Egg"
+    },
+    "description": {
+      "te": "BRD-005 అసీల్ ఆడ కోడి మరియు BRD-004 అసీల్ మగ కోడి నుండి వచ్చిన ఫలదీకరణ గుడ్డు.",
+      "en": "A fertile egg from BRD-005 Aseel hen and BRD-004 Aseel cock."
+    },
+    "images": [
+      "/images/eggs/aseel-egg.svg"
+    ],
+    "motherBirdId": "BRD-005",
+    "fatherBirdId": "BRD-004",
+    "eggType": "fertile",
+    "price": 45,
+    "priceUnit": "egg",
+    "quantity": 40,
+    "availability": "available",
+    "published": true,
+    "featured": true,
+    "stockUpdatedAt": "2026-12-27T08:00:00.000Z",
+    "createdAt": "2026-12-12T08:00:00.000Z",
+    "updatedAt": "2026-12-27T08:00:00.000Z"
+  },
+  {
+    "id": "EGG-003",
+    "name": {
+      "te": "ఫారం టేబుల్ గుడ్డు",
+      "en": "Farm Table Egg"
+    },
+    "description": {
+      "te": "BRD-008 ఆడ కోడి మరియు BRD-009 మగ కోడి నుండి వచ్చిన టేబుల్ గుడ్డు. రోజువారీ వంటకాలకు.",
+      "en": "A table egg from BRD-008 hen and BRD-009 cock. For everyday cooking."
+    },
+    "images": [
+      "/images/eggs/table-egg.svg"
+    ],
+    "motherBirdId": "BRD-008",
+    "fatherBirdId": "BRD-009",
+    "eggType": "table",
+    "price": 12,
+    "priceUnit": "egg",
+    "quantity": 120,
+    "availability": "available",
+    "published": true,
+    "featured": false,
+    "stockUpdatedAt": "2026-12-26T08:00:00.000Z",
+    "createdAt": "2026-12-18T08:00:00.000Z",
+    "updatedAt": "2026-12-26T08:00:00.000Z"
+  },
+  {
+    "id": "EGG-004",
+    "name": {
+      "te": "స్థానిక ఫలదీకరణ గుడ్లు (డజన్)",
+      "en": "Native Fertile Eggs (Dozen)"
+    },
+    "description": {
+      "te": "BRD-002 మరియు BRD-001 జోడీ నుండి 12 ఫలదీకరణ గుడ్ల ప్యాక్. ఒకే తల్లిదండ్రుల లైన్.",
+      "en": "A pack of 12 fertile eggs from the BRD-002 and BRD-001 pair. One parent line."
+    },
+    "images": [
+      "/images/eggs/dozen-eggs.svg"
+    ],
+    "motherBirdId": "BRD-002",
+    "fatherBirdId": "BRD-001",
+    "eggType": "fertile",
+    "price": 320,
+    "priceUnit": "dozen",
+    "quantity": 8,
+    "availability": "available",
+    "published": true,
+    "featured": false,
+    "stockUpdatedAt": "2026-12-29T08:00:00.000Z",
+    "createdAt": "2026-12-24T08:00:00.000Z",
+    "updatedAt": "2026-12-29T08:00:00.000Z"
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "male",
+    "slug": "male",
+    "name": {
+      "te": "మగ కోళ్లు",
+      "en": "Male Birds"
+    },
+    "description": {
+      "te": "బలమైన, ఆరోగ్యవంతమైన మగ నాటు కోళ్లు.",
+      "en": "Strong, healthy male native birds."
+    },
+    "order": 1,
+    "published": true,
+    "createdAt": "2026-11-01T06:20:00.000Z",
+    "updatedAt": "2026-11-01T06:20:00.000Z"
+  },
+  {
+    "id": "female",
+    "slug": "female",
+    "name": {
+      "te": "ఆడ కోళ్లు",
+      "en": "Female Birds"
+    },
+    "description": {
+      "te": "గుడ్లు పెట్టే, స్థిరమైన ఆడ నాటు కోళ్లు.",
+      "en": "Steady, egg-laying female native birds."
+    },
+    "order": 2,
+    "published": true,
+    "createdAt": "2026-11-01T06:21:00.000Z",
+    "updatedAt": "2026-11-01T06:21:00.000Z"
+  },
+  {
+    "id": "breeder",
+    "slug": "breeder",
+    "name": {
+      "te": "బ్రీడర్ జోడీలు",
+      "en": "Breeder Pairs"
+    },
+    "description": {
+      "te": "ధృవీకరించిన మగ-ఆడ జోడీలు, తల్లిదండ్రుల లైన్ కోసం.",
+      "en": "Verified male-female pairs for a strong parent line."
+    },
+    "order": 3,
+    "published": true,
+    "createdAt": "2026-11-01T06:22:00.000Z",
+    "updatedAt": "2026-11-01T06:22:00.000Z"
+  }
+]
