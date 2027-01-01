@@ -39,7 +39,7 @@ function GoogleIcon() {
   );
 }
 
-export function LoginForm({ errorCode, redirectUri }: { errorCode?: string; redirectUri?: string }) {
+export function LoginForm({ errorCode }: { errorCode?: string }) {
   const error = errorCode ? ERROR_MESSAGES[errorCode] || "Could not sign in. Please try again." : "";
 
   return (
@@ -88,21 +88,6 @@ export function LoginForm({ errorCode, redirectUri }: { errorCode?: string; redi
             <ShieldCheck className="mt-0.5 size-3.5 shrink-0 text-gold" />
             Only the registered admin Google accounts can sign in. Sessions expire after 8 hours.
           </p>
-
-          {redirectUri && (
-            <details className="mt-4 rounded-xl border border-ink/10 bg-cream px-3.5 py-2.5 text-[11px] leading-relaxed text-ink/55">
-              <summary className="cursor-pointer select-none font-semibold text-ink/65">Sign-in help</summary>
-              <p className="mt-2">
-                If Google shows <strong>redirect_uri_mismatch</strong>, add this exact Authorized redirect URI in Google Cloud Console → APIs &amp; Services → Credentials → your OAuth client:
-              </p>
-              <code className="mt-1.5 block break-all rounded-lg bg-ink/5 px-2 py-1.5 font-mono text-[10px] text-ink/75">
-                {redirectUri}
-              </code>
-              <p className="mt-2">
-                If Google says the app is blocked, add your Gmail as a test user on the OAuth consent screen (or publish the app).
-              </p>
-            </details>
-          )}
         </div>
       </div>
     </div>

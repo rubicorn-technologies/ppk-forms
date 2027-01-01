@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { Logo } from "@/components/shared/Logo";
 import { WhatsAppButton } from "@/components/shared/WhatsAppButton";
+import { WhatsAppIcon } from "@/components/shared/icons";
 import { Button } from "@/components/ui/button";
 import { regionHref, type RegionKind } from "@/components/layout/region-links";
 import { cn } from "@/lib/utils";
@@ -53,12 +54,22 @@ interface NavItem {
   exact?: boolean;
 }
 
+type MenuKey = "hens" | "roosters" | "eggs" | "chicks";
+
 interface DesktopItem {
   key: string;
   label: string;
   icon: LucideIcon;
   href?: string;
-  kind?: RegionKind;
+  menu?: MenuKey;
+}
+
+interface MenuOption {
+  id: string;
+  label: string;
+  hint: string;
+  href: string;
+  icon: LucideIcon;
 }
 
 function persistLocalePreference(next: Locale): void {
@@ -80,10 +91,10 @@ export function SiteHeader({ locale, whatsappNumber, phone, email, address, coll
   const toggleMenu = () => setOpenFor((current) => (current === pathname ? null : pathname));
   const [scrolled, setScrolled] = useState(false);
 
-  // Desktop region dropdown (Hens / Roosters), tied to the pathname it was opened on.
-  const [openRegion, setOpenRegion] = useState<{ kind: RegionKind; path: string } | null>(null);
-  const activeRegion = openRegion && openRegion.path === pathname ? openRegion.kind : null;
-  const regionRef = useRef<HTMLDivElement>(null);
+  // Desktop dropdowns (Hens / Roosters / Eggs / Chicks), tied to the pathname they were opened on.
+  const [openMenu, setOpenMenu] = useState<{ key: MenuKey; path: string } | null>(null);
+  const activeMenu = openMenu && openMenu.path === pathname ? openMenu.key : null;
+  const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -109,14 +120,14 @@ export function SiteHeader({ locale, whatsappNumber, phone, email, address, coll
   }, [open]);
 
   useEffect(() => {
-    if (!activeRegion) return;
+    if (!activeMenu) return;
     const onPointerDown = (event: PointerEvent) => {
-      if (regionRef.current && !regionRef.current.contains(event.target as Node)) {
-        setOpenRegion(null);
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setOpenMenu(null);
       }
     };
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpenRegion(null);
+      if (event.key === "Escape") setOpenMenu(null);
     };
     document.addEventListener("pointerdown", onPointerDown);
     window.addEventListener("keydown", onKey);
@@ -124,7 +135,7 @@ export function SiteHeader({ locale, whatsappNumber, phone, email, address, coll
       document.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("keydown", onKey);
     };
-  }, [activeRegion]);
+  }, [activeMenu]);
 
   const nav: NavItem[] = [
     { key: "home", href: localePath(locale), label: dict.nav.home, icon: House, exact: true },
@@ -139,11 +150,38 @@ export function SiteHeader({ locale, whatsappNumber, phone, email, address, coll
   // Desktop header middle: KG Sale | పెట్ట | పుంజు | Eggs | Chicks (పుంజు in the centre).
   const desktopNav: DesktopItem[] = [
     { key: "kgSale", href: localePath(locale, "/kg-sale"), label: dict.nav.kgSale, icon: Scale },
-    { key: "hens", kind: "hens", label: dict.nav.hens, icon: Bird },
-    { key: "roosters", kind: "roosters", label: dict.nav.roosters, icon: Crown },
-    { key: "eggs", href: localePath(locale, "/eggs"), label: dict.nav.eggs, icon: Egg },
-    { key: "chicks", href: localePath(locale, "/chicks"), label: dict.nav.chicks, icon: Feather },
+    { key: "hens", menu: "hens", label: dict.nav.hens, icon: Bird },
+    { key: "roosters", menu: "roosters", label: dict.nav.roosters, icon: Crown },
+    { key: "eggs", menu: "eggs", label: dict.nav.eggs, icon: Egg },
+    { key: "chicks", menu: "chicks", label: dict.nav.chicks, icon: Feather },
   ];
+
+  const menuOptions = (key: MenuKey): MenuOption[] => {
+    if (key === "eggs") {
+      const base = localePath(locale, "/eggs");
+      return [
+        { id: "fertile", label: dict.eggs.fertile, hint: dict.eggs.fertileHint, href: base + "?type=fertile", icon: Egg },
+        { id: "table", label: dict.eggs.table, hint: dict.eggs.tableHint, href: base + "?type=table", icon: Egg },
+      ];
+    }
+    if (key === "chicks") {
+      const base = localePath(locale, "/chicks");
+      return collections.map((collection) => ({
+        id: collection.id,
+        label: localized(collection.name, locale),
+        hint: localized(collection.region, locale),
+        href: base + "?collection=" + collection.id,
+        icon: MapPin,
+      }));
+    }
+    return collections.map((collection) => ({
+      id: collection.id,
+      label: localized(collection.name, locale),
+      hint: localized(collection.region, locale),
+      href: regionHref(locale, key as RegionKind, collection.id),
+      icon: MapPin,
+    }));
+  };
 
   const isActive = (href: string, exact?: boolean) =>
     exact ? pathname === href : pathname === href || pathname.startsWith(href + "/");
@@ -160,14 +198,15 @@ export function SiteHeader({ locale, whatsappNumber, phone, email, address, coll
           scrolled && "shadow-[0_12px_32px_-26px_rgba(27,26,20,0.55)]",
         )}
       >
-        <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-1.5 px-3 sm:gap-4 sm:px-6 lg:px-8">
           <Logo locale={locale} />
 
-          <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Primary" ref={regionRef}>
+          <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Primary" ref={menuRef}>
             {desktopNav.map((item) => {
-              if (item.kind) {
-                const kind = item.kind;
-                const isOpen = activeRegion === kind;
+              if (item.menu) {
+                const menuKey = item.menu;
+                const isOpen = activeMenu === menuKey;
+                const options = menuOptions(menuKey);
                 return (
                   <div key={item.key} className="relative">
                     <button
@@ -175,10 +214,10 @@ export function SiteHeader({ locale, whatsappNumber, phone, email, address, coll
                       aria-haspopup="menu"
                       aria-expanded={isOpen}
                       onClick={() =>
-                        setOpenRegion((current) =>
-                          current && current.kind === kind && current.path === pathname
+                        setOpenMenu((current) =>
+                          current && current.key === menuKey && current.path === pathname
                             ? null
-                            : { kind, path: pathname },
+                            : { key: menuKey, path: pathname },
                         )
                       }
                       className={cn(
@@ -201,26 +240,26 @@ export function SiteHeader({ locale, whatsappNumber, phone, email, address, coll
                         className="animate-fade-up absolute left-1/2 top-full z-50 mt-2 w-64 -translate-x-1/2 rounded-2xl border border-ink/10 bg-cream p-2 shadow-lift"
                       >
                         <p className="px-3 pb-1.5 pt-1 text-[10px] font-bold uppercase tracking-[0.18em] text-ink/40">
-                          {dict.common.chooseRegion}
+                          {menuKey === "eggs" ? dict.common.chooseType : dict.common.chooseRegion}
                         </p>
-                        {collections.map((collection) => (
+                        {options.map((option) => (
                           <Link
-                            key={collection.id}
+                            key={option.id}
                             role="menuitem"
-                            href={regionHref(locale, kind, collection.id)}
-                            onClick={() => setOpenRegion(null)}
+                            href={option.href}
+                            onClick={() => setOpenMenu(null)}
                             className="group/option flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-green/5"
                           >
                             <span className="flex min-w-0 items-center gap-2.5">
                               <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-gold/15 text-gold">
-                                <MapPin className="size-4" />
+                                <option.icon className="size-4" />
                               </span>
                               <span className="min-w-0">
                                 <span className="block truncate text-sm font-semibold text-ink">
-                                  {localized(collection.name, locale)}
+                                  {option.label}
                                 </span>
                                 <span className="mt-0.5 block truncate text-[11px] text-ink/50">
-                                  {localized(collection.region, locale)}
+                                  {option.hint}
                                 </span>
                               </span>
                             </span>
@@ -254,7 +293,7 @@ export function SiteHeader({ locale, whatsappNumber, phone, email, address, coll
             })}
           </nav>
 
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex items-center gap-1 sm:gap-2">
             <div
               className="flex items-center rounded-full border border-ink/10 bg-cream p-0.5"
               aria-label={dict.common.language}
@@ -278,10 +317,20 @@ export function SiteHeader({ locale, whatsappNumber, phone, email, address, coll
             <a
               href={telHref}
               aria-label={dict.common.call + " " + phone}
-              className="inline-flex items-center gap-1.5 rounded-full border border-ink/10 px-2.5 py-2 text-sm font-medium text-ink/70 transition-colors hover:border-green/40 hover:text-green"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-ink/10 px-2.5 text-sm font-medium text-ink/70 transition-colors hover:border-green/40 hover:text-green xl:px-3"
             >
               <Phone className="size-4" />
               <span className="hidden xl:inline">{phone}</span>
+            </a>
+
+            <a
+              href={generalHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp"
+              className="grid size-9 place-items-center rounded-full border border-ink/10 text-green transition-colors hover:border-green/40 hover:bg-green hover:text-cream xl:hidden"
+            >
+              <WhatsAppIcon className="size-4" />
             </a>
 
             <WhatsAppButton href={generalHref} size="sm" className="hidden xl:inline-flex">
@@ -292,7 +341,7 @@ export function SiteHeader({ locale, whatsappNumber, phone, email, address, coll
               type="button"
               variant="outline"
               size="icon"
-              className="lg:hidden"
+              className="size-9 lg:hidden"
               aria-label={open ? dict.common.close : dict.common.menu}
               aria-expanded={open}
               aria-controls="mobile-menu"

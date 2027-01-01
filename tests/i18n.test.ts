@@ -49,7 +49,7 @@ describe("i18n dictionaries", () => {
     expect(isLocale("te")).toBe(true);
     expect(isLocale("en")).toBe(true);
     expect(isLocale("fr")).toBe(false);
-    expect(getDictionary("te").brand.name).toBe("పల్లె పందెం కోడి");
+    expect(getDictionary("te").brand.name).toBe("Palle Pandhem Kodi");
     expect(getDictionary("en").brand.name).toBe("Palle Pandhem Kodi");
     expect(localePath("te")).toBe("/te");
     expect(localePath("en", "/eggs")).toBe("/en/eggs");

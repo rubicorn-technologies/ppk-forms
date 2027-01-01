@@ -65,7 +65,8 @@
     "shopNow": "Shop now",
     "readMore": "Read more",
     "noImage": "No image",
-    "chooseRegion": "Choose a region"
+    "chooseRegion": "Choose a region",
+    "chooseType": "Choose a type"
   },
   "units": {
     "days": "days",
@@ -182,6 +183,8 @@
     "subtitle": "Clear egg listings with mother and father bird details.",
     "fertile": "Fertile",
     "table": "Table",
+    "fertileHint": "Fertile eggs with parent bird details",
+    "tableHint": "Table eggs for everyday use",
     "parents": "Parents",
     "mother": "Mother (hen)",
     "father": "Father (cock)",

@@ -5,7 +5,7 @@
 
 ## 1. Product direction
 
-**Brand:** Palle Pandhem Kodi / పల్లె పందెం కోడి
+**Brand:** Palle Pandhem Kodi (fixed name, not translated)
 **Positioning:** Authentic native poultry from Bhimavaram and Tamil Nadu (Salem) — traditional farming, honest weights, verified breeding.
 **Default language:** Telugu (`te`). English (`en`) is one tap away.
 **Visual direction:** Minimal, warm, natural South Indian. Block-print / Kalamkari-inspired line art, kolam dot grids, generous warm-white space, deep farm green, harvest gold, earth black. No stock-photo gloss, no visual clutter.
@@ -125,7 +125,7 @@ scripts/        smoke-test.mjs, seed-assets.mjs
 ### WhatsApp
 - Every product card and detail page builds a localized prefilled message:
   - EN: `Hello, I am interested in {name} ({id}) from Palle Pandhem Kodi. Please share availability and further details.`
-  - TE: `నమస్తే, నాకు పల్లె పందెం కోడి నుండి {name} ({id}) పై ఆసక్తి ఉంది. లభ్యత మరియు మరిన్ని వివరాలు తెలియజేయండి.`
+  - TE: `నమస్తే, నాకు Palle Pandhem Kodi నుండి {name} ({id}) పై ఆసక్తి ఉంది. లభ్యత మరియు మరిన్ని వివరాలు తెలియజేయండి.`
 - Number comes from admin settings (fallback `WHATSAPP_NUMBER` env). Click-to-chat only; no checkout or enquiry database.
 
 ## 3. Build phases

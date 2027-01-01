@@ -47,7 +47,7 @@ export function SiteFooter({ locale, settings, collections }: SiteFooterProps) {
               </span>
               <span className="flex flex-col leading-none">
                 <span className="font-display text-xl font-semibold tracking-tight text-cream">
-                  {locale === "te" ? "పల్లె పందెం కోడి" : "Palle Pandhem Kodi"}
+                  Palle Pandhem Kodi
                 </span>
                 <span className="mt-1.5 text-[9px] font-bold uppercase tracking-[0.22em] text-cream/60">
                   {locale === "te" ? "నాటు కోళ్ల ఫారం" : "Native Poultry · Farm"}
@@ -149,12 +149,8 @@ export function SiteFooter({ locale, settings, collections }: SiteFooterProps) {
           <p>© {year} {localized(settings.businessName, locale)}. {dict.footer.rights}</p>
           <div className="flex items-center gap-5">
             <Link href="/admin/login" className="transition-colors hover:text-cream">{dict.footer.admin}</Link>
-            {locale === "en" && (
-              <>
-                <span className="hidden sm:inline">·</span>
-                <span>{dict.brand.latin}</span>
-              </>
-            )}
+            <span className="hidden sm:inline">·</span>
+            <span>{dict.brand.latin}</span>
           </div>
         </div>
       </div>

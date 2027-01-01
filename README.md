@@ -1,4 +1,4 @@
-# పల్లె పందెం కోడి · Palle Pandhem Kodi
+# Palle Pandhem Kodi
 
 A bilingual (Telugu default + English) native poultry catalogue and a single-admin ERP for **Bhimavaram** and **Tamil Nadu (Salem)** collections — male birds, female birds, breeder pairs, eggs, chicks and KG sale.
 

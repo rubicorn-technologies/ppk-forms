@@ -18,16 +18,20 @@ export default async function ChicksPage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ age?: string }>;
+  searchParams: Promise<{ age?: string; collection?: string }>;
 }) {
   const { locale: raw } = await params;
   if (!isLocale(raw)) notFound();
   const locale = raw as Locale;
   const dict = getDictionary(locale);
-  const { age: rawAge } = await searchParams;
+  const { age: rawAge, collection: rawCollection } = await searchParams;
   const { chicks, collections, settings } = await getPublicCatalogue();
   const activeAge = AGE_BUCKETS.some((bucket) => bucket.id === rawAge) ? (rawAge as string) : "all";
-  const sorted = [...chicks].sort(
+  const activeCollection = collections.some((item) => item.id === rawCollection)
+    ? (rawCollection as string)
+    : "all";
+  const scoped = activeCollection === "all" ? chicks : chicks.filter((chick) => chick.collectionId === activeCollection);
+  const sorted = [...scoped].sort(
     (a, b) => Number(b.featured) - Number(a.featured) || a.ageDays - b.ageDays,
   );
   const filtered = activeAge === "all" ? sorted : filterChicksByAge(sorted, activeAge);
@@ -37,13 +41,46 @@ export default async function ChicksPage({
     return collection ? localized(collection.name, locale) : "";
   };
 
+  const base = localePath(locale, "/chicks");
+  const ageHref = (ageId: string | null) => {
+    const params = new URLSearchParams();
+    if (ageId) params.set("age", ageId);
+    if (activeCollection !== "all") params.set("collection", activeCollection);
+    const qs = params.toString();
+    return base + (qs ? "?" + qs : "");
+  };
+  const collectionHref = (collectionId: string | null) => {
+    const params = new URLSearchParams();
+    if (activeAge !== "all") params.set("age", activeAge);
+    if (collectionId) params.set("collection", collectionId);
+    const qs = params.toString();
+    return base + (qs ? "?" + qs : "");
+  };
+
   const tabs = [
-    { href: localePath(locale, "/chicks"), label: dict.chicks.allAges, count: chicks.length, active: activeAge === "all" },
+    { href: ageHref(null), label: dict.chicks.allAges, count: scoped.length, active: activeAge === "all" },
     ...AGE_BUCKETS.map((bucket) => ({
-      href: localePath(locale, "/chicks") + "?age=" + bucket.id,
+      href: ageHref(bucket.id),
       label: ageBucketLabel(bucket.id, dict),
-      count: filterChicksByAge(chicks, bucket.id).length,
+      count: filterChicksByAge(scoped, bucket.id).length,
       active: activeAge === bucket.id,
+    })),
+  ];
+  const regionTabs = [
+    {
+      href: collectionHref(null),
+      label: dict.collections.allRegions,
+      count: activeAge === "all" ? chicks.length : filterChicksByAge(chicks, activeAge).length,
+      active: activeCollection === "all",
+    },
+    ...collections.map((collection) => ({
+      href: collectionHref(collection.id),
+      label: localized(collection.name, locale),
+      count: filterChicksByAge(
+        chicks.filter((chick) => chick.collectionId === collection.id),
+        activeAge,
+      ).length,
+      active: activeCollection === collection.id,
     })),
   ];
 
@@ -75,6 +112,10 @@ export default async function ChicksPage({
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <FilterTabs tabs={tabs} />
           <span className="text-xs text-ink/45">{filtered.length} {dict.nav.chicks}</span>
+        </div>
+
+        <div className="mt-4">
+          <FilterTabs tabs={regionTabs} />
         </div>
 
         {filtered.length > 0 ? (

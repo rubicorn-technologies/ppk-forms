@@ -119,7 +119,7 @@ async function main() {
   check("public catalogue never exposes drafts", !draftLeak);
 
   const home = await request("/te");
-  check("GET /te renders the Telugu home page", home.status === 200 && home.text.includes("పల్లె పందెం కోడి"), "status " + home.status);
+  check("GET /te renders the Telugu home page", home.status === 200 && home.text.includes("Palle Pandhem Kodi"), "status " + home.status);
   const homeEn = await request("/en");
   check("GET /en renders the English home page", homeEn.status === 200 && homeEn.text.includes("Palle Pandhem Kodi"), "status " + homeEn.status);
   const root = await request("/");
