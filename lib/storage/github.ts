@@ -18,6 +18,7 @@ const BACKUP_FILES: DataFile[] = [
   "eggs.json",
   "chicks.json",
   "kg-sale.json",
+  "sales.json",
   "activity.json",
 ];
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
@@ -44,7 +45,7 @@ async function gh(path: string, init: RequestInit = {}): Promise<Response> {
       Authorization: "Bearer " + TOKEN,
       Accept: "application/vnd.github+json",
       "X-GitHub-Api-Version": "2022-11-28",
-      "User-Agent": "palle-natu-kodi",
+      "User-Agent": "palle-pandhem-kodi",
       ...(init.headers ?? {}),
     },
     cache: "no-store",
@@ -132,7 +133,7 @@ export const githubStorage: StorageAdapter = {
     if (cached !== undefined) return cached;
     const existing = await getFile("data/" + file);
     if (!existing) {
-      if (file === "activity.json") return [] as T;
+      if (file === "activity.json" || file === "sales.json") return [] as T;
       throw new Error("Missing data file in GitHub: data/" + file);
     }
     const data = JSON.parse(existing.content) as T;
@@ -147,7 +148,9 @@ export const githubStorage: StorageAdapter = {
   async mutateData<T>(file: DataFile, mutator: (current: T) => T | Promise<T>): Promise<T> {
     for (let attempt = 0; attempt < 4; attempt += 1) {
       const existing = await getFile("data/" + file);
-      const current = existing ? (JSON.parse(existing.content) as T) : ((file === "activity.json" ? [] : null) as T);
+      const current = existing
+        ? (JSON.parse(existing.content) as T)
+        : ((file === "activity.json" || file === "sales.json" ? [] : null) as T);
       const next = await mutator(current);
       try {
         await putFile(
@@ -200,12 +203,16 @@ export const githubStorage: StorageAdapter = {
     const data: Partial<Record<DataFile, unknown>> = {};
     for (const file of BACKUP_FILES) {
       const existing = await getFile("data/" + file);
-      data[file] = existing ? JSON.parse(existing.content) : file === "activity.json" ? [] : null;
+      data[file] = existing
+        ? JSON.parse(existing.content)
+        : file === "activity.json" || file === "sales.json"
+          ? []
+          : null;
     }
     const createdAt = nowIso();
     const id = "backup-" + createdAt.replace(/[:.]/g, "-");
     const counts: Record<string, number> = {};
-    for (const key of ["birds", "eggs", "chicks", "kg-sale", "collections", "categories"] as const) {
+    for (const key of ["birds", "eggs", "chicks", "kg-sale", "collections", "categories", "sales"] as const) {
       const value = data[(key + ".json") as DataFile];
       counts[key] = Array.isArray(value) ? value.length : 0;
     }

@@ -41,16 +41,16 @@ export function SiteFooter({ locale, settings, collections }: SiteFooterProps) {
       <div className="relative mx-auto max-w-7xl px-4 pb-8 pt-16 sm:px-6 lg:px-8 lg:pt-20">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
           <div>
-            <Link href={"/" + locale} className="group inline-flex items-center gap-3.5" aria-label="Palle Natu Kodi">
+            <Link href={"/" + locale} className="group inline-flex items-center gap-3.5" aria-label="Palle Pandhem Kodi">
               <span className="grid size-20 shrink-0 place-items-center overflow-hidden rounded-2xl bg-[#FEF8E9] p-1.5 shadow-[0_16px_32px_-18px_rgba(0,0,0,0.65)] ring-2 ring-gold/60 transition-transform duration-500 group-hover:-rotate-3">
                 <Image src="/logo.webp" alt="Palle Pandhem Kodi Farm" width={72} height={72} unoptimized className="size-full object-contain" />
               </span>
               <span className="flex flex-col leading-none">
                 <span className="font-display text-xl font-semibold tracking-tight text-cream">
-                  {locale === "te" ? "పల్లె నాటు కోడి" : "Palle Natu Kodi"}
+                  {locale === "te" ? "పల్లె పండెం కోడి" : "Palle Pandhem Kodi"}
                 </span>
                 <span className="mt-1.5 text-[9px] font-bold uppercase tracking-[0.22em] text-cream/60">
-                  Palle Pandhem Kodi · Farm
+                  {locale === "te" ? "నాటు కోళ్ల ఫారం" : "Native Poultry · Farm"}
                 </span>
               </span>
             </Link>

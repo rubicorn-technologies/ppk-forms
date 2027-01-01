@@ -49,8 +49,8 @@ describe("i18n dictionaries", () => {
     expect(isLocale("te")).toBe(true);
     expect(isLocale("en")).toBe(true);
     expect(isLocale("fr")).toBe(false);
-    expect(getDictionary("te").brand.name).toBe("పల్లె నాటు కోడి");
-    expect(getDictionary("en").brand.name).toBe("Palle Natu Kodi");
+    expect(getDictionary("te").brand.name).toBe("పల్లె పండెం కోడి");
+    expect(getDictionary("en").brand.name).toBe("Palle Pandhem Kodi");
     expect(localePath("te")).toBe("/te");
     expect(localePath("en", "/eggs")).toBe("/en/eggs");
     expect(localePath("te", "collections/bhimavaram")).toBe("/te/collections/bhimavaram");

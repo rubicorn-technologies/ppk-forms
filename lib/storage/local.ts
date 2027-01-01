@@ -7,9 +7,9 @@ import { cacheKey, getCached, invalidateCache, setCached } from "@/lib/cache";
 import { generateId, nowIso, slugify } from "@/lib/utils";
 import type { StorageAdapter } from "./types";
 
-const DATA_DIR = process.env.PNK_DATA_DIR || path.join(process.cwd(), "data");
-const PUBLIC_DIR = process.env.PNK_PUBLIC_DIR || path.join(process.cwd(), "public");
-const UPLOAD_DIR = process.env.PNK_UPLOAD_DIR || path.join(PUBLIC_DIR, "uploads");
+const DATA_DIR = process.env.PPK_DATA_DIR || path.join(process.cwd(), "data");
+const PUBLIC_DIR = process.env.PPK_PUBLIC_DIR || path.join(process.cwd(), "public");
+const UPLOAD_DIR = process.env.PPK_UPLOAD_DIR || path.join(PUBLIC_DIR, "uploads");
 const SEED_IMAGE_DIR = path.join(PUBLIC_DIR, "images");
 const BACKUP_DIR = path.join(DATA_DIR, "backups");
 const BACKUP_FILES: DataFile[] = [
@@ -20,6 +20,7 @@ const BACKUP_FILES: DataFile[] = [
   "eggs.json",
   "chicks.json",
   "kg-sale.json",
+  "sales.json",
   "activity.json",
 ];
 const IMAGE_EXTENSIONS = new Set([".svg", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif"]);
@@ -103,7 +104,7 @@ export const localStorage: StorageAdapter = {
       setCached(key, data, 2_000);
       return data;
     } catch (error) {
-      if (file === "activity.json") return [] as T;
+      if (file === "activity.json" || file === "sales.json") return [] as T;
       throw error;
     }
   },
@@ -174,13 +175,13 @@ export const localStorage: StorageAdapter = {
       try {
         data[file] = await readRaw(file);
       } catch {
-        data[file] = file === "activity.json" ? [] : null;
+        data[file] = file === "activity.json" || file === "sales.json" ? [] : null;
       }
     }
     const createdAt = nowIso();
     const id = "backup-" + createdAt.replace(/[:.]/g, "-");
     const counts: Record<string, number> = {};
-    for (const key of ["birds", "eggs", "chicks", "kg-sale", "collections", "categories"] as const) {
+    for (const key of ["birds", "eggs", "chicks", "kg-sale", "collections", "categories", "sales"] as const) {
       const value = data[(key + ".json") as DataFile];
       counts[key] = Array.isArray(value) ? value.length : 0;
     }

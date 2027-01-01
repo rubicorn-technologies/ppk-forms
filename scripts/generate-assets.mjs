@@ -285,8 +285,8 @@ async function main() {
   <circle cx="900" cy="315" r="310" fill="none" stroke="${GREEN}" stroke-width="3" stroke-dasharray="5 12" opacity="0.45"/>
   <circle cx="900" cy="315" r="250" fill="${TEAL}" opacity="0.08"/>
   <rect x="0" y="0" width="14" height="630" fill="${GREEN}"/>
-  <text x="80" y="160" font-family="Manrope, Arial, sans-serif" font-size="26" font-weight="800" fill="${TEAL}" letter-spacing="6">PALLE NATU KODI</text>
-  <text x="80" y="278" font-family="Noto Sans Telugu, Manrope, Arial, sans-serif" font-size="76" font-weight="800" fill="${GREEN}">పల్లె నాటు కోడి</text>
+  <text x="80" y="160" font-family="Manrope, Arial, sans-serif" font-size="26" font-weight="800" fill="${TEAL}" letter-spacing="6">PALLE PANDHEM KODI</text>
+  <text x="80" y="278" font-family="Noto Sans Telugu, Manrope, Arial, sans-serif" font-size="76" font-weight="800" fill="${GREEN}">పల్లె పండెం కోడి</text>
   <text x="80" y="356" font-family="Manrope, Arial, sans-serif" font-size="32" font-weight="600" fill="${INK}" opacity="0.72">Native poultry · Bhimavaram &amp; Tamil Nadu (Salem)</text>
   <rect x="80" y="418" width="330" height="64" rx="32" fill="${ORANGE}"/>
   <text x="245" y="458" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-size="24" font-weight="700" fill="${CREAM}">WhatsApp Enquiry</text>

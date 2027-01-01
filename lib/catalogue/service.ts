@@ -8,6 +8,7 @@ import type {
   Collection,
   Egg,
   KgSale,
+  Sale,
   Settings,
 } from "@/types";
 import { publishedOnly, sortByOrder } from "./queries";
@@ -44,6 +45,10 @@ export const getKgSale = cache(async (): Promise<KgSale[]> => {
   return storage.readData<KgSale[]>("kg-sale.json");
 });
 
+export const getSales = cache(async (): Promise<Sale[]> => {
+  return storage.readData<Sale[]>("sales.json");
+});
+
 export const getActivity = cache(async (): Promise<Activity[]> => {
   const list = await storage.readData<Activity[]>("activity.json");
   return [...list].sort((a, b) => b.at.localeCompare(a.at));
@@ -71,7 +76,7 @@ export const getPublicCatalogue = cache(async () => {
 });
 
 export const getAdminCatalogue = cache(async () => {
-  const [settings, collections, categories, birds, eggs, chicks, kg, activity] = await Promise.all([
+  const [settings, collections, categories, birds, eggs, chicks, kg, sales, activity] = await Promise.all([
     getSettings(),
     getCollections(),
     getCategories(),
@@ -79,7 +84,8 @@ export const getAdminCatalogue = cache(async () => {
     getEggs(),
     getChicks(),
     getKgSale(),
+    getSales(),
     getActivity(),
   ]);
-  return { settings, collections, categories, birds, eggs, chicks, kg, activity };
+  return { settings, collections, categories, birds, eggs, chicks, kg, sales, activity };
 });

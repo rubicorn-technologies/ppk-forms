@@ -30,6 +30,7 @@ export const ENTITY_CONFIG: Record<EntityKey, EntityConfig> = {
   "kg-sale": { file: "kg-sale.json", prefix: "KG", label: "KG Sale", supportsDuplicate: true, stock: true },
   collections: { file: "collections.json", label: "Collection", supportsDuplicate: false, stock: false },
   categories: { file: "categories.json", label: "Category", supportsDuplicate: false, stock: false },
+  sales: { file: "sales.json", prefix: "SALE", label: "Sale", supportsDuplicate: false, stock: false },
 };
 
 export function isEntityKey(value: string): value is EntityKey {

@@ -122,6 +122,38 @@ export const categoryInputSchema = z.object({
   published: z.boolean(),
 });
 
+export const saleInputSchema = z
+  .object({
+    date: trimmed.regex(/^\d{4}-\d{2}-\d{2}$/, "Use a valid date (YYYY-MM-DD)"),
+    customerName: trimmed.min(1, "Customer name is required"),
+    customerPhone: trimmed.default(""),
+    itemType: z.enum(["bird", "egg", "chick", "kg-sale", "other"]),
+    itemId: optionalIdSchema,
+    itemName: trimmed.min(1, "Item name is required"),
+    quantity: z.number().positive("Quantity must be greater than 0"),
+    unit: trimmed.min(1, "Unit is required"),
+    unitPrice: z.number().nonnegative("Unit price cannot be negative"),
+    total: z.number().nonnegative("Total cannot be negative"),
+    amountPaid: z.number().nonnegative("Amount paid cannot be negative").default(0),
+    paymentStatus: z.enum(["paid", "pending", "partial"]),
+    paymentMethod: z.enum(["cash", "upi", "bank", "other"]),
+    notes: trimmed.default(""),
+  })
+  .superRefine((value, ctx) => {
+    if (value.paymentStatus === "partial" && (value.amountPaid <= 0 || value.amountPaid >= value.total)) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["amountPaid"],
+        message: "For a partial payment, amount paid must be more than 0 and less than the total",
+      });
+    }
+  })
+  .transform((value) => ({
+    ...value,
+    amountPaid:
+      value.paymentStatus === "paid" ? value.total : value.paymentStatus === "pending" ? 0 : value.amountPaid,
+  }));
+
 export const settingsSchema = z.object({
   businessName: localizedTextSchema,
   tagline: localizedTextSchema,
@@ -148,6 +180,7 @@ export type KgSaleInput = z.infer<typeof kgSaleInputSchema>;
 export type CollectionInput = z.infer<typeof collectionInputSchema>;
 export type CategoryInput = z.infer<typeof categoryInputSchema>;
 export type SettingsInput = z.infer<typeof settingsSchema>;
+export type SaleInput = z.infer<typeof saleInputSchema>;
 
 export const inputSchemas = {
   birds: birdInputSchema,
@@ -156,6 +189,7 @@ export const inputSchemas = {
   "kg-sale": kgSaleInputSchema,
   collections: collectionInputSchema,
   categories: categoryInputSchema,
+  sales: saleInputSchema,
 } as const;
 
 export function formatZodIssues(error: z.ZodError): string {

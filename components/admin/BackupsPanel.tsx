@@ -63,7 +63,7 @@ export function BackupsPanel({ initialBackups }: { initialBackups: BackupMeta[] 
         <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold">Safety</p>
         <h1 className="mt-1 font-display text-3xl font-semibold tracking-tight text-ink">Backups</h1>
         <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-ink/55">
-          Snapshots of all catalogue data (settings, collections, categories, birds, eggs, chicks, KG sale and activity).
+          Snapshots of all catalogue and sales data (settings, collections, categories, birds, eggs, chicks, KG sale, sales and activity).
           Restoring replaces the current data with the snapshot.
         </p>
       </div>

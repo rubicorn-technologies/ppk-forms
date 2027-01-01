@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: { absolute: "Admin · Palle Natu Kodi" },
+  title: { absolute: "Admin · Palle Pandhem Kodi" },
   robots: { index: false, follow: false },
 };
 

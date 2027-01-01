@@ -136,6 +136,27 @@ export interface Settings {
   seoDescription: LocalizedText;
 }
 
+export type SaleItemType = "bird" | "egg" | "chick" | "kg-sale" | "other";
+export type PaymentStatus = "paid" | "pending" | "partial";
+export type PaymentMethod = "cash" | "upi" | "bank" | "other";
+
+export interface Sale extends BaseRecord {
+  date: string;
+  customerName: string;
+  customerPhone: string;
+  itemType: SaleItemType;
+  itemId?: string;
+  itemName: string;
+  quantity: number;
+  unit: string;
+  unitPrice: number;
+  total: number;
+  amountPaid: number;
+  paymentStatus: PaymentStatus;
+  paymentMethod: PaymentMethod;
+  notes?: string;
+}
+
 export interface Activity {
   id: string;
   at: string;
@@ -170,6 +191,7 @@ export type DataFile =
   | "eggs.json"
   | "chicks.json"
   | "kg-sale.json"
+  | "sales.json"
   | "activity.json";
 
 export type EntityKey =
@@ -178,6 +200,9 @@ export type EntityKey =
   | "chicks"
   | "kg-sale"
   | "collections"
-  | "categories";
+  | "categories"
+  | "sales";
 
-export type AnyRecord = Bird | Egg | Chick | KgSale | Collection | Category;
+export type CatalogueEntityKey = Exclude<EntityKey, "sales">;
+
+export type AnyRecord = Bird | Egg | Chick | KgSale | Collection | Category | Sale;

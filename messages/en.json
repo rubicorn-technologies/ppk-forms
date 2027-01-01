@@ -1,7 +1,7 @@
 {
   "brand": {
-    "name": "Palle Natu Kodi",
-    "latin": "PALLE NATU KODI",
+    "name": "Palle Pandhem Kodi",
+    "latin": "PALLE PANDHEM KODI",
     "tagline": "Natural native poultry · Traditional farming · Trusted breeding"
   },
   "nav": {
@@ -111,7 +111,7 @@
     "recentTitle": "Recently added",
     "recentSubtitle": "New birds added to the collection.",
     "whyEyebrow": "Our way",
-    "whyTitle": "Why Palle Natu Kodi?",
+    "whyTitle": "Why Palle Pandhem Kodi?",
     "whySubtitle": "Traditional rearing, transparent prices, direct from the farmer to you.",
     "why1Title": "Verified parent lines",
     "why1Text": "Every egg and chick shows the mother and father birds behind it.",
@@ -124,7 +124,7 @@
     "ctaTitle": "Choose your native bird today.",
     "ctaText": "Send a WhatsApp message for availability, price and delivery details. We reply personally.",
     "ctaButton": "Send a WhatsApp message",
-    "ctaPreview": "Hello, I would like to know more about native poultry from Palle Natu Kodi.",
+    "ctaPreview": "Hello, I would like to know more about native poultry from Palle Pandhem Kodi.",
     "varietiesEyebrow": "Types",
     "varietiesNote": "Everything one tap away",
     "fighters": "Fighters",
@@ -230,7 +230,7 @@
   "about": {
     "eyebrow": "About us",
     "title": "From the village to your home",
-    "subtitle": "Palle Natu Kodi is a small family farming initiative. Our love for native poultry is our business.",
+    "subtitle": "Palle Pandhem Kodi is a small family farming initiative. Our love for native poultry is our business.",
     "storyTitle": "Our story",
     "story1": "We work directly with farmers who raise native birds traditionally in Bhimavaram and Tamil Nadu (Salem).",
     "story2": "We record the real age, weight and parent details of every bird. Our goal is to give you confidence that you are choosing the right bird.",
@@ -283,9 +283,9 @@
     "admin": "Admin login"
   },
   "whatsapp": {
-    "general": "Hello, I would like to know more about native poultry from Palle Natu Kodi.",
-    "product": "Hello, I am interested in {name} ({id}) from Palle Natu Kodi. Please share availability and further details.",
-    "kg": "Hello, I am interested in {name} ({id}) from Palle Natu Kodi. I need {weight} kg. Estimated total is ₹{total}. Please share availability and further details.",
+    "general": "Hello, I would like to know more about native poultry from Palle Pandhem Kodi.",
+    "product": "Hello, I am interested in {name} ({id}) from Palle Pandhem Kodi. Please share availability and further details.",
+    "kg": "Hello, I am interested in {name} ({id}) from Palle Pandhem Kodi. I need {weight} kg. Estimated total is ₹{total}. Please share availability and further details.",
     "contact": "Hello, my name is {name}. {message} My phone number is {phone}."
   }
 }

@@ -71,7 +71,7 @@ export function getSessionSecret(): string {
   if (process.env.NODE_ENV === "production") {
     throw new Error("SESSION_SECRET is not configured. Set a 32+ character secret in the environment.");
   }
-  return "palle-natu-kodi-local-dev-secret-change-me";
+  return "palle-pandhem-kodi-local-dev-secret-change-me";
 }
 
 export async function getSession(): Promise<SessionPayload | null> {

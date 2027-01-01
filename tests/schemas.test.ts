@@ -7,6 +7,7 @@ import {
   eggInputSchema,
   formatZodIssues,
   kgSaleInputSchema,
+  saleInputSchema,
   settingsSchema,
 } from "@/lib/validation/schemas";
 import settingsSeed from "@/data/settings.json";
@@ -16,6 +17,7 @@ import chicksSeed from "@/data/chicks.json";
 import kgSeed from "@/data/kg-sale.json";
 import collectionsSeed from "@/data/collections.json";
 import categoriesSeed from "@/data/categories.json";
+import salesSeed from "@/data/sales.json";
 
 const validBird = {
   name: { te: "కోడి", en: "Bird" },
@@ -108,6 +110,33 @@ describe("input schemas", () => {
     expect(settingsSchema.safeParse({ ...settingsSeed, email: "not-an-email" }).success).toBe(false);
   });
 
+  it("validates sales and normalises paid/pending amounts", () => {
+    const validSale = {
+      date: "2027-01-01",
+      customerName: "Test Customer",
+      customerPhone: "9876543210",
+      itemType: "bird",
+      itemId: "BRD-001",
+      itemName: "Bhimavaram Fighter",
+      quantity: 1,
+      unit: "bird",
+      unitPrice: 5000,
+      total: 5000,
+      amountPaid: 0,
+      paymentStatus: "paid",
+      paymentMethod: "upi",
+      notes: "",
+    };
+    expect(saleInputSchema.parse(validSale).amountPaid).toBe(5000);
+    expect(saleInputSchema.parse({ ...validSale, paymentStatus: "pending", amountPaid: 5000 }).amountPaid).toBe(0);
+    expect(saleInputSchema.parse({ ...validSale, paymentStatus: "partial", amountPaid: 2000 }).amountPaid).toBe(2000);
+    expect(saleInputSchema.safeParse({ ...validSale, paymentStatus: "partial", amountPaid: 0 }).success).toBe(false);
+    expect(saleInputSchema.safeParse({ ...validSale, paymentStatus: "partial", amountPaid: 5000 }).success).toBe(false);
+    expect(saleInputSchema.safeParse({ ...validSale, quantity: 0 }).success).toBe(false);
+    expect(saleInputSchema.safeParse({ ...validSale, date: "01-01-2027" }).success).toBe(false);
+    expect(saleInputSchema.safeParse({ ...validSale, itemType: "cow" }).success).toBe(false);
+  });
+
   it("every seed record passes its schema", () => {
     for (const bird of birdsSeed) expect(birdInputSchema.safeParse(bird).success, bird.id).toBe(true);
     for (const egg of eggsSeed) expect(eggInputSchema.safeParse(egg).success, egg.id).toBe(true);
@@ -115,5 +144,6 @@ describe("input schemas", () => {
     for (const item of kgSeed) expect(kgSaleInputSchema.safeParse(item).success, item.id).toBe(true);
     for (const collection of collectionsSeed) expect(collectionInputSchema.safeParse(collection).success, collection.id).toBe(true);
     for (const category of categoriesSeed) expect(categoryInputSchema.safeParse(category).success, category.id).toBe(true);
+    for (const sale of salesSeed) expect(saleInputSchema.safeParse(sale).success, sale.id).toBe(true);
   });
 });

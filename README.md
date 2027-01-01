@@ -1,4 +1,4 @@
-# పల్లె నాటు కోడి · Palle Natu Kodi
+# పల్లె పండెం కోడి · Palle Pandhem Kodi
 
 A bilingual (Telugu default + English) native poultry catalogue and a single-admin ERP for **Bhimavaram** and **Tamil Nadu (Salem)** collections — male birds, female birds, breeder pairs, eggs, chicks and KG sale.
 
@@ -12,12 +12,13 @@ npm install
 npm run dev
 ```
 
-- Website: http://localhost:3000 (redirects to `/te`; switch to English with the TE/EN toggle)
-- Admin ERP: http://localhost:3000/admin/login
+- Website: http://localhost:3001 (redirects to `/te`; switch to English with the TE/EN toggle)
+- Admin ERP: http://localhost:3001/admin/login
+- Production: https://ppk-forms.vercel.app (Vercel project `ppk-forms`, GitHub repo `rubicorn-technologies/ppk-forms`)
 - Admin sign-in: **Google OAuth only** — add `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `ADMIN_EMAILS` to `.env.local` (see "Environment" below)
 
 ```bash
-npm run test     # Vitest unit tests (43 tests)
+npm run test     # Vitest unit tests (50 tests)
 npm run lint     # ESLint
 npm run build    # Production build
 npm run smoke    # End-to-end smoke test against a running server
@@ -59,12 +60,13 @@ Never commit `.env.local` — it is gitignored.
 ### Admin ERP (`/admin`)
 
 - Single super-admin sign-in with **Google OAuth only** (email allowlist via `ADMIN_EMAILS`, ID token verified against Google's JWKS, HMAC-signed `HttpOnly`, `SameSite=Lax` cookie, `Secure` in production, 8-hour expiry, throttling after 5 failed attempts, no registration, no passwords).
-- **Overview** dashboard with counts, per-collection breakdown, recently added items and recent activity.
+- **Overview** dashboard with a sales dashboard (today / this month / pending / all-time revenue, 6-month revenue chart, top selling items, recent sales) plus catalogue counts, per-collection breakdown, recently added items and recent activity.
+- **Sales** — record every sale closed over WhatsApp, phone or in person (date, customer, item linked to the catalogue, quantity, unit price, total, paid amount, payment status, payment method, notes), filter by month / status / item type, mark a sale as paid, edit, delete and export the filtered list to CSV.
 - **Birds**, **Breeder Pairs**, **Eggs**, **Chicks**, **KG Sale**, **Collections**, **Categories** — create, edit, duplicate (products), delete with referential guards, publish/unpublish, feature/unfeature, preview on the website, search and filter.
 - **Images** — upload (converted to WebP, max 1600px, 8 MB limit), browse the media library, copy paths, delete uploads. Inside every product form: upload, pick from library, reorder, set primary, remove.
 - **Settings** — business name, tagline, description, WhatsApp number, phone, email, address, hours, social links, SEO text, default language.
 - **Activity** — audit trail of every create, update, publish, upload, backup and restore (latest 500 entries).
-- **Backups** — create JSON snapshots of all catalogue data and restore them.
+- **Backups** — create JSON snapshots of all catalogue and sales data and restore them.
 
 ### Design
 
@@ -82,10 +84,10 @@ app/
   admin/               Admin ERP (login + protected pages)
   api/                 Route handlers: auth, public catalogue, admin CRUD, media, backups, settings, health
 components/
-  admin/               Admin shell, entity manager, image picker, media library, settings, backups
+  admin/               Admin shell, entity manager, sales manager, image picker, media library, settings, backups
   catalogue/           Product cards, gallery, filters, KG calculator, contact form
   layout/ shared/ ui/  Header, footer, primitives and shared UI
-data/                  Local JSON "database" (settings, collections, categories, birds, eggs, chicks, kg-sale, activity)
+data/                  Local JSON "database" (settings, collections, categories, birds, eggs, chicks, kg-sale, sales, activity)
 lib/
   api/                 Generic entity CRUD, validation errors, activity logging, revalidation
   auth/                Google OAuth, HMAC sessions, throttling, origin guard
@@ -122,8 +124,8 @@ The catalogue ships with realistic **seed data** and **local SVG illustrations**
 4. **Logo** — replace `public/logo.png` with the final emblem and run `node scripts/prepare-logo.mjs` to regenerate the header mark, transparent hero logo, app icons and OG cover.
 5. **Domain** — set `NEXT_PUBLIC_SITE_URL` and update metadata if needed.
 6. **Admin auth (Google OAuth)** — in Google Cloud Console create an OAuth consent screen and a **Web application** OAuth client with:
-   - Authorized JavaScript origins: `http://localhost:3001` and your production URL
-   - Authorized redirect URIs: `http://localhost:3001/api/auth/google/callback` and `https://<your-domain>/api/auth/google/callback`
+   - Authorized JavaScript origins: `http://localhost:3001` and `https://ppk-forms.vercel.app`
+   - Authorized redirect URIs: `http://localhost:3001/api/auth/google/callback` and `https://ppk-forms.vercel.app/api/auth/google/callback`
 
    Then set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `ADMIN_EMAILS` (your Gmail) and a fresh `SESSION_SECRET` in `.env.local` / Vercel.
 

@@ -64,7 +64,7 @@ export function LoginForm({ errorCode }: { errorCode?: string }) {
             </span>
             <h1 className="mt-5 font-display text-3xl font-semibold tracking-tight text-ink">Admin sign in</h1>
             <p className="mt-2 text-sm leading-relaxed text-ink/55">
-              Use your Google account to manage the Palle Natu Kodi catalogue.
+              Use your Google account to manage the Palle Pandhem Kodi catalogue.
             </p>
           </div>
 

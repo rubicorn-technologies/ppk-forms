@@ -1,4 +1,4 @@
-import type { EntityKey } from "@/types";
+import type { CatalogueEntityKey } from "@/types";
 
 export type FieldType =
   | "text"
@@ -168,7 +168,7 @@ const categoryFields: FieldDef[] = [
   { path: "published", label: "Published on website", type: "switch" },
 ];
 
-export const ENTITY_UI: Record<EntityKey, EntityUIConfig> = {
+export const ENTITY_UI: Record<CatalogueEntityKey, EntityUIConfig> = {
   birds: {
     title: "Birds",
     description: "Male birds, female birds and breeder pairs across every collection.",

@@ -14,6 +14,7 @@ import {
   Feather,
   FolderTree,
   Image as ImageIcon,
+  IndianRupee,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -28,6 +29,7 @@ import { cn } from "@/lib/utils";
 
 const NAV = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard, exact: true },
+  { href: "/admin/sales", label: "Sales", icon: IndianRupee },
   { href: "/admin/birds", label: "Birds", icon: Bird },
   { href: "/admin/collections", label: "Collections", icon: FolderTree },
   { href: "/admin/breeders", label: "Breeder Pairs", icon: Users },
@@ -173,7 +175,7 @@ export function AdminShell({ children, email }: { children: React.ReactNode; ema
             </span>
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-teal">Admin ERP</p>
-              <p className="text-sm font-semibold text-ink">Palle Natu Kodi</p>
+              <p className="text-sm font-semibold text-ink">Palle Pandhem Kodi</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
