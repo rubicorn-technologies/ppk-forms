@@ -23,7 +23,7 @@ export function Logo({ locale, href, tone = "dark", compact = false, className }
       {!compact && (
         <span className="flex flex-col leading-none">
           <span className={cn("font-display text-[1.15rem] font-semibold tracking-tight", primary)}>
-            {locale === "te" ? "పల్లె పండెం కోడి" : "Palle Pandhem Kodi"}
+            {locale === "te" ? "పల్లె పందెం కోడి" : "Palle Pandhem Kodi"}
           </span>
           <span className={cn("mt-1 text-[9px] font-bold uppercase tracking-[0.22em]", secondary)}>
             {locale === "te" ? "నాటు కోళ్ల ఫారం" : "Native Poultry · Farm"}

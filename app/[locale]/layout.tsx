@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { LocaleSync } from "@/components/layout/LocaleSync";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { WhatsAppFab } from "@/components/layout/WhatsAppFab";
 import { getCollections, getSettings } from "@/lib/catalogue/service";
 import { getDictionary, isLocale, locales } from "@/lib/i18n/config";
@@ -67,6 +68,8 @@ export default async function LocaleLayout({
       />
       <main className="min-h-[60vh]">{children}</main>
       <SiteFooter locale={locale} settings={settings} collections={publishedCollections} />
+      <div className="h-[76px] lg:hidden" aria-hidden="true" />
+      <MobileBottomNav locale={locale} />
       <WhatsAppFab
         locale={locale}
         whatsappNumber={settings.whatsappNumber}

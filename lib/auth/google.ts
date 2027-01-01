@@ -81,7 +81,10 @@ export async function exchangeCodeForIdToken(config: GoogleConfig, code: string)
     }),
     cache: "no-store",
   });
-  if (!response.ok) throw new Error("Google token exchange failed: " + response.status);
+  if (!response.ok) {
+    const detail = await response.text().catch(() => "");
+    throw new Error("Google token exchange failed: " + response.status + " " + detail.slice(0, 300));
+  }
   const json = (await response.json()) as { id_token?: string };
   if (!json.id_token) throw new Error("Google token response did not include an id_token.");
   return json.id_token;

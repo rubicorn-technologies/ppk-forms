@@ -7,14 +7,14 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "పల్లె పండెం కోడి · Palle Pandhem Kodi",
+    default: "పల్లె పందెం కోడి · Palle Pandhem Kodi",
     template: "%s · Palle Pandhem Kodi",
   },
   description:
     "Native chickens, fertile eggs, chicks and KG sale from Bhimavaram and Tamil Nadu (Salem). Enquire directly on WhatsApp.",
   applicationName: "Palle Pandhem Kodi",
   openGraph: {
-    title: "Palle Pandhem Kodi · పల్లె పండెం కోడి",
+    title: "Palle Pandhem Kodi · పల్లె పందెం కోడి",
     description:
       "Native chickens, fertile eggs, chicks and KG sale from Bhimavaram and Tamil Nadu (Salem).",
     type: "website",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Palle Pandhem Kodi · పల్లె పండెం కోడి",
+    title: "Palle Pandhem Kodi · పల్లె పందెం కోడి",
     description: "Native poultry from Bhimavaram and Tamil Nadu (Salem).",
     images: ["/og-cover.png"],
   },
