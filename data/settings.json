@@ -14,13 +14,14 @@
   "whatsappNumber": "917093585710",
   "phone": "+91 70935 85710",
   "email": "ppkfarm01@gmail.com",
+  "locationUrl": "https://maps.app.goo.gl/15Fxg93RFTXaDqHv5",
   "address": {
     "te": "లవణూరు, కొండాపురం మండలం, కడప జిల్లా, ఆంధ్రప్రదేశ్ 516464",
     "en": "Lavanuru, Kondapuram Mandal, Kadapa District, Andhra Pradesh 516464"
   },
   "hours": {
-    "te": "సోమ–శని · ఉదయం 7:00 – సాయంత్రం 7:00",
-    "en": "Mon–Sat · 7:00 AM – 7:00 PM"
+    "te": "సోమ నుండి శని · ఉదయం 7:00 నుండి సాయంత్రం 7:00",
+    "en": "Mon to Sat · 7:00 AM to 7:00 PM"
   },
   "social": {
     "instagram": "https://instagram.com/pallepandhemkodi",
@@ -29,8 +30,8 @@
   },
   "defaultLocale": "te",
   "seoTitle": {
-    "te": "Palle Pandhem Kodi — భీమవరం & తమిళనాడు (సేలం) నాటు కోళ్లు, గుడ్లు, పిల్లలు",
-    "en": "Palle Pandhem Kodi — Native poultry from Bhimavaram & Tamil Nadu (Salem)"
+    "te": "Palle Pandhem Kodi · భీమవరం & తమిళనాడు (సేలం) నాటు కోళ్లు, గుడ్లు, పిల్లలు",
+    "en": "Palle Pandhem Kodi · Native poultry from Bhimavaram & Tamil Nadu (Salem)"
   },
   "seoDescription": {
     "te": "సహజ నాటు కోళ్లు, ఫలదీకరణ గుడ్లు, కోడి పిల్లలు మరియు కిలో విక్రయం. భీమవరం మరియు తమిళనాడు (సేలం) సేకరణలు. వాట్సాప్‌లో నేరుగా విచారించండి.",

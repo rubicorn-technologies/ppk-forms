@@ -22,10 +22,18 @@ export function Logo({ locale, href, tone = "dark", compact = false, className }
       </span>
       {!compact && (
         <span className="flex flex-col leading-none">
-          <span className={cn("font-display text-[0.92rem] font-semibold tracking-tight sm:text-[1.15rem]", primary)}>
+          <span className={cn("latin font-display text-[0.92rem] font-semibold tracking-tight sm:text-[1.15rem]", primary)}>
             Palle Pandhem Kodi
           </span>
-          <span className={cn("mt-1 text-[8px] font-bold uppercase tracking-[0.2em] sm:text-[9px] sm:tracking-[0.22em]", secondary)}>
+          <span
+            className={cn(
+              "mt-1 font-bold",
+              locale === "te"
+                ? "text-[10px] leading-[1.4] tracking-normal sm:text-[11px]"
+                : "text-[8px] uppercase tracking-[0.2em] sm:text-[9px] sm:tracking-[0.22em]",
+              secondary,
+            )}
+          >
             {locale === "te" ? "నాటు కోళ్ల ఫారం" : "Native Poultry · Farm"}
           </span>
         </span>

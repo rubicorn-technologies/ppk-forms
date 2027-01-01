@@ -146,32 +146,35 @@ export function MobileBottomNav({ locale, collections }: { locale: Locale; colle
             className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/70 to-transparent"
             aria-hidden="true"
           />
-          <ul className="mx-auto grid max-w-lg grid-cols-5 px-2">
+          <ul className="mx-auto grid h-[68px] max-w-lg grid-cols-5 px-1.5">
             {items.map((item) => {
               const active = isActive(item.key) || (item.sheet && activeSheet === item.sheet);
               const inner = (
                 <>
-                  <span
-                    className={cn(
-                      "grid place-items-center transition-all duration-300",
-                      item.bulge
-                        ? "-mt-7 size-14 rounded-full bg-gradient-to-br from-green via-green to-teal text-cream shadow-[0_16px_30px_-12px_rgba(14,74,43,0.95)] ring-4 ring-cream group-hover:scale-105 group-active:scale-95"
-                        : "h-9 w-12 rounded-2xl",
-                      !item.bulge &&
-                        (active
+                  {item.bulge ? (
+                    <span
+                      className={cn(
+                        "absolute -top-5 left-1/2 grid size-14 -translate-x-1/2 place-items-center rounded-full bg-gradient-to-br from-green via-green to-teal text-cream shadow-[0_16px_30px_-12px_rgba(14,74,43,0.95)] ring-4 ring-cream transition-all duration-300 group-hover:scale-105 group-active:scale-95",
+                        active && "ring-gold shadow-[0_16px_30px_-10px_rgba(242,165,22,0.7)]",
+                      )}
+                    >
+                      <item.icon className="size-6" strokeWidth={2.4} />
+                    </span>
+                  ) : (
+                    <span
+                      className={cn(
+                        "grid h-8 w-11 place-items-center rounded-xl transition-all duration-300",
+                        active
                           ? "bg-gradient-to-br from-green to-teal text-cream shadow-[0_10px_20px_-10px_rgba(14,74,43,0.9)]"
-                          : "text-ink/50 group-hover:bg-ink/[0.05] group-hover:text-ink"),
-                      item.bulge && active && "ring-gold shadow-[0_16px_30px_-10px_rgba(242,165,22,0.7)]",
-                    )}
-                  >
-                    <item.icon
-                      className={item.bulge ? "size-6" : "size-[19px]"}
-                      strokeWidth={active || item.bulge ? 2.5 : 2}
-                    />
-                  </span>
+                          : "text-ink/55 group-hover:bg-ink/[0.05] group-hover:text-ink",
+                      )}
+                    >
+                      <item.icon className="size-[19px]" strokeWidth={active ? 2.4 : 2} />
+                    </span>
+                  )}
                   <span
                     className={cn(
-                      "max-w-full truncate text-[10px] font-semibold leading-none tracking-tight transition-colors duration-300",
+                      "block max-w-full text-center text-[11px] font-semibold leading-[1.35] transition-colors duration-300",
                       active ? "text-green" : "text-ink/55",
                       item.bulge && "font-bold",
                     )}
@@ -180,12 +183,10 @@ export function MobileBottomNav({ locale, collections }: { locale: Locale; colle
                   </span>
                 </>
               );
-              const className = cn(
-                "group flex w-full flex-col items-center gap-1 px-0.5 py-2.5 transition-transform duration-200 active:scale-95",
-                item.bulge && "gap-1.5",
-              );
+              const className =
+                "group relative flex h-full w-full flex-col items-center justify-end gap-1 pb-2 pt-2 transition-transform duration-200 active:scale-95";
               return (
-                <li key={item.key}>
+                <li key={item.key} className="relative flex">
                   {item.sheet ? (
                     <button
                       type="button"
@@ -236,7 +237,7 @@ export function MobileBottomNav({ locale, collections }: { locale: Locale; colle
             <div className="mt-4 flex items-start justify-between gap-3">
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gold">{sheetEyebrow}</p>
-                <h2 className="mt-1 font-display text-2xl font-semibold tracking-tight text-ink">{sheetTitle}</h2>
+                <h2 className="mt-1 font-display text-2xl font-semibold leading-snug tracking-tight text-ink">{sheetTitle}</h2>
               </div>
               <button
                 type="button"
@@ -260,8 +261,8 @@ export function MobileBottomNav({ locale, collections }: { locale: Locale; colle
                       {activeSheet === "eggs" ? <Egg className="size-4" /> : <MapPin className="size-4" />}
                     </span>
                     <span className="min-w-0">
-                      <span className="block truncate text-sm font-semibold text-ink">{option.label}</span>
-                      <span className="mt-0.5 block truncate text-xs text-ink/50">{option.hint}</span>
+                      <span className="block text-sm font-semibold leading-snug text-ink">{option.label}</span>
+                      <span className="mt-0.5 block text-xs leading-snug text-ink/50">{option.hint}</span>
                     </span>
                   </span>
                   <ArrowRight className="size-4 shrink-0 text-gold" />

@@ -134,6 +134,17 @@ export function SettingsForm({ initialSettings }: { initialSettings: Settings })
                 placeholder="hello@example.com"
               />
             </div>
+            <div className="space-y-2 sm:col-span-2">
+              <Label htmlFor="settings-location">Google Maps location URL</Label>
+              <Input
+                id="settings-location"
+                type="url"
+                value={settings.locationUrl}
+                onChange={(event) => setSettings((current) => ({ ...current, locationUrl: event.target.value }))}
+                placeholder="https://maps.app.goo.gl/..."
+              />
+              <p className="text-[11px] text-ink/45">Opens from the footer, contact page and mobile menu address.</p>
+            </div>
             <div className="space-y-2">
               <Label htmlFor="settings-locale">Default website language</Label>
               <Select

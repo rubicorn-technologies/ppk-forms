@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, Navigation, Phone } from "lucide-react";
 import { ContactForm } from "@/components/catalogue/ContactForm";
 import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import { WhatsAppIcon } from "@/components/shared/icons";
@@ -88,9 +88,20 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                 <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-gold/15 text-gold">
                   <MapPin className="size-5" />
                 </span>
-                <div>
+                <div className="min-w-0">
                   <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-gold">{dict.contact.addressTitle}</span>
                   <span className="mt-1 block text-sm font-medium leading-relaxed text-ink">{localized(settings.address, locale)}</span>
+                  {settings.locationUrl && (
+                    <a
+                      href={settings.locationUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-green/8 px-3 py-1.5 text-xs font-semibold text-green transition-colors hover:bg-green hover:text-cream"
+                    >
+                      <Navigation className="size-3.5" />
+                      {dict.common.openMap}
+                    </a>
+                  )}
                 </div>
               </div>
               <div className="mt-4 flex items-start gap-4 border-t border-dashed border-ink/10 pt-4">

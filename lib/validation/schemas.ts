@@ -161,6 +161,7 @@ export const settingsSchema = z.object({
   whatsappNumber: trimmed.regex(/^\d{10,15}$/, "Use 10–15 digits with country code, no + or spaces"),
   phone: trimmed.min(6, "Phone number is required"),
   email: trimmed.email("Enter a valid email"),
+  locationUrl: trimmed.default(""),
   address: localizedTextSchema,
   hours: localizedTextSchema,
   social: z.object({

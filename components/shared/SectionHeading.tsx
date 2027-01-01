@@ -38,7 +38,9 @@ export function SectionHeading({
               isLight ? "text-gold" : "text-green",
             )}
           >
-            <span className={cn("h-px w-7", isLight ? "bg-gold/70" : "bg-green/50")} />
+            {align !== "center" && (
+              <span className={cn("h-px w-7", isLight ? "bg-gold/70" : "bg-green/50")} />
+            )}
             {eyebrow}
           </div>
         )}

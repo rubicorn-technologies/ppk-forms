@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, MapPin, Phone, Clock } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, Phone, Clock } from "lucide-react";
 import { FacebookIcon, InstagramIcon, WhatsAppIcon, YoutubeIcon } from "@/components/shared/icons";
 import { getDictionary, localePath } from "@/lib/i18n/config";
 import { localized } from "@/lib/i18n/format";
@@ -46,10 +46,16 @@ export function SiteFooter({ locale, settings, collections }: SiteFooterProps) {
                 <Image src="/logo.webp" alt="Palle Pandhem Kodi Farm" width={72} height={72} unoptimized className="size-full object-contain" />
               </span>
               <span className="flex flex-col leading-none">
-                <span className="font-display text-xl font-semibold tracking-tight text-cream">
+                <span className="latin font-display text-xl font-semibold tracking-tight text-cream">
                   Palle Pandhem Kodi
                 </span>
-                <span className="mt-1.5 text-[9px] font-bold uppercase tracking-[0.22em] text-cream/60">
+                <span
+                  className={
+                    locale === "te"
+                      ? "mt-1.5 text-[11px] font-bold leading-[1.4] tracking-normal text-cream/60"
+                      : "mt-1.5 text-[9px] font-bold uppercase tracking-[0.22em] text-cream/60"
+                  }
+                >
                   {locale === "te" ? "నాటు కోళ్ల ఫారం" : "Native Poultry · Farm"}
                 </span>
               </span>
@@ -135,7 +141,31 @@ export function SiteFooter({ locale, settings, collections }: SiteFooterProps) {
               </li>
               <li className="flex items-start gap-3">
                 <MapPin className="mt-0.5 size-4 shrink-0 text-gold" />
-                <span>{localized(settings.address, locale)}</span>
+                <span>
+                  {settings.locationUrl ? (
+                    <a
+                      href={settings.locationUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="link-underline hover:text-cream"
+                    >
+                      {localized(settings.address, locale)}
+                    </a>
+                  ) : (
+                    localized(settings.address, locale)
+                  )}
+                  {settings.locationUrl && (
+                    <a
+                      href={settings.locationUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-gold transition-colors hover:text-cream"
+                    >
+                      {dict.common.openMap}
+                      <ArrowUpRight className="size-3" />
+                    </a>
+                  )}
+                </span>
               </li>
               <li className="flex items-start gap-3">
                 <Clock className="mt-0.5 size-4 shrink-0 text-gold" />
@@ -150,7 +180,7 @@ export function SiteFooter({ locale, settings, collections }: SiteFooterProps) {
           <div className="flex items-center gap-5">
             <Link href="/admin/login" className="transition-colors hover:text-cream">{dict.footer.admin}</Link>
             <span className="hidden sm:inline">·</span>
-            <span>{dict.brand.latin}</span>
+            <span className="latin">{dict.brand.latin}</span>
           </div>
         </div>
       </div>

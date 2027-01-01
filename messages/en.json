@@ -66,7 +66,8 @@
     "readMore": "Read more",
     "noImage": "No image",
     "chooseRegion": "Choose a region",
-    "chooseType": "Choose a type"
+    "chooseType": "Choose a type",
+    "openMap": "Open in Maps"
   },
   "units": {
     "days": "days",
@@ -85,7 +86,6 @@
     "titleLine1": "Village taste.",
     "titleHighlight": "Native breed.",
     "titleLine2": "Honest rearing.",
-    "subtitle": "Naturally raised in Bhimavaram and Tamil Nadu (Salem) — native chickens, fertile eggs, chicks and KG sale, all in one place.",
     "ctaCollections": "Explore collections",
     "ctaWhatsapp": "Ask on WhatsApp",
     "trust1": "Trusted breeders",
@@ -104,11 +104,11 @@
     ],
     "collectionsEyebrow": "Two lands",
     "collectionsTitle": "Two collections. One standard of trust.",
-    "collectionsSubtitle": "Explore Bhimavaram and Tamil Nadu (Salem) separately — fighters and breeder pairs.",
+    "collectionsSubtitle": "Explore Bhimavaram and Tamil Nadu (Salem) separately. Fighters and breeder pairs.",
     "collectionsCta": "View collection",
     "modulesEyebrow": "From the farm",
     "modulesTitle": "What are you looking for?",
-    "modulesSubtitle": "Eggs, chicks or a weight-based sale — every module is separate and clear.",
+    "modulesSubtitle": "Eggs, chicks or a weight-based sale. Every module is separate and clear.",
     "featuredEyebrow": "Handpicked",
     "featuredTitle": "Farm favourites",
     "featuredSubtitle": "Native birds selected by our team.",
@@ -133,15 +133,7 @@
     "varietiesEyebrow": "Types",
     "varietiesNote": "Everything one tap away",
     "fighters": "Fighters",
-    "breeders": "Breeders",
-    "subtitleLead": "Naturally raised in Bhimavaram and Tamil Nadu (Salem)",
-    "subtitleItems": [
-      "Native chickens",
-      "Fertile eggs",
-      "Chicks",
-      "KG sale"
-    ],
-    "subtitleTail": "All in one place."
+    "breeders": "Breeders"
   },
   "collections": {
     "eyebrow": "Collections",
@@ -160,7 +152,7 @@
     "region": "Region",
     "exploreCollection": "Explore collection",
     "allBirds": "All birds",
-    "allBirdsSubtitle": "Every native bird from both collections — filter by category or collection.",
+    "allBirdsSubtitle": "Every native bird from both collections. Filter by category or collection.",
     "browseCollections": "Browse collections",
     "allRegions": "All regions"
   },
@@ -200,7 +192,7 @@
   "chicks": {
     "eyebrow": "Chicks",
     "title": "Chicks by age",
-    "subtitle": "From 1 day to 45+ days — age, price and availability clearly shown.",
+    "subtitle": "From 1 day to 45+ days. Age, price and availability clearly shown.",
     "allAges": "All ages",
     "age1to7": "1–7 days",
     "age8to15": "8–15 days",
@@ -221,7 +213,7 @@
   "kg": {
     "eyebrow": "KG Sale",
     "title": "Native chicken by the kilo",
-    "subtitle": "Live or dressed — clear per-kg pricing and an instant total.",
+    "subtitle": "Live or dressed. Clear per-kg pricing and an instant total.",
     "live": "Live",
     "dressed": "Dressed",
     "calculatorTitle": "Calculate price",
@@ -258,13 +250,13 @@
     "process3Title": "Handover",
     "process3Text": "After your WhatsApp enquiry we confirm availability and arrange delivery.",
     "ctaTitle": "Would you like to see our farm?",
-    "ctaText": "Send a WhatsApp message — we will share availability and prices.",
+    "ctaText": "Send a WhatsApp message. We will share availability and prices.",
     "ctaButton": "Contact us"
   },
   "contact": {
     "eyebrow": "Contact",
     "title": "Let's talk",
-    "subtitle": "Availability, prices, delivery or breeding advice — send a WhatsApp message.",
+    "subtitle": "Availability, prices, delivery or breeding advice. Send a WhatsApp message.",
     "whatsappTitle": "WhatsApp",
     "whatsappText": "Send a WhatsApp message for the fastest reply.",
     "phoneTitle": "Phone",
@@ -272,7 +264,7 @@
     "addressTitle": "Address",
     "hoursTitle": "Hours",
     "formTitle": "Prepare a WhatsApp message",
-    "formText": "Fill in the details — we will open your WhatsApp with the message ready.",
+    "formText": "Fill in the details. We will open your WhatsApp with the message ready.",
     "formName": "Your name",
     "formPhone": "Your phone number",
     "formMessage": "What do you need?",

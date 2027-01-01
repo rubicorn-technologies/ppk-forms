@@ -65,10 +65,10 @@ export function EggCard({ egg, locale, whatsappNumber, mother, father, priority 
           <span className="mb-1 flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-green">
             <Egg className="size-3.5" /> {dict.eggs.parents}
           </span>
-          <span className="block truncate">
+          <span className="block leading-relaxed">
             {dict.eggs.mother}: {mother ? localized(mother.name, locale) : "—"}
           </span>
-          <span className="block truncate">
+          <span className="block leading-relaxed">
             {dict.eggs.father}: {father ? localized(father.name, locale) : "—"}
           </span>
         </div>

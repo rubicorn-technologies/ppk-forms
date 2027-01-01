@@ -43,6 +43,7 @@ interface SiteHeaderProps {
   phone: string;
   email: string;
   address: LocalizedText;
+  locationUrl: string;
   collections: Collection[];
 }
 
@@ -81,7 +82,7 @@ function persistLocalePreference(next: Locale): void {
   }
 }
 
-export function SiteHeader({ locale, whatsappNumber, phone, email, address, collections }: SiteHeaderProps) {
+export function SiteHeader({ locale, whatsappNumber, phone, email, address, locationUrl, collections }: SiteHeaderProps) {
   const dict = getDictionary(locale);
   const pathname = usePathname() || "/" + locale;
   // The menu is tied to the pathname it was opened on, so navigating (including back/forward) closes it.
@@ -255,10 +256,10 @@ export function SiteHeader({ locale, whatsappNumber, phone, email, address, coll
                                 <option.icon className="size-4" />
                               </span>
                               <span className="min-w-0">
-                                <span className="block truncate text-sm font-semibold text-ink">
+                                <span className="block text-sm font-semibold leading-snug text-ink">
                                   {option.label}
                                 </span>
-                                <span className="mt-0.5 block truncate text-[11px] text-ink/50">
+                                <span className="mt-0.5 block text-[11px] leading-snug text-ink/50">
                                   {option.hint}
                                 </span>
                               </span>
@@ -305,7 +306,7 @@ export function SiteHeader({ locale, whatsappNumber, phone, email, address, coll
                   onClick={() => persistLocalePreference(code)}
                   aria-current={locale === code ? "true" : undefined}
                   className={cn(
-                    "rounded-full px-2 py-1 text-[10px] font-bold tracking-wide transition-all duration-300 sm:px-2.5 sm:py-1.5 sm:text-[11px]",
+                    "rounded-full px-2 py-1 text-[11px] font-bold leading-[1.4] transition-all duration-300 sm:px-2.5 sm:py-1.5",
                     locale === code ? "bg-green text-cream shadow-sm" : "text-ink/50 hover:text-ink",
                   )}
                 >
@@ -317,9 +318,9 @@ export function SiteHeader({ locale, whatsappNumber, phone, email, address, coll
             <a
               href={telHref}
               aria-label={dict.common.call + " " + phone}
-              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-ink/10 px-2.5 text-sm font-medium text-ink/70 transition-colors hover:border-green/40 hover:text-green xl:px-3"
+              className="inline-flex h-9 w-9 items-center justify-center gap-1.5 rounded-full border border-ink/10 text-sm font-medium text-ink/70 transition-colors hover:border-green/40 hover:text-green xl:w-auto xl:px-3"
             >
-              <Phone className="size-4" />
+              <Phone className="size-4 shrink-0" />
               <span className="hidden xl:inline">{phone}</span>
             </a>
 
@@ -415,10 +416,36 @@ export function SiteHeader({ locale, whatsappNumber, phone, email, address, coll
                 <Mail className="size-4 shrink-0 text-gold" />
                 <span className="break-all">{email}</span>
               </a>
-              <p className="flex items-start gap-3 px-3 py-2.5 text-xs leading-relaxed text-ink/60">
+              <div className="flex items-start gap-3 px-3 py-2.5 text-xs leading-relaxed text-ink/60">
                 <MapPin className="mt-0.5 size-4 shrink-0 text-gold" />
-                {localized(address, locale)}
-              </p>
+                <span>
+                  {locationUrl ? (
+                    <a
+                      href={locationUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={closeMenu}
+                      className="block hover:text-green"
+                    >
+                      {localized(address, locale)}
+                    </a>
+                  ) : (
+                    localized(address, locale)
+                  )}
+                  {locationUrl && (
+                    <a
+                      href={locationUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={closeMenu}
+                      className="mt-1 inline-flex items-center gap-1 font-semibold text-green"
+                    >
+                      {dict.common.openMap}
+                      <ArrowUpRight className="size-3" />
+                    </a>
+                  )}
+                </span>
+              </div>
             </div>
 
             <div className="mt-6 flex items-center justify-between rounded-2xl border border-ink/10 bg-cream p-2">

@@ -186,7 +186,7 @@ export default async function CollectionsPage({
                               >
                                 <span className="min-w-0">
                                   <span className="block text-sm font-semibold text-ink">{category.label}</span>
-                                  <span className="mt-0.5 block truncate text-xs text-ink/50">{category.desc}</span>
+                                  <span className="mt-0.5 block text-xs leading-relaxed text-ink/50">{category.desc}</span>
                                 </span>
                                 <span className="flex shrink-0 items-center gap-2">
                                   <span className="rounded-full bg-ink/5 px-2 py-0.5 text-[11px] font-bold text-ink/50">{count}</span>

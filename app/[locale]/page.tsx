@@ -142,135 +142,126 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <div className="pointer-events-none absolute -right-24 top-0 size-[26rem] rounded-full bg-gold/10 blur-3xl" aria-hidden="true" />
         <div className="pointer-events-none absolute -left-24 bottom-0 size-80 rounded-full bg-teal/8 blur-3xl" aria-hidden="true" />
 
-        <div className="relative mx-auto max-w-7xl px-4 pb-12 pt-8 sm:px-6 lg:px-8 lg:pb-16 lg:pt-14">
-          <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
-            <div className="order-2 lg:order-1">
-              <div className="animate-fade-up inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-green">
-                <span className="h-px w-7 bg-green/50" />
-                {dict.home.eyebrow}
-              </div>
-
-              <h1 className="mt-5 font-display text-[2.5rem] font-semibold leading-[1.08] tracking-tight text-ink sm:text-6xl lg:text-[4rem]">
-                <span className="animate-fade-up block" style={{ animationDelay: "80ms" }}>{dict.home.titleLine1}</span>
-                <span className="animate-fade-up relative inline-block text-green" style={{ animationDelay: "160ms" }}>
-                  <span className="absolute inset-x-[-0.12em] bottom-[0.1em] top-[0.2em] -rotate-1 rounded-xl bg-gold/30" aria-hidden="true" />
-                  <span className="relative">{dict.home.titleHighlight}</span>
-                  <svg className="absolute -bottom-2 left-0 h-3 w-full text-orange" viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true">
-                    <path d="M3 8.5C48 2.5 112 2 237 6.5" stroke="currentColor" strokeWidth="4" strokeLinecap="round" fill="none" />
-                  </svg>
-                </span>
-                <span className="animate-fade-up block" style={{ animationDelay: "240ms" }}>{dict.home.titleLine2}</span>
-              </h1>
-
-              <div className="animate-fade-up mt-6 max-w-xl" style={{ animationDelay: "320ms" }}>
-                <div className="flex gap-3.5">
-                  <span className="mt-1 w-1 shrink-0 rounded-full bg-gradient-to-b from-green via-teal to-orange" aria-hidden="true" />
-                  <div>
-                    <p className="text-pretty text-[15px] leading-relaxed text-ink/65 sm:text-lg">{dict.home.subtitleLead}</p>
-                    <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                      {dict.home.subtitleItems.map((item) => (
-                        <span
-                          key={item}
-                          className="inline-flex items-center gap-1.5 rounded-full border border-green/15 bg-cream/85 px-2.5 py-1 text-[11px] font-semibold text-green shadow-sm backdrop-blur sm:text-xs"
-                        >
-                          <span className="size-1 rounded-full bg-orange" aria-hidden="true" />
-                          {item}
-                        </span>
-                      ))}
-                    </div>
-                    <p className="mt-2.5 font-display text-base font-semibold text-ink sm:text-lg">{dict.home.subtitleTail}</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="animate-fade-up mt-7 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "400ms" }}>
-                <Button asChild size="lg">
-                  <Link href={localePath(locale, "/collections")}>
-                    {dict.home.ctaCollections}
-                    <ArrowRight className="size-4" />
-                  </Link>
-                </Button>
-                <WhatsAppButton href={generalHref} size="lg" variant="outline">
-                  {dict.home.ctaWhatsapp}
-                </WhatsAppButton>
-              </div>
-
-              <div className="animate-fade-up mt-7 flex flex-wrap gap-x-5 gap-y-2" style={{ animationDelay: "460ms" }}>
-                {trustPoints.map((item) => (
-                  <span key={item} className="inline-flex items-center gap-1.5 text-xs font-medium text-ink/55">
-                    <CheckCircle2 className="size-3.5 text-teal" />
-                    {item}
-                  </span>
-                ))}
+        <div className="relative mx-auto max-w-7xl px-4 pb-12 pt-8 sm:px-6 lg:px-8 lg:pb-16 lg:pt-12">
+          <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+            <div
+              className="animate-fade-up relative aspect-square w-full max-w-[200px] sm:max-w-[260px] lg:max-w-[300px]"
+              style={{ animationDelay: "80ms" }}
+            >
+              <div className="absolute inset-[8%] rounded-full bg-gold/12" aria-hidden="true" />
+              <div className="absolute inset-[3%] rounded-full border border-dashed border-gold/50" aria-hidden="true" />
+              <div className="animate-float relative z-10 h-full w-full">
+                <Image
+                  src="/logo-transparent.webp"
+                  alt="Palle Pandhem Kodi Farm"
+                  fill
+                  unoptimized
+                  priority
+                  sizes="(max-width: 1024px) 60vw, 300px"
+                  className="object-contain drop-shadow-[0_24px_28px_rgba(27,26,20,0.16)]"
+                />
               </div>
             </div>
 
-            <div className="order-1 mx-auto w-full max-w-[220px] sm:max-w-[320px] lg:order-2 lg:max-w-[440px]">
-              <div className="animate-fade-up relative aspect-square" style={{ animationDelay: "120ms" }}>
-                <div className="absolute inset-[8%] rounded-full bg-gold/12" aria-hidden="true" />
-                <div className="absolute inset-[3%] rounded-full border border-dashed border-gold/50" aria-hidden="true" />
-                <div className="animate-float relative z-10 h-full w-full">
-                  <Image
-                    src="/logo-transparent.webp"
-                    alt="Palle Pandhem Kodi Farm"
-                    fill
-                    unoptimized
-                    priority
-                    sizes="(max-width: 1024px) 80vw, 440px"
-                    className="object-contain drop-shadow-[0_24px_28px_rgba(27,26,20,0.16)]"
-                  />
-                </div>
-              </div>
+            <div
+              className="animate-fade-up mt-6 inline-flex items-center justify-center text-[11px] font-bold uppercase tracking-[0.22em] text-green sm:text-xs"
+              style={{ animationDelay: "140ms" }}
+            >
+              {dict.home.eyebrow}
+            </div>
+
+            <h1
+              className="animate-fade-up mt-4 font-display text-[2.35rem] font-semibold leading-[1.2] tracking-tight text-ink sm:text-5xl lg:text-[3.75rem]"
+              style={{ animationDelay: "200ms" }}
+            >
+              <span className="block">{dict.home.titleLine1}</span>
+              <span className="relative inline-block text-green">
+                <span className="absolute inset-x-[-0.12em] bottom-[0.1em] top-[0.2em] -rotate-1 rounded-xl bg-gold/30" aria-hidden="true" />
+                <span className="relative">{dict.home.titleHighlight}</span>
+                <svg className="absolute -bottom-2 left-0 h-3 w-full text-orange" viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M3 8.5C48 2.5 112 2 237 6.5" stroke="currentColor" strokeWidth="4" strokeLinecap="round" fill="none" />
+                </svg>
+              </span>
+              <span className="block">{dict.home.titleLine2}</span>
+            </h1>
+
+            <div
+              className="animate-fade-up mt-8 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center"
+              style={{ animationDelay: "280ms" }}
+            >
+              <Button asChild size="lg">
+                <Link href={localePath(locale, "/collections")}>
+                  {dict.home.ctaCollections}
+                  <ArrowRight className="size-4" />
+                </Link>
+              </Button>
+              <WhatsAppButton href={generalHref} size="lg" variant="outline">
+                {dict.home.ctaWhatsapp}
+              </WhatsAppButton>
+            </div>
+
+            <div
+              className="animate-fade-up mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2"
+              style={{ animationDelay: "340ms" }}
+            >
+              {trustPoints.map((item) => (
+                <span key={item} className="inline-flex items-center gap-1.5 text-xs font-medium text-ink/55">
+                  <CheckCircle2 className="size-3.5 shrink-0 text-teal" />
+                  {item}
+                </span>
+              ))}
             </div>
           </div>
 
-          {/* Types — 2×3 on mobile, 3×2 on laptop */}
-          <div className="animate-fade-up mt-10 lg:mt-14" style={{ animationDelay: "420ms" }}>
-            <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-green">
-              <span className="h-px w-6 bg-green/50" />
+          {/* Types — 2×3 grid: text on the left, icon on the right */}
+          <div className="animate-fade-up mx-auto mt-10 max-w-3xl lg:mt-14" style={{ animationDelay: "420ms" }}>
+            <div className="flex items-center justify-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-green">
               {dict.home.varietiesEyebrow}
             </div>
 
-            <div className="mt-3 grid grid-cols-2 gap-2.5 lg:grid-cols-3">
+            <div className="mt-4 grid grid-cols-2 gap-2.5 sm:gap-3">
               {collections.map((collection) => {
                 const visibleBirds = collectionBirds(birds, collection.id);
                 const collectionHref = localePath(locale, "/collections/" + collection.id);
                 return (
                   <div
                     key={collection.id}
-                    className="group relative flex flex-col overflow-hidden rounded-2xl border border-ink/10 bg-cream/90 p-3 shadow-soft backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-green/25 hover:shadow-lift sm:p-4"
+                    className="group relative flex flex-col rounded-2xl border border-ink/10 bg-cream/90 p-3 shadow-soft backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-green/25 hover:shadow-lift sm:p-4"
                   >
-                    <Link href={collectionHref} className="flex items-start justify-between gap-2">
-                      <span className="flex min-w-0 items-start gap-2.5">
-                        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-green/10 text-green ring-1 ring-green/20">
-                          <MapPin className="size-5" />
+                    <Link href={collectionHref} className="flex items-center justify-between gap-2.5">
+                      <span className="min-w-0 text-left">
+                        <span className="block font-display text-[14px] font-semibold leading-snug text-ink sm:text-lg">
+                          {localized(collection.name, locale)}
                         </span>
-                        <span className="min-w-0">
-                          <span className="block font-display text-[15px] font-semibold leading-tight text-ink sm:text-lg">
-                            {localized(collection.name, locale)}
-                          </span>
-                          <span className="mt-0.5 block text-[11px] leading-tight text-ink/50">
-                            {visibleBirds.length} {dict.collections.birdsCount}
-                          </span>
+                        <span className="mt-1 block text-[11px] leading-snug text-ink/50 sm:text-xs">
+                          {visibleBirds.length} {dict.collections.birdsCount}
                         </span>
                       </span>
-                      <ArrowUpRight className="mt-0.5 size-4 shrink-0 text-ink/25 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-green" />
+                      <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-green/10 text-green ring-1 ring-green/20 transition-colors duration-300 group-hover:bg-green group-hover:text-cream sm:size-11">
+                        <MapPin className="size-[18px] sm:size-5" />
+                      </span>
                     </Link>
 
-                    <div className="mt-3 grid grid-cols-2 gap-2">
+                    <div className="mt-3 grid gap-1.5">
                       <Link
                         href={collectionHref + "?category=male"}
-                        className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-orange/10 px-2 py-2 text-[11px] font-bold text-orange ring-1 ring-orange/20 transition-all duration-300 hover:bg-orange hover:text-cream active:scale-[0.97] sm:text-xs"
+                        className="flex items-center justify-between gap-2 rounded-xl bg-orange/10 px-2.5 py-2 text-[11px] font-bold leading-snug text-orange ring-1 ring-orange/20 transition-all duration-300 hover:bg-orange hover:text-cream active:scale-[0.98] sm:text-xs"
                       >
-                        <Mars className="size-3.5 shrink-0" />
-                        <span className="truncate">{dict.home.fighters}</span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <Mars className="size-3.5 shrink-0" />
+                          {dict.home.fighters}
+                        </span>
+                        <ArrowRight className="size-3.5 shrink-0 opacity-60" />
                       </Link>
                       <Link
                         href={collectionHref + "?category=breeder"}
-                        className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-teal/10 px-2 py-2 text-[11px] font-bold text-teal ring-1 ring-teal/20 transition-all duration-300 hover:bg-teal hover:text-cream active:scale-[0.97] sm:text-xs"
+                        className="flex items-center justify-between gap-2 rounded-xl bg-teal/10 px-2.5 py-2 text-[11px] font-bold leading-snug text-teal ring-1 ring-teal/20 transition-all duration-300 hover:bg-teal hover:text-cream active:scale-[0.98] sm:text-xs"
                       >
-                        <HeartHandshake className="size-3.5 shrink-0" />
-                        <span className="truncate">{dict.home.breeders}</span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <HeartHandshake className="size-3.5 shrink-0" />
+                          {dict.home.breeders}
+                        </span>
+                        <ArrowRight className="size-3.5 shrink-0 opacity-60" />
                       </Link>
                     </div>
                   </div>
@@ -281,20 +272,17 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-ink/10 bg-cream/90 p-3 shadow-soft backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-green/25 hover:shadow-lift active:scale-[0.98] sm:p-4"
+                  className="group flex items-center justify-between gap-2.5 rounded-2xl border border-ink/10 bg-cream/90 p-3 shadow-soft backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-green/25 hover:shadow-lift active:scale-[0.98] sm:p-4"
                 >
-                  <span className="flex items-start justify-between gap-2">
-                    <span className={"grid size-10 shrink-0 place-items-center rounded-xl ring-1 " + item.accent}>
-                      <item.icon className="size-5" />
-                    </span>
-                    <ArrowUpRight className="size-4 shrink-0 text-ink/25 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-green" />
-                  </span>
-                  <span className="mt-3 block">
-                    <span className="block truncate text-[13px] font-semibold leading-tight text-ink sm:text-sm">{item.label}</span>
-                    <span className="mt-0.5 block truncate text-[11px] leading-tight text-ink/50">
+                  <span className="min-w-0 text-left">
+                    <span className="block text-[13px] font-semibold leading-snug text-ink sm:text-sm">{item.label}</span>
+                    <span className="mt-1 block text-[11px] leading-snug text-ink/50 sm:text-xs">
                       {item.count}
                       {item.price !== null ? " · " + dict.common.from + " " + formatPrice(item.price) : ""}
                     </span>
+                  </span>
+                  <span className={"grid size-9 shrink-0 place-items-center rounded-xl ring-1 sm:size-11 " + item.accent}>
+                    <item.icon className="size-[18px] sm:size-5" />
                   </span>
                 </Link>
               ))}

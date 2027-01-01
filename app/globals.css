@@ -58,7 +58,17 @@ html[lang="te"] body {
 html[lang="te"] .font-display {
   font-family: var(--font-telugu);
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+/* Telugu glyphs carry marks above and below the baseline: keep tracking off and
+   give tight line-heights room to breathe so nothing clips or collides. */
+html[lang="te"] :where(h1, h2, h3, h4, p, span, a, button, li, label, dt, dd, td, th):not(.latin) {
+  letter-spacing: 0;
+}
+html[lang="te"] :where(.leading-none, .leading-tight) {
+  line-height: 1.45;
 }
 
 ::selection {

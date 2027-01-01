@@ -128,6 +128,7 @@ export interface Settings {
   whatsappNumber: string;
   phone: string;
   email: string;
+  locationUrl: string;
   address: LocalizedText;
   hours: LocalizedText;
   social: SocialLinks;
