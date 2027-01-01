@@ -25,5 +25,14 @@
     "entity": "kg-sale",
     "entityId": "KG-001",
     "summary": "Updated Native Chicken (Live) price"
+  },
+  {
+    "id": "ACT-004",
+    "at": "2027-01-01T07:17:45.475Z",
+    "actor": "super-admin",
+    "action": "unpublished",
+    "entity": "collections",
+    "entityId": "bhimavaram",
+    "summary": "Unpublished Collection bhimavaram"
   }
 ]
