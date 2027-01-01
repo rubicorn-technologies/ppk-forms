@@ -1,0 +1,8 @@
+.env.local
+.env*.local
+.git
+.next
+node_modules
+data/backups
+public/uploads
+.vercel
