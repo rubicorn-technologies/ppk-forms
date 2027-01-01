@@ -34,5 +34,14 @@
     "entity": "collections",
     "entityId": "bhimavaram",
     "summary": "Unpublished Collection bhimavaram"
+  },
+  {
+    "id": "ACT-005",
+    "at": "2027-01-01T07:17:51.044Z",
+    "actor": "super-admin",
+    "action": "published",
+    "entity": "collections",
+    "entityId": "bhimavaram",
+    "summary": "Published Collection bhimavaram"
   }
 ]
