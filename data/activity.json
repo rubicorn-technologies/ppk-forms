@@ -1,21 +1,21 @@
 [
   {
     "id": "ACT-001",
-    "at": "2026-12-30T10:00:00.000Z",
-    "actor": "super-admin",
-    "action": "updated",
-    "entity": "birds",
-    "entityId": "BRD-010",
-    "summary": "Marked Bhimavaram Native Female as sold out"
-  },
-  {
-    "id": "ACT-002",
-    "at": "2026-12-29T08:00:00.000Z",
+    "at": "2026-12-30T09:00:00.000Z",
     "actor": "super-admin",
     "action": "created",
     "entity": "birds",
-    "entityId": "BRD-010",
-    "summary": "Added Bhimavaram Native Female"
+    "entityId": "BRD-011",
+    "summary": "Added Bhimavaram Fighter — Red"
+  },
+  {
+    "id": "ACT-002",
+    "at": "2026-12-30T08:30:00.000Z",
+    "actor": "super-admin",
+    "action": "created",
+    "entity": "birds",
+    "entityId": "BRD-013",
+    "summary": "Added Bhimavaram Breeder Pair — Premium"
   },
   {
     "id": "ACT-003",

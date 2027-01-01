@@ -21,6 +21,8 @@ const palettes = {
   hen: { body: "#e07a3a", accent: TEAL, wing: "#b8541f", tail: [TEAL, GREEN, GOLD], bg: "#f4efe0" },
   henGreen: { body: TEAL, accent: GOLD, wing: "#0b6550", tail: [TEAL, GREEN, GOLD], bg: "#eef3ee" },
   henInk: { body: GREEN, accent: GOLD, wing: "#0a3a21", tail: [GREEN, TEAL, GOLD], bg: "#f4efe0" },
+  bhimavaramRed: { body: RED, accent: GOLD, wing: "#a81f16", tail: [GREEN, TEAL, GOLD], bg: "#fbeee6" },
+  bhimavaramBlack: { body: "#2f2c24", accent: GOLD, wing: "#1b1a14", tail: [TEAL, GREEN, GOLD], bg: "#f4efe0" },
 };
 
 function dots(w = 800, h = 640, color = INK, opacity = 0.1) {
@@ -245,6 +247,8 @@ async function main() {
     "pair-salem": pairScene(palettes.salem, palettes.henInk, "#f4efe0"),
     "rooster-country": frame(rooster(palettes.country), { bg: palettes.country.bg }),
     "hen-country": frame(hen(palettes.hen), { bg: palettes.hen.bg }),
+    "rooster-bhimavaram-red": frame(rooster(palettes.bhimavaramRed), { bg: palettes.bhimavaramRed.bg }),
+    "rooster-bhimavaram-black": frame(rooster(palettes.bhimavaramBlack, { flip: true, scale: 0.95, x: 20, y: 20 }), { bg: "#f4efe0" }),
   };
   for (const [name, svg] of Object.entries(birds)) await write("images/birds/" + name + ".svg", svg);
 
@@ -253,6 +257,8 @@ async function main() {
     "aseel-egg": eggScene({ count: 3, fill: "#f0e2c4", speck: INK, bg: "#eef3ee" }),
     "table-egg": eggScene({ count: 3, fill: CREAM, speck: GOLD, bg: "#f4efe0" }),
     "dozen-eggs": eggScene({ count: 6, fill: CREAM, speck: GOLD, bg: "#eef3ee" }),
+    "tray-eggs": eggScene({ count: 6, fill: CREAM, speck: GOLD, bg: "#fdf1e0" }),
+    "aseel-table-egg": eggScene({ count: 3, fill: "#f0e2c4", speck: INK, bg: "#f4efe0" }),
   };
   for (const [name, svg] of Object.entries(eggs)) await write("images/eggs/" + name + ".svg", svg);
 

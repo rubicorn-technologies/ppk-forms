@@ -10,14 +10,14 @@
       "en": "Andhra Pradesh"
     },
     "description": {
-      "te": "భీమవరంలో స్వేచ్ఛగా తిరుగుతూ పెరిగిన నాటు కోళ్లు. బలమైన మగ కోళ్లు, గుడ్లు పెట్టే ఆడ కోళ్లు మరియు ధృవీకరించిన బ్రీడర్ జోడీలు.",
-      "en": "Native birds raised free-range in Bhimavaram. Strong male birds, steady laying hens and verified breeder pairs."
+      "te": "భీమవరంలో స్వేచ్ఛగా తిరుగుతూ పెరిగిన నాటు కోళ్లు. బలమైన ఫైటర్ కోళ్లు మరియు ధృవీకరించిన బ్రీడర్ జోడీలు.",
+      "en": "Native birds raised free-range in Bhimavaram. Strong fighter males and verified breeder pairs."
     },
     "image": "/images/collections/bhimavaram.svg",
     "order": 1,
     "published": true,
     "createdAt": "2026-11-01T06:00:00.000Z",
-    "updatedAt": "2026-12-20T06:00:00.000Z"
+    "updatedAt": "2026-12-30T06:00:00.000Z"
   },
   {
     "id": "salem",
@@ -30,13 +30,13 @@
       "en": "Tamil Nadu"
     },
     "description": {
-      "te": "తమిళనాడు (సేలం) ప్రాంతంలో పెరిగిన అసీల్ మరియు నాటు కోళ్లు. పొడవైన కాళ్లు, బలమైన శరీరం, నమ్మకమైన తల్లిదండ్రుల లైన్.",
-      "en": "Aseel and native birds raised in Tamil Nadu (Salem). Strong frames, long legs and dependable parent lines."
+      "te": "తమిళనాడు (సేలం) ప్రాంతంలో పెరిగిన అసీల్ మరియు నాటు కోళ్లు. బలమైన ఫైటర్ కోళ్లు మరియు ధృవీకరించిన బ్రీడర్ జోడీలు.",
+      "en": "Aseel and native birds raised in Tamil Nadu (Salem). Strong fighters and verified breeder pairs."
     },
     "image": "/images/collections/salem.svg",
     "order": 2,
     "published": true,
     "createdAt": "2026-11-01T06:10:00.000Z",
-    "updatedAt": "2026-12-20T06:10:00.000Z"
+    "updatedAt": "2026-12-30T06:10:00.000Z"
   }
 ]

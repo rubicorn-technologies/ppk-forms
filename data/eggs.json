@@ -102,5 +102,57 @@
     "stockUpdatedAt": "2026-12-29T08:00:00.000Z",
     "createdAt": "2026-12-24T08:00:00.000Z",
     "updatedAt": "2026-12-29T08:00:00.000Z"
+  },
+  {
+    "id": "EGG-005",
+    "name": {
+      "te": "భీమవరం ఫలదీకరణ గుడ్లు (ట్రే)",
+      "en": "Bhimavaram Fertile Eggs (Tray)"
+    },
+    "description": {
+      "te": "BRD-002 మరియు BRD-001 జోడీ నుండి ఫలదీకరణ గుడ్ల ట్రే. ఒకే తల్లిదండ్రుల లైన్.",
+      "en": "A tray of fertile eggs from the BRD-002 and BRD-001 pair. One parent line."
+    },
+    "images": [
+      "/images/eggs/tray-eggs.svg"
+    ],
+    "motherBirdId": "BRD-002",
+    "fatherBirdId": "BRD-001",
+    "eggType": "fertile",
+    "price": 850,
+    "priceUnit": "tray",
+    "quantity": 4,
+    "availability": "available",
+    "published": true,
+    "featured": false,
+    "stockUpdatedAt": "2026-12-30T08:00:00.000Z",
+    "createdAt": "2026-12-30T08:00:00.000Z",
+    "updatedAt": "2026-12-30T08:00:00.000Z"
+  },
+  {
+    "id": "EGG-006",
+    "name": {
+      "te": "అసీల్ టేబుల్ గుడ్డు",
+      "en": "Aseel Table Egg"
+    },
+    "description": {
+      "te": "BRD-005 అసీల్ ఆడ కోడి మరియు BRD-004 అసీల్ మగ కోడి నుండి టేబుల్ గుడ్డు. రోజువారీ వంటకాలకు.",
+      "en": "A table egg from BRD-005 Aseel hen and BRD-004 Aseel cock. For everyday cooking."
+    },
+    "images": [
+      "/images/eggs/aseel-table-egg.svg"
+    ],
+    "motherBirdId": "BRD-005",
+    "fatherBirdId": "BRD-004",
+    "eggType": "table",
+    "price": 15,
+    "priceUnit": "egg",
+    "quantity": 80,
+    "availability": "available",
+    "published": true,
+    "featured": false,
+    "stockUpdatedAt": "2026-12-29T08:00:00.000Z",
+    "createdAt": "2026-12-29T08:00:00.000Z",
+    "updatedAt": "2026-12-29T08:00:00.000Z"
   }
 ]

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   calculateKgTotal,
+  collectionBirds,
   filterBirds,
   filterChicksByAge,
   findBird,
@@ -58,6 +59,12 @@ describe("catalogue queries", () => {
     expect(filterBirds(birds, { category: "female" }).map((b) => b.id)).toEqual(["BRD-002"]);
     expect(filterBirds(birds, { category: "all" })).toHaveLength(3);
     expect(filterBirds(birds, { featured: true }).map((b) => b.id)).toEqual(["BRD-001", "BRD-003"]);
+  });
+
+  it("lists only fighters and breeder pairs inside a collection", () => {
+    expect(collectionBirds(birds, "bhimavaram").map((b) => b.id)).toEqual(["BRD-001"]);
+    expect(collectionBirds(birds, "salem").map((b) => b.id)).toEqual(["BRD-003"]);
+    expect(collectionBirds(birds, "missing")).toEqual([]);
   });
 
   it("finds birds and returns undefined for missing ids", () => {

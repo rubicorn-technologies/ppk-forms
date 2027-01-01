@@ -2,12 +2,12 @@
   {
     "id": "BRD-001",
     "name": {
-      "te": "స్థానిక మగ కోడి",
-      "en": "Native Male Bird"
+      "te": "భీమవరం ఫైటర్ — క్లాసిక్",
+      "en": "Bhimavaram Fighter — Classic"
     },
     "description": {
-      "te": "భీమవరం ఫారం నుండి 12 నెలల వయస్సు గల బలమైన నాటు మగ కోడి. సహజ ఆహారం, స్వేచ్ఛగా తిరిగే వాతావరణంలో పెరిగింది. బ్రీడింగ్ కోసం మంచి ఎంపిక.",
-      "en": "A strong 12-month native male from our Bhimavaram farm. Raised on natural feed in free-range surroundings. A good choice for breeding."
+      "te": "భీమవరం ఫారం నుండి 12 నెలల వయస్సు గల బలమైన నాటు ఫైటర్ కోడి. సహజ ఆహారం, స్వేచ్ఛగా తిరిగే వాతావరణంలో పెరిగింది. బ్రీడింగ్ కోసం మంచి ఎంపిక.",
+      "en": "A strong 12-month native fighter from our Bhimavaram farm. Raised on natural feed in free-range surroundings. A good choice for breeding."
     },
     "collectionId": "bhimavaram",
     "category": "male",
@@ -29,7 +29,7 @@
     "quantity": 4,
     "stockUpdatedAt": "2026-12-28T08:00:00.000Z",
     "createdAt": "2026-12-01T08:00:00.000Z",
-    "updatedAt": "2026-12-28T08:00:00.000Z"
+    "updatedAt": "2026-12-30T08:00:00.000Z"
   },
   {
     "id": "BRD-002",
@@ -57,17 +57,17 @@
     ],
     "availability": "available",
     "published": true,
-    "featured": true,
+    "featured": false,
     "quantity": 6,
     "stockUpdatedAt": "2026-12-27T08:00:00.000Z",
     "createdAt": "2026-12-02T08:00:00.000Z",
-    "updatedAt": "2026-12-27T08:00:00.000Z"
+    "updatedAt": "2026-12-30T08:30:00.000Z"
   },
   {
     "id": "BRD-003",
     "name": {
-      "te": "భీమవరం బ్రీడర్ జోడి",
-      "en": "Bhimavaram Breeder Pair"
+      "te": "భీమవరం బ్రీడర్ జోడి — క్లాసిక్",
+      "en": "Bhimavaram Breeder Pair — Classic"
     },
     "description": {
       "te": "ధృవీకరించిన మగ-ఆడ నాటు జోడి. BRD-001 మగ కోడి మరియు BRD-002 ఆడ కోడి కలయిక. ఫలదీకరణ గుడ్లు, ఆరోగ్యవంతమైన పిల్లల కోసం ఎంపిక చేయబడింది.",
@@ -94,13 +94,13 @@
     "femaleBirdId": "BRD-002",
     "stockUpdatedAt": "2026-12-26T08:00:00.000Z",
     "createdAt": "2026-12-03T08:00:00.000Z",
-    "updatedAt": "2026-12-26T08:00:00.000Z"
+    "updatedAt": "2026-12-30T08:20:00.000Z"
   },
   {
     "id": "BRD-004",
     "name": {
-      "te": "అసీల్ మగ కోడి",
-      "en": "Aseel Male Bird"
+      "te": "తమిళనాడు (సేలం) ఫైటర్ — అసీల్",
+      "en": "Tamil Nadu (Salem) Fighter — Aseel"
     },
     "description": {
       "te": "తమిళనాడు (సేలం) ప్రాంతం నుండి 15 నెలల అసీల్ మగ కోడి. పొడవైన కాళ్లు, బలమైన ఛాతీ, మంచి నడక. పోరాట స్వభావం లేని, ప్రశాంతమైన జాతి.",
@@ -126,7 +126,7 @@
     "quantity": 3,
     "stockUpdatedAt": "2026-12-25T08:00:00.000Z",
     "createdAt": "2026-12-04T08:00:00.000Z",
-    "updatedAt": "2026-12-25T08:00:00.000Z"
+    "updatedAt": "2026-12-30T08:40:00.000Z"
   },
   {
     "id": "BRD-005",
@@ -195,12 +195,12 @@
   {
     "id": "BRD-007",
     "name": {
-      "te": "దేశీ మగ కోడి",
-      "en": "Country Male Bird"
+      "te": "భీమవరం ఫైటర్ — దేశీ",
+      "en": "Bhimavaram Fighter — Country"
     },
     "description": {
-      "te": "9 నెలల దేశీ మగ కోడి. తక్కువ నిర్వహణ, మంచి ఆరోగ్యం. ఇంటి వద్ద పెంచుకోవడానికి అనుకూలం.",
-      "en": "A 9-month country male. Low maintenance and good health. Suitable for backyard rearing."
+      "te": "9 నెలల దేశీ ఫైటర్ కోడి. తక్కువ నిర్వహణ, మంచి ఆరోగ్యం. ఇంటి వద్ద పెంచుకోవడానికి అనుకూలం.",
+      "en": "A 9-month country fighter. Low maintenance and good health. Suitable for backyard rearing."
     },
     "collectionId": "bhimavaram",
     "category": "male",
@@ -221,7 +221,7 @@
     "quantity": 7,
     "stockUpdatedAt": "2026-12-29T08:00:00.000Z",
     "createdAt": "2026-12-20T08:00:00.000Z",
-    "updatedAt": "2026-12-29T08:00:00.000Z"
+    "updatedAt": "2026-12-30T08:10:00.000Z"
   },
   {
     "id": "BRD-008",
@@ -257,8 +257,8 @@
   {
     "id": "BRD-009",
     "name": {
-      "te": "తమిళనాడు (సేలం) నాటు మగ కోడి",
-      "en": "Tamil Nadu (Salem) Native Male"
+      "te": "తమిళనాడు (సేలం) ఫైటర్ — నాటు",
+      "en": "Tamil Nadu (Salem) Fighter — Native"
     },
     "description": {
       "te": "11 నెలల తమిళనాడు (సేలం) నాటు మగ కోడి. మంచి బరువు, ఆరోగ్యవంతమైన ఈకలు. ఫారం నుండి నేరుగా.",
@@ -283,37 +283,101 @@
     "quantity": 5,
     "stockUpdatedAt": "2026-12-30T08:00:00.000Z",
     "createdAt": "2026-12-27T08:00:00.000Z",
+    "updatedAt": "2026-12-30T08:50:00.000Z"
+  },
+  {
+    "id": "BRD-011",
+    "name": {
+      "te": "భీమవరం ఫైటర్ — ఎరుపు",
+      "en": "Bhimavaram Fighter — Red"
+    },
+    "description": {
+      "te": "14 నెలల ఎరుపు రంగు భీమవరం ఫైటర్ కోడి. బలమైన ఛాతీ, మంచి నడక, ఆరోగ్యవంతమైన ఈకలు.",
+      "en": "A 14-month red Bhimavaram fighter. Broad chest, confident stance and healthy plumage."
+    },
+    "collectionId": "bhimavaram",
+    "category": "male",
+    "age": {
+      "value": 14,
+      "unit": "months"
+    },
+    "weightKg": 3.5,
+    "price": 5800,
+    "currency": "INR",
+    "gender": "male",
+    "images": [
+      "/images/birds/rooster-bhimavaram-red.svg"
+    ],
+    "availability": "available",
+    "published": true,
+    "featured": true,
+    "quantity": 3,
+    "stockUpdatedAt": "2026-12-30T08:00:00.000Z",
+    "createdAt": "2026-12-30T08:00:00.000Z",
     "updatedAt": "2026-12-30T08:00:00.000Z"
   },
   {
-    "id": "BRD-010",
+    "id": "BRD-012",
     "name": {
-      "te": "భీమవరం నాటు ఆడ కోడి",
-      "en": "Bhimavaram Native Female"
+      "te": "భీమవరం ఫైటర్ — నలుపు",
+      "en": "Bhimavaram Fighter — Black"
     },
     "description": {
-      "te": "9 నెలల భీమవరం నాటు ఆడ కోడి. ప్రస్తుతం అన్నీ అమ్ముడయ్యాయి. తదుపరి లభ్యత కోసం వాట్సాప్‌లో అడగండి.",
-      "en": "A 9-month Bhimavaram native hen. Currently sold out. Ask on WhatsApp for the next availability."
+      "te": "11 నెలల నలుపు రంగు భీమవరం ఫైటర్ కోడి. గట్టి శరీరం, ప్రశాంతమైన స్వభావం.",
+      "en": "An 11-month black Bhimavaram fighter. Sturdy frame and a calm temperament."
     },
     "collectionId": "bhimavaram",
-    "category": "female",
+    "category": "male",
     "age": {
-      "value": 9,
+      "value": 11,
       "unit": "months"
     },
-    "weightKg": 2.2,
-    "price": 3400,
+    "weightKg": 3,
+    "price": 4800,
     "currency": "INR",
-    "gender": "female",
+    "gender": "male",
     "images": [
-      "/images/birds/hen-bhimavaram-2.svg"
+      "/images/birds/rooster-bhimavaram-black.svg"
     ],
-    "availability": "sold_out",
+    "availability": "available",
     "published": true,
     "featured": false,
-    "quantity": 0,
-    "stockUpdatedAt": "2026-12-30T10:00:00.000Z",
+    "quantity": 5,
+    "stockUpdatedAt": "2026-12-29T08:00:00.000Z",
     "createdAt": "2026-12-29T08:00:00.000Z",
-    "updatedAt": "2026-12-30T10:00:00.000Z"
+    "updatedAt": "2026-12-29T08:00:00.000Z"
+  },
+  {
+    "id": "BRD-013",
+    "name": {
+      "te": "భీమవరం బ్రీడర్ జోడి — ప్రీమియం",
+      "en": "Bhimavaram Breeder Pair — Premium"
+    },
+    "description": {
+      "te": "ప్రీమియం భీమవరం బ్రీడర్ జోడి. BRD-011 ఎరుపు మగ కోడి మరియు BRD-002 ఆడ కోడి కలయిక. బలమైన తరతరాల లైన్ కోసం.",
+      "en": "A premium Bhimavaram breeder pair. BRD-011 red male with BRD-002 female. Built for a strong parent line."
+    },
+    "collectionId": "bhimavaram",
+    "category": "breeder",
+    "age": {
+      "value": 16,
+      "unit": "months"
+    },
+    "weightKg": 6,
+    "price": 11500,
+    "currency": "INR",
+    "gender": "pair",
+    "images": [
+      "/images/birds/pair-bhimavaram.svg"
+    ],
+    "availability": "available",
+    "published": true,
+    "featured": false,
+    "quantity": 1,
+    "maleBirdId": "BRD-011",
+    "femaleBirdId": "BRD-002",
+    "stockUpdatedAt": "2026-12-30T09:00:00.000Z",
+    "createdAt": "2026-12-30T09:00:00.000Z",
+    "updatedAt": "2026-12-30T09:00:00.000Z"
   }
 ]

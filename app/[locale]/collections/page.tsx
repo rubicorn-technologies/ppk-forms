@@ -12,6 +12,7 @@ import { Reveal } from "@/components/shared/Reveal";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { WhatsAppButton } from "@/components/shared/WhatsAppButton";
 import { getPublicCatalogue } from "@/lib/catalogue/service";
+import { collectionBirds } from "@/lib/catalogue/queries";
 import { getDictionary, isLocale, localePath } from "@/lib/i18n/config";
 import { localized } from "@/lib/i18n/format";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -40,6 +41,11 @@ export default async function CollectionsPage({
     { id: "male", label: dict.collections.male, desc: dict.collections.maleDesc },
     { id: "female", label: dict.collections.female, desc: dict.collections.femaleDesc },
     { id: "breeder", label: dict.collections.breeder, desc: dict.collections.breederDesc },
+  ];
+  // Collections list fighters and breeder pairs only; female birds live in the separate Female Birds view.
+  const collectionCategories = [
+    { id: "male", label: dict.home.fighters, desc: dict.collections.maleDesc },
+    { id: "breeder", label: dict.home.breeders, desc: dict.collections.breederDesc },
   ];
   const activeMeta = categories.find((item) => item.id === activeCategory);
 
@@ -94,7 +100,7 @@ export default async function CollectionsPage({
           <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
             <div className="grid gap-8">
               {collections.map((collection, index) => {
-                const collectionBirds = birds.filter((bird) => bird.collectionId === collection.id);
+                const visibleBirds = collectionBirds(birds, collection.id);
                 return (
                   <Reveal key={collection.id} delay={index * 100}>
                     <article className="group grid overflow-hidden rounded-[2.25rem] border border-ink/10 bg-cream shadow-soft transition-all duration-500 hover:border-gold/40 hover:shadow-lift lg:grid-cols-[1.05fr_0.95fr]">
@@ -115,7 +121,7 @@ export default async function CollectionsPage({
                         </div>
                         <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between">
                           <span className="rounded-full bg-cream/95 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-green backdrop-blur">
-                            {collectionBirds.length} {dict.collections.birdsCount}
+                            {visibleBirds.length} {dict.collections.birdsCount}
                           </span>
                           <span className="font-display text-5xl font-semibold text-cream/80">0{index + 1}</span>
                         </div>
@@ -129,8 +135,8 @@ export default async function CollectionsPage({
                         <p className="mt-4 text-sm leading-relaxed text-ink/60 sm:text-base">{localized(collection.description, locale)}</p>
 
                         <div className="mt-7 grid gap-2.5">
-                          {categories.map((category) => {
-                            const count = collectionBirds.filter((bird) => bird.category === category.id).length;
+                          {collectionCategories.map((category) => {
+                            const count = visibleBirds.filter((bird) => bird.category === category.id).length;
                             return (
                               <Link
                                 key={category.id}

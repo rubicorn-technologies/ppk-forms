@@ -11,6 +11,7 @@ import { EmptyState } from "@/components/shared/EmptyState";
 import { Reveal } from "@/components/shared/Reveal";
 import { WhatsAppButton } from "@/components/shared/WhatsAppButton";
 import { getPublicCatalogue } from "@/lib/catalogue/service";
+import { COLLECTION_CATEGORIES, collectionBirds } from "@/lib/catalogue/queries";
 import { getDictionary, isLocale, localePath } from "@/lib/i18n/config";
 import { localized } from "@/lib/i18n/format";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -32,20 +33,20 @@ export default async function CollectionDetailPage({
   const collection = collections.find((item) => item.id === collectionId);
   if (!collection) notFound();
 
-  const allowed = ["male", "female", "breeder"];
+  // Collections show fighters (male birds) and breeder pairs only — female birds are listed separately.
+  const allowed: readonly string[] = COLLECTION_CATEGORIES;
   const activeCategory = rawCategory && allowed.includes(rawCategory) ? rawCategory : "all";
-  const collectionBirds = birds
-    .filter((bird) => bird.collectionId === collection.id)
-    .sort((a, b) => Number(b.featured) - Number(a.featured) || b.createdAt.localeCompare(a.createdAt));
-  const filtered = activeCategory === "all" ? collectionBirds : collectionBirds.filter((bird) => bird.category === activeCategory);
+  const visibleBirds = collectionBirds(birds, collection.id).sort(
+    (a, b) => Number(b.featured) - Number(a.featured) || b.createdAt.localeCompare(a.createdAt),
+  );
+  const filtered = activeCategory === "all" ? visibleBirds : visibleBirds.filter((bird) => bird.category === activeCategory);
   const other = collections.find((item) => item.id !== collection.id);
   const generalHref = buildWhatsAppUrl(settings.whatsappNumber, dict.whatsapp.general);
 
   const tabs = [
-    { href: localePath(locale, "/collections/" + collection.id), label: dict.collections.all, count: collectionBirds.length, active: activeCategory === "all" },
-    { href: localePath(locale, "/collections/" + collection.id) + "?category=male", label: dict.collections.male, count: collectionBirds.filter((bird) => bird.category === "male").length, active: activeCategory === "male" },
-    { href: localePath(locale, "/collections/" + collection.id) + "?category=female", label: dict.collections.female, count: collectionBirds.filter((bird) => bird.category === "female").length, active: activeCategory === "female" },
-    { href: localePath(locale, "/collections/" + collection.id) + "?category=breeder", label: dict.collections.breeder, count: collectionBirds.filter((bird) => bird.category === "breeder").length, active: activeCategory === "breeder" },
+    { href: localePath(locale, "/collections/" + collection.id), label: dict.collections.all, count: visibleBirds.length, active: activeCategory === "all" },
+    { href: localePath(locale, "/collections/" + collection.id) + "?category=male", label: dict.home.fighters, count: visibleBirds.filter((bird) => bird.category === "male").length, active: activeCategory === "male" },
+    { href: localePath(locale, "/collections/" + collection.id) + "?category=breeder", label: dict.home.breeders, count: visibleBirds.filter((bird) => bird.category === "breeder").length, active: activeCategory === "breeder" },
   ];
 
   return (
@@ -74,10 +75,10 @@ export default async function CollectionDetailPage({
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <span className="rounded-full border border-ink/10 bg-cream px-4 py-2 text-xs font-semibold text-ink/65">
-                  {collectionBirds.length} {dict.collections.birdsCount}
+                  {visibleBirds.length} {dict.collections.birdsCount}
                 </span>
                 <span className="rounded-full border border-ink/10 bg-cream px-4 py-2 text-xs font-semibold text-ink/65">
-                  {dict.collections.male} · {dict.collections.female} · {dict.collections.breeder}
+                  {dict.home.fighters} · {dict.home.breeders}
                 </span>
               </div>
             </div>

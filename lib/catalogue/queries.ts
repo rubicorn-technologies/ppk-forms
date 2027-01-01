@@ -45,6 +45,22 @@ export function sortByUpdated<T extends { updatedAt: string }>(items: T[]): T[] 
   return [...items].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
 }
 
+/**
+ * Collections showcase fighters (male birds) and breeder pairs only.
+ * Female birds are listed separately under the Female Birds category view.
+ */
+export const COLLECTION_CATEGORIES = ["male", "breeder"] as const;
+
+export function isCollectionCategory(category: string): boolean {
+  return (COLLECTION_CATEGORIES as readonly string[]).includes(category);
+}
+
+export function collectionBirds(birds: Bird[], collectionId: string): Bird[] {
+  return birds.filter(
+    (bird) => bird.collectionId === collectionId && isCollectionCategory(bird.category),
+  );
+}
+
 export function filterBirds(
   birds: Bird[],
   filters: { collectionId?: string; category?: string; featured?: boolean },

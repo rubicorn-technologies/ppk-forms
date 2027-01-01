@@ -25,7 +25,7 @@ import { WhatsAppButton } from "@/components/shared/WhatsAppButton";
 import { WhatsAppIcon, KolamMark } from "@/components/shared/icons";
 import { EmptyState } from "@/components/shared/EmptyState";
 import { getPublicCatalogue } from "@/lib/catalogue/service";
-import { lowestPrice, sortByNewest } from "@/lib/catalogue/queries";
+import { collectionBirds, lowestPrice, sortByNewest } from "@/lib/catalogue/queries";
 import { getDictionary, isLocale, localePath } from "@/lib/i18n/config";
 import { formatPrice, localized } from "@/lib/i18n/format";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -233,7 +233,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
             <div className="mt-3 grid grid-cols-2 gap-2.5 lg:grid-cols-3">
               {collections.map((collection) => {
-                const collectionBirds = birds.filter((bird) => bird.collectionId === collection.id);
+                const visibleBirds = collectionBirds(birds, collection.id);
                 const collectionHref = localePath(locale, "/collections/" + collection.id);
                 return (
                   <div
@@ -250,7 +250,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                             {localized(collection.name, locale)}
                           </span>
                           <span className="mt-0.5 block text-[11px] leading-tight text-ink/50">
-                            {collectionBirds.length} {dict.collections.birdsCount}
+                            {visibleBirds.length} {dict.collections.birdsCount}
                           </span>
                         </span>
                       </span>
@@ -335,7 +335,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
           <div className="mt-12 grid gap-6 lg:grid-cols-2">
             {collections.map((collection, index) => {
-              const count = birds.filter((bird) => bird.collectionId === collection.id).length;
+              const count = collectionBirds(birds, collection.id).length;
               return (
                 <Reveal key={collection.id} delay={index * 100}>
                   <Link
@@ -371,7 +371,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                     <div className="flex flex-1 flex-col p-6 sm:p-7">
                       <p className="text-sm leading-relaxed text-ink/60">{localized(collection.description, locale)}</p>
                       <div className="mt-5 flex flex-wrap gap-2">
-                        {[dict.collections.male, dict.collections.female, dict.collections.breeder].map((label) => (
+                        {[dict.home.fighters, dict.home.breeders].map((label) => (
                           <span key={label} className="rounded-full border border-ink/10 bg-cream px-3 py-1.5 text-[11px] font-semibold text-ink/60">
                             {label}
                           </span>
