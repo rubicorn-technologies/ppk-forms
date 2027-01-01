@@ -150,7 +150,8 @@ scripts/        smoke-test.mjs, seed-assets.mjs
 
 ### Phase 3 — Admin ERP
 - Login page + protected shell (sidebar, topbar, mobile drawer).
-- Dashboard overview: counts, collection split, availability, recent activity, recently added/modified, quick actions.
+- Dashboard overview: sales dashboard (today / this month / pending / all-time revenue, 6-month revenue chart, top selling items, recent sales), catalogue counts, collection split, availability, recent activity, recently added/modified, quick actions.
+- Sales module: record sales closed over WhatsApp/phone/in person (date, customer, item linked to catalogue, quantity, unit price, total, paid amount, payment status, payment method, notes), filter by month/status/item type, mark paid, edit, delete, CSV export.
 - Birds CRUD (create, edit, duplicate, delete, publish/unpublish, feature, preview, image manager, breeder pair links).
 - Breeders module: breeder pairs + parent relationships.
 - Eggs CRUD with mother/father links and parent preview.
@@ -159,7 +160,7 @@ scripts/        smoke-test.mjs, seed-assets.mjs
 - Collections, Categories CRUD.
 - Media library: upload, preview, copy path, delete.
 - Settings: business info, WhatsApp number, language default, social links.
-- Activity log, Backups (create/restore with confirmation).
+- Activity log, Backups (create/restore with confirmation, includes sales).
 - Toasts, confirm dialogs, loading/empty/error states, form validation messages.
 
 ### Phase 4 — Testing, polish, local run
