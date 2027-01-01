@@ -1,60 +1,46 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { ArrowLeft, Eye, EyeOff, Loader2, ShieldCheck } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { ArrowLeft, ShieldCheck } from "lucide-react";
 import { Logo } from "@/components/shared/Logo";
 
-export function LoginForm() {
-  const router = useRouter();
-  const [password, setPassword] = useState("");
-  const [show, setShow] = useState(false);
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
+const ERROR_MESSAGES: Record<string, string> = {
+  config: "Google sign-in is not configured on the server yet. Add GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET and ADMIN_EMAILS.",
+  denied: "Google sign-in was cancelled.",
+  state: "Sign-in session expired. Please try again.",
+  verify: "Google sign-in could not be verified. Please try again.",
+  exchange: "Google sign-in failed. Please try again.",
+  google: "Google sign-in failed. Please try again.",
+  not_allowed: "This Google account is not allowed to access the admin.",
+  throttled: "Too many attempts. Please try again in a few minutes.",
+};
 
-  const submit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (!password) {
-      setError("Please enter the admin password.");
-      return;
-    }
-    setLoading(true);
-    setError("");
-    try {
-      const response = await fetch("/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password }),
-      });
-      const result = (await response.json()) as {
-        ok?: boolean;
-        error?: string;
-        remainingAttempts?: number;
-        retryAfterSeconds?: number;
-      };
-      if (!response.ok) {
-        if (response.status === 429) {
-          setError("Too many attempts. Try again in " + Math.ceil((result.retryAfterSeconds ?? 60) / 60) + " minute(s).");
-        } else if (response.status === 401 && typeof result.remainingAttempts === "number") {
-          setError("Incorrect password. " + result.remainingAttempts + " attempt(s) left before a temporary lock.");
-        } else {
-          setError(result.error || "Could not sign in.");
-        }
-        setLoading(false);
-        return;
-      }
-      router.replace("/admin");
-      router.refresh();
-    } catch {
-      setError("Network error. Please try again.");
-      setLoading(false);
-    }
-  };
+function GoogleIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-4 shrink-0" aria-hidden="true">
+      <path
+        fill="#4285F4"
+        d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.54-5.17 3.54-8.87z"
+      />
+      <path
+        fill="#34A853"
+        d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.15-4.05 1.15-3.12 0-5.76-2.11-6.7-4.94H1.3v3.09A11.99 11.99 0 0 0 12 24z"
+      />
+      <path
+        fill="#FBBC05"
+        d="M5.3 14.3A7.2 7.2 0 0 1 4.92 12c0-.8.14-1.57.38-2.3V6.61H1.3A11.99 11.99 0 0 0 0 12c0 1.94.46 3.77 1.3 5.39l4-3.09z"
+      />
+      <path
+        fill="#EA4335"
+        d="M12 4.76c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.69 1.3 6.61l4 3.09C6.24 6.87 8.88 4.76 12 4.76z"
+      />
+    </svg>
+  );
+}
+
+export function LoginForm({ errorCode }: { errorCode?: string }) {
+  const error = errorCode ? ERROR_MESSAGES[errorCode] || "Could not sign in. Please try again." : "";
 
   return (
     <div className="bg-paper relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-12">
@@ -78,51 +64,29 @@ export function LoginForm() {
             </span>
             <h1 className="mt-5 font-display text-3xl font-semibold tracking-tight text-ink">Admin sign in</h1>
             <p className="mt-2 text-sm leading-relaxed text-ink/55">
-              Single super-admin access for the Palle Natu Kodi catalogue.
+              Use your Google account to manage the Palle Natu Kodi catalogue.
             </p>
           </div>
 
-          <form onSubmit={submit} className="mt-7 space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="admin-password">Password</Label>
-              <div className="relative">
-                <Input
-                  id="admin-password"
-                  type={show ? "text" : "password"}
-                  value={password}
-                  onChange={(event) => setPassword(event.target.value)}
-                  placeholder="Enter admin password"
-                  autoComplete="current-password"
-                  autoFocus
-                  className="pr-11"
-                  aria-invalid={Boolean(error)}
-                />
-                <button
-                  type="button"
-                  onClick={() => setShow((value) => !value)}
-                  aria-label={show ? "Hide password" : "Show password"}
-                  className="absolute right-2 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-full text-ink/40 transition hover:bg-ink/5 hover:text-ink"
-                >
-                  {show ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
-                </button>
-              </div>
-            </div>
+          {error && (
+            <p role="alert" className="animate-fade-in mt-6 rounded-xl border border-ink/10 bg-ink/5 px-3.5 py-2.5 text-xs font-medium leading-relaxed text-ink/75">
+              {error}
+            </p>
+          )}
 
-            {error && (
-              <p role="alert" className="animate-fade-in rounded-xl border border-ink/10 bg-ink/5 px-3.5 py-2.5 text-xs font-medium leading-relaxed text-ink/75">
-                {error}
-              </p>
-            )}
-
-            <Button type="submit" size="lg" className="w-full" disabled={loading}>
-              {loading ? <Loader2 className="size-4 animate-spin" /> : <ShieldCheck className="size-4" />}
-              {loading ? "Signing in..." : "Sign in"}
-            </Button>
+          <form action="/api/auth/google" method="get" className="mt-7">
+            <button
+              type="submit"
+              className="inline-flex h-12 w-full items-center justify-center gap-3 rounded-full border border-ink/15 bg-cream px-5 text-sm font-semibold text-ink shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:border-green/40 hover:shadow-lift active:translate-y-0"
+            >
+              <GoogleIcon />
+              Continue with Google
+            </button>
           </form>
 
           <p className="mt-5 flex items-start gap-2 text-[11px] leading-relaxed text-ink/40">
             <ShieldCheck className="mt-0.5 size-3.5 shrink-0 text-gold" />
-            Sessions expire after 8 hours. Repeated failed attempts are temporarily throttled.
+            Only the registered admin Google account can sign in. Sessions expire after 8 hours.
           </p>
         </div>
       </div>

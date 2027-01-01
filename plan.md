@@ -115,7 +115,7 @@ scripts/        smoke-test.mjs, seed-assets.mjs
 - `Activity`: id, at, actor, action, entity, entityId, summary.
 
 ### Auth & security
-- Single super admin. Password verified against `ADMIN_PASSWORD_HASH` (bcrypt) from environment.
+- Single super admin. Google OAuth only: ID token verified against Google JWKS, email must be in `ADMIN_EMAILS`.
 - Signed HMAC-SHA256 session token in an `HttpOnly`, `SameSite=Lax`, `Secure` (production) cookie; 8-hour expiry; server-side verification on every admin page and API.
 - Login throttling: 5 failed attempts per IP per 15 minutes, then 15-minute lockout.
 - Same-origin check on mutating admin requests.
@@ -132,7 +132,7 @@ scripts/        smoke-test.mjs, seed-assets.mjs
 
 ### Phase 1 — Foundation & design system
 - Scaffold Next.js (App Router) + TypeScript + Tailwind CSS v4.
-- Install local fonts, lucide-react, zod, bcryptjs, sharp, Radix primitives, sonner, clsx, tailwind-merge, class-variance-authority.
+- Install local fonts, lucide-react, zod, sharp, Radix primitives, sonner, clsx, tailwind-merge, class-variance-authority.
 - Define 4-colour tokens, typography, base animations, UI primitives.
 - Create seed SVG illustrations (rooster, hen, pair, egg, chick, kg, farm scenes) in the 4-colour block-print style.
 - Build root layout, locale layout, Header/Footer/MobileNav/LanguageSwitch, Logo, WhatsApp FAB.

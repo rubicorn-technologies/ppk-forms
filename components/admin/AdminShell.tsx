@@ -41,7 +41,7 @@ const NAV = [
   { href: "/admin/backups", label: "Backups", icon: Archive },
 ];
 
-export function AdminShell({ children }: { children: React.ReactNode }) {
+export function AdminShell({ children, email }: { children: React.ReactNode; email?: string }) {
   const pathname = usePathname() || "/admin";
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -101,6 +101,16 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       </nav>
 
       <div className="space-y-2 border-t border-cream/10 p-3">
+        {email && (
+          <div className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs text-cream/55">
+            <span className="grid size-7 shrink-0 place-items-center rounded-full bg-gold/20 text-[11px] font-bold uppercase text-gold">
+              {email.slice(0, 1)}
+            </span>
+            <span className="truncate" title={email}>
+              {email}
+            </span>
+          </div>
+        )}
         <Link
           href="/te"
           target="_blank"

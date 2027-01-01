@@ -10,6 +10,7 @@ export interface SessionPayload {
   iat: number;
   exp: number;
   jti: string;
+  email?: string;
 }
 
 function encode(input: string): string {
@@ -50,12 +51,16 @@ export function verifySessionToken(
   }
 }
 
-export function createSession(now = Math.floor(Date.now() / 1000)): { token: string; payload: SessionPayload } {
+export function createSession(
+  email?: string,
+  now = Math.floor(Date.now() / 1000),
+): { token: string; payload: SessionPayload } {
   const payload: SessionPayload = {
     sub: SESSION_SUBJECT,
     iat: now,
     exp: now + SESSION_TTL_SECONDS,
     jti: randomUUID(),
+    ...(email ? { email } : {}),
   };
   return { token: createSessionToken(payload, getSessionSecret()), payload };
 }

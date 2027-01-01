@@ -23,7 +23,6 @@
     "@radix-ui/react-slot": "^1.5.6",
     "@radix-ui/react-switch": "^1.4.8",
     "@radix-ui/react-tabs": "^1.2.8",
-    "bcryptjs": "^3.0.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.98.0",

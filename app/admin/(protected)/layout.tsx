@@ -7,5 +7,5 @@ export const dynamic = "force-dynamic";
 export default async function AdminProtectedLayout({ children }: { children: React.ReactNode }) {
   const session = await getSession();
   if (!session) redirect("/admin/login");
-  return <AdminShell>{children}</AdminShell>;
+  return <AdminShell email={session.email}>{children}</AdminShell>;
 }

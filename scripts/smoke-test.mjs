@@ -8,14 +8,46 @@
  *
  * Env:
  *   SMOKE_BASE_URL        default http://localhost:3000
- *   SMOKE_ADMIN_PASSWORD  default PalleNatu@2026 (local dev password)
- *   SMOKE_CHECK_BAD_LOGIN set to "1" to also verify a wrong password is rejected
- *                         (counts toward the 5-attempt login throttle)
+ *   SMOKE_SESSION_SECRET  defaults to SESSION_SECRET from .env.local
+ *
+ * Admin sign-in is Google OAuth only, so the smoke test mints a local session
+ * cookie with the same HMAC scheme the app uses (it reads SESSION_SECRET from
+ * .env.local). It never bypasses the server-side verification.
  */
 
+import { createHmac, randomUUID } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+
 const BASE = (process.env.SMOKE_BASE_URL || "http://localhost:3000").replace(/\/$/, "");
-const PASSWORD = process.env.SMOKE_ADMIN_PASSWORD || "PalleNatu@2026";
-const CHECK_BAD_LOGIN = process.env.SMOKE_CHECK_BAD_LOGIN === "1";
+
+function readEnvLocal() {
+  try {
+    const raw = readFileSync(resolve(process.cwd(), ".env.local"), "utf8");
+    const env = {};
+    for (const line of raw.split(/\r?\n/)) {
+      if (!line || line.startsWith("#") || !line.includes("=")) continue;
+      const index = line.indexOf("=");
+      env[line.slice(0, index).trim()] = line.slice(index + 1).trim();
+    }
+    return env;
+  } catch {
+    return {};
+  }
+}
+
+function createLocalSessionCookie() {
+  const env = readEnvLocal();
+  const secret = process.env.SMOKE_SESSION_SECRET || env.SESSION_SECRET || "";
+  if (!secret) {
+    throw new Error("SESSION_SECRET not found. Set SMOKE_SESSION_SECRET or run from the project root with .env.local.");
+  }
+  const now = Math.floor(Date.now() / 1000);
+  const payload = { sub: "super-admin", iat: now, exp: now + 3600, jti: randomUUID(), email: "smoke-test@local" };
+  const body = Buffer.from(JSON.stringify(payload), "utf8").toString("base64url");
+  const signature = createHmac("sha256", secret).update(body).digest("base64url");
+  return "pnk_session=" + body + "." + signature;
+}
 
 let passed = 0;
 let failed = 0;
@@ -53,17 +85,6 @@ async function request(path, { method = "GET", body, cookie, headers = {}, redir
     // not JSON (HTML page)
   }
   return { status: response.status, headers: response.headers, text, json };
-}
-
-function sessionCookieFrom(response) {
-  const cookies = typeof response.headers.getSetCookie === "function" ? response.headers.getSetCookie() : [];
-  for (const raw of cookies) {
-    if (raw.startsWith("pnk_session=")) {
-      const value = raw.split(";")[0];
-      if (value.length > "pnk_session=".length) return value;
-    }
-  }
-  return null;
 }
 
 const newBird = {
@@ -115,17 +136,18 @@ async function main() {
   const loginPage = await request("/admin/login");
   check("GET /admin/login renders the sign-in form", loginPage.status === 200 && loginPage.text.includes("Admin sign in"), "status " + loginPage.status);
 
-  if (CHECK_BAD_LOGIN) {
-    const bad = await request("/api/auth/login", { method: "POST", body: { password: "definitely-wrong-password" } });
-    check("wrong password is rejected with 401", bad.status === 401, "status " + bad.status);
-  }
+  const googleStart = await request("/api/auth/google");
+  const googleLocation = googleStart.headers.get("location") || "";
+  check(
+    "GET /api/auth/google redirects to Google (or reports missing config)",
+    [302, 303, 307, 308].includes(googleStart.status) &&
+      (googleLocation.includes("accounts.google.com") || googleLocation.includes("/admin/login?error=config")),
+    "status " + googleStart.status + " → " + googleLocation.slice(0, 90),
+  );
+  const passwordLogin = await request("/api/auth/login", { method: "POST", body: { password: "anything" } });
+  check("password login endpoint is removed", passwordLogin.status === 404 || passwordLogin.status === 405, "status " + passwordLogin.status);
 
-  const login = await request("/api/auth/login", { method: "POST", body: { password: PASSWORD } });
-  const cookie = sessionCookieFrom(login);
-  check("login with the admin password succeeds", login.status === 200 && login.json?.ok === true, "status " + login.status + " " + (login.json?.error || ""));
-  check("login sets the pnk_session cookie", Boolean(cookie));
-  if (!cookie) throw new Error("Cannot continue without a session cookie. Is the password correct? Set SMOKE_ADMIN_PASSWORD.");
-
+  const cookie = createLocalSessionCookie();
   const session = await request("/api/auth/session", { cookie });
   check("session endpoint reports authenticated", session.status === 200 && session.json?.authenticated === true);
 

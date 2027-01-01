@@ -14,7 +14,7 @@ npm run dev
 
 - Website: http://localhost:3000 (redirects to `/te`; switch to English with the TE/EN toggle)
 - Admin ERP: http://localhost:3000/admin/login
-- Local development password: `PalleNatu@2026` (stored only as a bcrypt hash in `.env.local`)
+- Admin sign-in: **Google OAuth only** — add `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `ADMIN_EMAILS` to `.env.local` (see "Environment" below)
 
 ```bash
 npm run test     # Vitest unit tests (43 tests)
@@ -32,7 +32,9 @@ Copy `.env.example` to `.env.local` and fill in:
 | Variable | Purpose |
 | --- | --- |
 | `STORAGE_DRIVER` | `local` (default, JSON files in `data/`) or `github` (GitHub Contents API) |
-| `ADMIN_PASSWORD_HASH` | bcrypt hash of the super-admin password. Generate with `node scripts/hash-password.mjs "your-strong-password"` and paste the printed line as-is (it escapes `$` as `\$`, which Next.js needs so it does not expand the hash as variables) |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google OAuth 2.0 Web application client (Google Cloud Console → APIs & Services → Credentials) |
+| `ADMIN_EMAILS` | Comma-separated allowlist of Google accounts allowed to sign in (single super admin) |
+| `GOOGLE_REDIRECT_URI` | Optional override; defaults to `NEXT_PUBLIC_SITE_URL` + `/api/auth/google/callback` |
 | `SESSION_SECRET` | 32+ random characters used to sign the HMAC session cookie |
 | `NEXT_PUBLIC_SITE_URL` | Public site URL used for metadata / canonical links |
 | `WHATSAPP_NUMBER` | Fallback WhatsApp number in international format, digits only |
@@ -56,7 +58,7 @@ Never commit `.env.local` — it is gitignored.
 
 ### Admin ERP (`/admin`)
 
-- Single super-admin sign-in (bcrypt + HMAC-signed `HttpOnly`, `SameSite=Lax` cookie, `Secure` in production, 8-hour expiry, login throttling after 5 failed attempts, no registration).
+- Single super-admin sign-in with **Google OAuth only** (email allowlist via `ADMIN_EMAILS`, ID token verified against Google's JWKS, HMAC-signed `HttpOnly`, `SameSite=Lax` cookie, `Secure` in production, 8-hour expiry, throttling after 5 failed attempts, no registration, no passwords).
 - **Overview** dashboard with counts, per-collection breakdown, recently added items and recent activity.
 - **Birds**, **Breeder Pairs**, **Eggs**, **Chicks**, **KG Sale**, **Collections**, **Categories** — create, edit, duplicate (products), delete with referential guards, publish/unpublish, feature/unfeature, preview on the website, search and filter.
 - **Images** — upload (converted to WebP, max 1600px, 8 MB limit), browse the media library, copy paths, delete uploads. Inside every product form: upload, pick from library, reorder, set primary, remove.
@@ -86,14 +88,14 @@ components/
 data/                  Local JSON "database" (settings, collections, categories, birds, eggs, chicks, kg-sale, activity)
 lib/
   api/                 Generic entity CRUD, validation errors, activity logging, revalidation
-  auth/                Password hashing, HMAC sessions, throttling, origin guard
+  auth/                Google OAuth, HMAC sessions, throttling, origin guard
   catalogue/           Queries, cached service layer, admin overview builder
   i18n/                Locale config, formatters, dictionaries
   storage/             Storage adapter interface + local and GitHub implementations
   validation/          Zod schemas for every entity and settings
 messages/              te.json and en.json dictionaries
 public/images/         Local 4-colour SVG illustrations (placeholders — replace via admin)
-scripts/               Asset generator, password hasher, smoke test
+scripts/               Asset generator, logo pipeline, smoke test
 tests/                 Vitest unit tests
 ```
 
@@ -119,13 +121,17 @@ The catalogue ships with realistic **seed data** and **local SVG illustrations**
 3. **Prices, stock and descriptions** — review every seeded record.
 4. **Logo** — replace `public/logo.png` with the final emblem and run `node scripts/prepare-logo.mjs` to regenerate the header mark, transparent hero logo, app icons and OG cover.
 5. **Domain** — set `NEXT_PUBLIC_SITE_URL` and update metadata if needed.
-6. **Admin password** — generate a new hash with `node scripts/hash-password.mjs "your-strong-password"` (paste the printed, `\$`-escaped line into `.env.local`) and a fresh `SESSION_SECRET` before deploying.
+6. **Admin auth (Google OAuth)** — in Google Cloud Console create an OAuth consent screen and a **Web application** OAuth client with:
+   - Authorized JavaScript origins: `http://localhost:3001` and your production URL
+   - Authorized redirect URIs: `http://localhost:3001/api/auth/google/callback` and `https://<your-domain>/api/auth/google/callback`
+
+   Then set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `ADMIN_EMAILS` (your Gmail) and a fresh `SESSION_SECRET` in `.env.local` / Vercel.
 
 ## Security notes
 
 - Admin APIs verify the signed session cookie on the server for every request; state-changing requests also check the request origin.
-- Passwords are never stored in plain text — only the bcrypt hash lives in the environment.
-- Login attempts are throttled per IP (5 failures → 15-minute lock).
+- Admin sign-in is Google OAuth only — no passwords are stored or accepted. The Google ID token is verified against Google's JWKS (signature, issuer, audience, expiry, verified email) and the email must be in `ADMIN_EMAILS`.
+- Sign-in attempts are throttled per IP (5 failures → 15-minute lock).
 - Uploaded images are validated by MIME type and size and re-encoded through sharp.
 - The admin area is excluded from search engines (`robots: noindex`).
 - `/api/health` exposes only service name, storage mode and time.

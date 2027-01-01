@@ -8,6 +8,6 @@ export async function GET() {
   if (!session) return NextResponse.json({ authenticated: false });
   return NextResponse.json({
     authenticated: true,
-    session: { sub: session.sub, iat: session.iat, exp: session.exp },
+    session: { sub: session.sub, email: session.email, iat: session.iat, exp: session.exp },
   });
 }
