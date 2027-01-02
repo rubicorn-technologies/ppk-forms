@@ -10,6 +10,8 @@ export const GOOGLE_TOKEN_ENDPOINT = "https://oauth2.googleapis.com/token";
 export const GOOGLE_CERTS_ENDPOINT = "https://www.googleapis.com/oauth2/v3/certs";
 export const OAUTH_STATE_COOKIE = "pnk_oauth_state";
 export const OAUTH_STATE_TTL_SECONDS = 10 * 60;
+export const DENIED_EMAIL_COOKIE = "pnk_denied_email";
+export const DENIED_EMAIL_TTL_SECONDS = 5 * 60;
 export const GOOGLE_ISSUERS = ["https://accounts.google.com", "accounts.google.com"];
 
 export interface GoogleConfig {

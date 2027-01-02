@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
+  DENIED_EMAIL_COOKIE,
+  DENIED_EMAIL_TTL_SECONDS,
   OAUTH_STATE_COOKIE,
   exchangeCodeForIdToken,
   getGoogleConfig,
@@ -12,8 +14,17 @@ import { checkLoginThrottle, clearLoginFailures, recordLoginFailure } from "@/li
 
 export const dynamic = "force-dynamic";
 
-function loginError(request: NextRequest, code: string): NextResponse {
+function loginError(request: NextRequest, code: string, deniedEmail?: string): NextResponse {
   const response = NextResponse.redirect(new URL("/admin/login?error=" + code, request.url));
+  if (code === "not_allowed" && deniedEmail) {
+    response.cookies.set(DENIED_EMAIL_COOKIE, deniedEmail, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      path: "/",
+      maxAge: DENIED_EMAIL_TTL_SECONDS,
+    });
+  }
   response.cookies.set(OAUTH_STATE_COOKIE, "", {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
@@ -64,7 +75,7 @@ export async function GET(request: NextRequest) {
     }
     if (!isAllowedEmail(profile.email, config.allowedEmails)) {
       recordLoginFailure(throttleKey);
-      return loginError(request, "not_allowed");
+      return loginError(request, "not_allowed", profile.email);
     }
 
     clearLoginFailures(throttleKey);
@@ -78,6 +89,13 @@ export async function GET(request: NextRequest) {
       maxAge: SESSION_TTL_SECONDS,
     });
     response.cookies.set(OAUTH_STATE_COOKIE, "", {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      path: "/",
+      maxAge: 0,
+    });
+    response.cookies.set(DENIED_EMAIL_COOKIE, "", {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",

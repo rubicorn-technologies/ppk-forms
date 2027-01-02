@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ArrowRight, LogOut, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowRight, LogOut, ShieldAlert, ShieldCheck } from "lucide-react";
 import { Logo } from "@/components/shared/Logo";
 
 const ERROR_MESSAGES: Record<string, string> = {
@@ -14,7 +14,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   verify: "Google sign-in could not be verified. Please try again.",
   exchange: "Google sign-in failed. Please try again.",
   google: "Google sign-in failed. Please try again.",
-  not_allowed: "This Google account is not allowed to access the admin. Ask the owner to add it to ADMIN_EMAILS.",
+  not_allowed: "You don't have access. Only the registered admin Google accounts can sign in.",
   throttled: "Too many attempts. Please try again in a few minutes.",
 };
 
@@ -41,7 +41,15 @@ function GoogleIcon() {
   );
 }
 
-export function LoginForm({ errorCode, sessionEmail }: { errorCode?: string; sessionEmail?: string }) {
+export function LoginForm({
+  errorCode,
+  sessionEmail,
+  deniedEmail,
+}: {
+  errorCode?: string;
+  sessionEmail?: string;
+  deniedEmail?: string;
+}) {
   const router = useRouter();
   const [signingOut, setSigningOut] = useState(false);
   const error = errorCode ? ERROR_MESSAGES[errorCode] || "Could not sign in. Please try again." : "";
@@ -106,11 +114,34 @@ export function LoginForm({ errorCode, sessionEmail }: { errorCode?: string; ses
             </div>
           )}
 
-          {error && (
-            <p role="alert" className="animate-fade-in mt-6 rounded-xl border border-ink/10 bg-ink/5 px-3.5 py-2.5 text-xs font-medium leading-relaxed text-ink/75">
-              {error}
-            </p>
-          )}
+          {error &&
+            (errorCode === "not_allowed" ? (
+              <div
+                role="alert"
+                className="animate-fade-in mt-6 rounded-xl border border-red/25 bg-red/8 px-4 py-3 text-xs leading-relaxed text-ink/75"
+              >
+                <p className="flex items-center gap-2 text-sm font-bold text-red">
+                  <ShieldAlert className="size-4 shrink-0" />
+                  You don&apos;t have access
+                </p>
+                <p className="mt-1.5">
+                  {deniedEmail ? (
+                    <>
+                      <span className="font-semibold text-ink">{deniedEmail}</span> is not a registered admin
+                      account.{" "}
+                    </>
+                  ) : null}
+                  Only the registered admin Google accounts can sign in to this admin.
+                </p>
+              </div>
+            ) : (
+              <p
+                role="alert"
+                className="animate-fade-in mt-6 rounded-xl border border-ink/10 bg-ink/5 px-3.5 py-2.5 text-xs font-medium leading-relaxed text-ink/75"
+              >
+                {error}
+              </p>
+            ))}
 
           <form action="/api/auth/google" method="get" className="mt-7">
             <button
