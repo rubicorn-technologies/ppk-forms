@@ -170,21 +170,85 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               {dict.home.eyebrow}
             </div>
 
-            <h1
-              className="animate-fade-up mt-4 font-display text-[2.35rem] font-semibold leading-[1.2] tracking-tight text-ink sm:text-5xl lg:text-[3.75rem]"
-              style={{ animationDelay: "200ms" }}
-            >
-              <span className="block">{dict.home.titleLine1}</span>
-              <span className="relative inline-block text-green">
-                <span className="absolute inset-x-[-0.12em] bottom-[0.1em] top-[0.2em] -rotate-1 rounded-xl bg-gold/30" aria-hidden="true" />
-                <span className="relative">{dict.home.titleHighlight}</span>
-                <svg className="absolute -bottom-2 left-0 h-3 w-full text-orange" viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true">
-                  <path d="M3 8.5C48 2.5 112 2 237 6.5" stroke="currentColor" strokeWidth="4" strokeLinecap="round" fill="none" />
-                </svg>
-              </span>
-              <span className="block">{dict.home.titleLine2}</span>
+            <h1 className="sr-only">
+              {dict.home.titleLine1} {dict.home.titleHighlight} {dict.home.titleLine2}
             </h1>
 
+            {/* Types — 2×3 grid: text on the left, icon on the right */}
+            <div className="animate-fade-up mt-6 w-full" style={{ animationDelay: "200ms" }}>
+              <div className="flex items-center justify-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-green">
+                {dict.home.varietiesEyebrow}
+              </div>
+
+              <div className="mt-4 grid grid-cols-2 gap-2.5 sm:gap-3">
+                {collections.map((collection) => {
+                  const visibleBirds = collectionBirds(birds, collection.id);
+                  const collectionHref = localePath(locale, "/collections/" + collection.id);
+                  return (
+                    <div
+                      key={collection.id}
+                      className="group relative flex flex-col rounded-2xl border border-ink/10 bg-cream/90 p-3 shadow-soft backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-green/25 hover:shadow-lift sm:p-4"
+                    >
+                      <Link href={collectionHref} className="flex items-center justify-between gap-2.5">
+                        <span className="min-w-0 text-left">
+                          <span className="block font-display text-[14px] font-semibold leading-snug text-ink sm:text-lg">
+                            {localized(collection.name, locale)}
+                          </span>
+                          <span className="mt-1 block text-[11px] leading-snug text-ink/50 sm:text-xs">
+                            {visibleBirds.length} {dict.collections.birdsCount}
+                          </span>
+                        </span>
+                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-green/10 text-green ring-1 ring-green/20 transition-colors duration-300 group-hover:bg-green group-hover:text-cream sm:size-11">
+                          <MapPin className="size-[18px] sm:size-5" />
+                        </span>
+                      </Link>
+
+                      <div className="mt-3 grid gap-1.5">
+                        <Link
+                          href={collectionHref + "?category=male"}
+                          className="flex items-center justify-between gap-2 rounded-xl bg-orange/10 px-2.5 py-2 text-[11px] font-bold leading-snug text-orange ring-1 ring-orange/20 transition-all duration-300 hover:bg-orange hover:text-cream active:scale-[0.98] sm:text-xs"
+                        >
+                          <span className="inline-flex items-center gap-1.5">
+                            <Mars className="size-3.5 shrink-0" />
+                            {dict.home.fighters}
+                          </span>
+                          <ArrowRight className="size-3.5 shrink-0 opacity-60" />
+                        </Link>
+                        <Link
+                          href={collectionHref + "?category=breeder"}
+                          className="flex items-center justify-between gap-2 rounded-xl bg-teal/10 px-2.5 py-2 text-[11px] font-bold leading-snug text-teal ring-1 ring-teal/20 transition-all duration-300 hover:bg-teal hover:text-cream active:scale-[0.98] sm:text-xs"
+                        >
+                          <span className="inline-flex items-center gap-1.5">
+                            <HeartHandshake className="size-3.5 shrink-0" />
+                            {dict.home.breeders}
+                          </span>
+                          <ArrowRight className="size-3.5 shrink-0 opacity-60" />
+                        </Link>
+                      </div>
+                    </div>
+                  );
+                })}
+
+                {heroTypes.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="group flex items-center justify-between gap-2.5 rounded-2xl border border-ink/10 bg-cream/90 p-3 shadow-soft backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-green/25 hover:shadow-lift active:scale-[0.98] sm:p-4"
+                  >
+                    <span className="min-w-0 text-left">
+                      <span className="block text-[13px] font-semibold leading-snug text-ink sm:text-sm">{item.label}</span>
+                      <span className="mt-1 block text-[11px] leading-snug text-ink/50 sm:text-xs">
+                        {item.count}
+                        {item.price !== null ? " · " + dict.common.from + " " + formatPrice(item.price) : ""}
+                      </span>
+                    </span>
+                    <span className={"grid size-9 shrink-0 place-items-center rounded-xl ring-1 sm:size-11 " + item.accent}>
+                      <item.icon className="size-[18px] sm:size-5" />
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
             <div
               className="animate-fade-up mt-8 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center"
               style={{ animationDelay: "280ms" }}
@@ -209,82 +273,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   <CheckCircle2 className="size-3.5 shrink-0 text-teal" />
                   {item}
                 </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Types — 2×3 grid: text on the left, icon on the right */}
-          <div className="animate-fade-up mx-auto mt-10 max-w-3xl lg:mt-14" style={{ animationDelay: "420ms" }}>
-            <div className="flex items-center justify-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-green">
-              {dict.home.varietiesEyebrow}
-            </div>
-
-            <div className="mt-4 grid grid-cols-2 gap-2.5 sm:gap-3">
-              {collections.map((collection) => {
-                const visibleBirds = collectionBirds(birds, collection.id);
-                const collectionHref = localePath(locale, "/collections/" + collection.id);
-                return (
-                  <div
-                    key={collection.id}
-                    className="group relative flex flex-col rounded-2xl border border-ink/10 bg-cream/90 p-3 shadow-soft backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-green/25 hover:shadow-lift sm:p-4"
-                  >
-                    <Link href={collectionHref} className="flex items-center justify-between gap-2.5">
-                      <span className="min-w-0 text-left">
-                        <span className="block font-display text-[14px] font-semibold leading-snug text-ink sm:text-lg">
-                          {localized(collection.name, locale)}
-                        </span>
-                        <span className="mt-1 block text-[11px] leading-snug text-ink/50 sm:text-xs">
-                          {visibleBirds.length} {dict.collections.birdsCount}
-                        </span>
-                      </span>
-                      <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-green/10 text-green ring-1 ring-green/20 transition-colors duration-300 group-hover:bg-green group-hover:text-cream sm:size-11">
-                        <MapPin className="size-[18px] sm:size-5" />
-                      </span>
-                    </Link>
-
-                    <div className="mt-3 grid gap-1.5">
-                      <Link
-                        href={collectionHref + "?category=male"}
-                        className="flex items-center justify-between gap-2 rounded-xl bg-orange/10 px-2.5 py-2 text-[11px] font-bold leading-snug text-orange ring-1 ring-orange/20 transition-all duration-300 hover:bg-orange hover:text-cream active:scale-[0.98] sm:text-xs"
-                      >
-                        <span className="inline-flex items-center gap-1.5">
-                          <Mars className="size-3.5 shrink-0" />
-                          {dict.home.fighters}
-                        </span>
-                        <ArrowRight className="size-3.5 shrink-0 opacity-60" />
-                      </Link>
-                      <Link
-                        href={collectionHref + "?category=breeder"}
-                        className="flex items-center justify-between gap-2 rounded-xl bg-teal/10 px-2.5 py-2 text-[11px] font-bold leading-snug text-teal ring-1 ring-teal/20 transition-all duration-300 hover:bg-teal hover:text-cream active:scale-[0.98] sm:text-xs"
-                      >
-                        <span className="inline-flex items-center gap-1.5">
-                          <HeartHandshake className="size-3.5 shrink-0" />
-                          {dict.home.breeders}
-                        </span>
-                        <ArrowRight className="size-3.5 shrink-0 opacity-60" />
-                      </Link>
-                    </div>
-                  </div>
-                );
-              })}
-
-              {heroTypes.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="group flex items-center justify-between gap-2.5 rounded-2xl border border-ink/10 bg-cream/90 p-3 shadow-soft backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-green/25 hover:shadow-lift active:scale-[0.98] sm:p-4"
-                >
-                  <span className="min-w-0 text-left">
-                    <span className="block text-[13px] font-semibold leading-snug text-ink sm:text-sm">{item.label}</span>
-                    <span className="mt-1 block text-[11px] leading-snug text-ink/50 sm:text-xs">
-                      {item.count}
-                      {item.price !== null ? " · " + dict.common.from + " " + formatPrice(item.price) : ""}
-                    </span>
-                  </span>
-                  <span className={"grid size-9 shrink-0 place-items-center rounded-xl ring-1 sm:size-11 " + item.accent}>
-                    <item.icon className="size-[18px] sm:size-5" />
-                  </span>
-                </Link>
               ))}
             </div>
           </div>

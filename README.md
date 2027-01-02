@@ -14,7 +14,7 @@ npm run dev
 
 - Website: http://localhost:3001 (redirects to `/te`; switch to English with the TE/EN toggle)
 - Admin ERP: http://localhost:3001/admin/login
-- Production: https://ppk-forms.vercel.app (Vercel project `ppk-forms`, GitHub repo `rubicorn-technologies/ppk-forms`)
+- Production: https://ppk-farms.vercel.app (Vercel project `ppk-farms`, GitHub repo `rubicorn-technologies/ppk-farms`)
 - Admin sign-in: **Google OAuth only** — add `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `ADMIN_EMAILS` to `.env.local` (see "Environment" below)
 
 ```bash
@@ -124,8 +124,8 @@ The catalogue ships with realistic **seed data** and **local SVG illustrations**
 4. **Logo** — replace `public/logo.png` with the final emblem and run `node scripts/prepare-logo.mjs` to regenerate the header mark, transparent hero logo, app icons and OG cover.
 5. **Domain** — set `NEXT_PUBLIC_SITE_URL` and update metadata if needed.
 6. **Admin auth (Google OAuth)** — in Google Cloud Console create an OAuth consent screen and a **Web application** OAuth client with:
-   - Authorized JavaScript origins: `http://localhost:3001` and `https://ppk-forms.vercel.app`
-   - Authorized redirect URIs: `http://localhost:3001/api/auth/google/callback` and `https://ppk-forms.vercel.app/api/auth/google/callback`
+   - Authorized JavaScript origins: `http://localhost:3001` and `https://ppk-farms.vercel.app`
+   - Authorized redirect URIs: `http://localhost:3001/api/auth/google/callback` and `https://ppk-farms.vercel.app/api/auth/google/callback`
 
    Then set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `ADMIN_EMAILS` (your Gmail) and a fresh `SESSION_SECRET` in `.env.local` / Vercel.
 
