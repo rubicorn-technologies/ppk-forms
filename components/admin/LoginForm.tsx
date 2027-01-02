@@ -1,8 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ShieldCheck } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ArrowLeft, ArrowRight, LogOut, ShieldCheck } from "lucide-react";
 import { Logo } from "@/components/shared/Logo";
 
 const ERROR_MESSAGES: Record<string, string> = {
@@ -39,8 +41,20 @@ function GoogleIcon() {
   );
 }
 
-export function LoginForm({ errorCode }: { errorCode?: string }) {
+export function LoginForm({ errorCode, sessionEmail }: { errorCode?: string; sessionEmail?: string }) {
+  const router = useRouter();
+  const [signingOut, setSigningOut] = useState(false);
   const error = errorCode ? ERROR_MESSAGES[errorCode] || "Could not sign in. Please try again." : "";
+
+  const signOut = async () => {
+    setSigningOut(true);
+    try {
+      await fetch("/api/auth/logout", { method: "POST" });
+      router.refresh();
+    } catch {
+      setSigningOut(false);
+    }
+  };
 
   return (
     <div className="bg-paper relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-12">
@@ -67,6 +81,30 @@ export function LoginForm({ errorCode }: { errorCode?: string }) {
               Use your Google account to manage the Palle Pandhem Kodi catalogue.
             </p>
           </div>
+
+          {sessionEmail && !error && (
+            <div className="mt-6 rounded-xl border border-green/15 bg-green/5 px-3.5 py-3 text-xs leading-relaxed text-ink/70">
+              <p className="font-semibold text-ink">Signed in as {sessionEmail}</p>
+              <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                <Link
+                  href="/admin"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-green px-3 py-1.5 text-[11px] font-semibold text-cream transition hover:bg-green/90"
+                >
+                  Continue to admin
+                  <ArrowRight className="size-3" />
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => void signOut()}
+                  disabled={signingOut}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-ink/15 px-3 py-1.5 text-[11px] font-semibold text-ink/70 transition hover:border-ink/30 hover:text-ink disabled:opacity-50"
+                >
+                  <LogOut className="size-3" />
+                  {signingOut ? "Signing out..." : "Sign out to switch account"}
+                </button>
+              </div>
+            </div>
+          )}
 
           {error && (
             <p role="alert" className="animate-fade-in mt-6 rounded-xl border border-ink/10 bg-ink/5 px-3.5 py-2.5 text-xs font-medium leading-relaxed text-ink/75">

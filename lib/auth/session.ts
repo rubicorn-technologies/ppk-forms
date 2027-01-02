@@ -1,5 +1,6 @@
 import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
+import { isAllowedEmail, parseAllowedEmails } from "./google";
 
 export const SESSION_COOKIE = "pnk_session";
 export const SESSION_TTL_SECONDS = 8 * 60 * 60;
@@ -74,11 +75,29 @@ export function getSessionSecret(): string {
   return "palle-pandhem-kodi-local-dev-secret-change-me";
 }
 
+/**
+ * A session is only valid while its email is still on the ADMIN_EMAILS allowlist.
+ * In production an empty allowlist denies every session; in local development an
+ * unset allowlist is tolerated so the app can run without Google credentials.
+ */
+export function isSessionAllowed(
+  email: string | undefined,
+  allowedEmails: string[],
+  isProduction = process.env.NODE_ENV === "production",
+): boolean {
+  if (allowedEmails.length === 0) return !isProduction;
+  if (!email) return false;
+  return isAllowedEmail(email, allowedEmails);
+}
+
 export async function getSession(): Promise<SessionPayload | null> {
   const store = await cookies();
   const token = store.get(SESSION_COOKIE)?.value;
   if (!token) return null;
-  return verifySessionToken(token, getSessionSecret());
+  const session = verifySessionToken(token, getSessionSecret());
+  if (!session) return null;
+  if (!isSessionAllowed(session.email, parseAllowedEmails(process.env.ADMIN_EMAILS))) return null;
+  return session;
 }
 
 export async function setSessionCookie(token: string): Promise<void> {

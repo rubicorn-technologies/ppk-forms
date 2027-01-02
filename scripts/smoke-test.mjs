@@ -43,7 +43,8 @@ function createLocalSessionCookie() {
     throw new Error("SESSION_SECRET not found. Set SMOKE_SESSION_SECRET or run from the project root with .env.local.");
   }
   const now = Math.floor(Date.now() / 1000);
-  const payload = { sub: "super-admin", iat: now, exp: now + 3600, jti: randomUUID(), email: "smoke-test@local" };
+  const allowed = (process.env.SMOKE_ADMIN_EMAIL || (env.ADMIN_EMAILS || "").split(",")[0] || "smoke-test@local").trim();
+  const payload = { sub: "super-admin", iat: now, exp: now + 3600, jti: randomUUID(), email: allowed };
   const body = Buffer.from(JSON.stringify(payload), "utf8").toString("base64url");
   const signature = createHmac("sha256", secret).update(body).digest("base64url");
   return "pnk_session=" + body + "." + signature;

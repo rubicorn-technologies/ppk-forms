@@ -1,4 +1,3 @@
-import { redirect } from "next/navigation";
 import { getSession } from "@/lib/auth/session";
 import { LoginForm } from "@/components/admin/LoginForm";
 
@@ -10,7 +9,9 @@ export default async function AdminLoginPage({
   searchParams: Promise<{ error?: string }>;
 }) {
   const session = await getSession();
-  if (session) redirect("/admin");
   const { error } = await searchParams;
-  return <LoginForm errorCode={typeof error === "string" ? error : undefined} />;
+  const errorCode = typeof error === "string" ? error : undefined;
+  // Always render the sign-in page so a signed-in admin can see who they are
+  // and switch accounts; a failed sign-in never bounces back into /admin.
+  return <LoginForm errorCode={errorCode} sessionEmail={session?.email} />;
 }

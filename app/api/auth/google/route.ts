@@ -7,6 +7,7 @@ import {
   getGoogleConfig,
 } from "@/lib/auth/google";
 import { getClientIp } from "@/lib/auth/guard";
+import { SESSION_COOKIE } from "@/lib/auth/session";
 import { checkLoginThrottle } from "@/lib/auth/throttle";
 
 export const dynamic = "force-dynamic";
@@ -30,6 +31,15 @@ export async function GET(request: NextRequest) {
     sameSite: "lax",
     path: "/",
     maxAge: OAUTH_STATE_TTL_SECONDS,
+  });
+  // Starting a new sign-in always drops the previous session so a different
+  // Google account cannot inherit admin access from the old cookie.
+  response.cookies.set(SESSION_COOKIE, "", {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+    maxAge: 0,
   });
   return response;
 }

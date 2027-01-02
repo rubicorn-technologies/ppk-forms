@@ -21,6 +21,15 @@ function loginError(request: NextRequest, code: string): NextResponse {
     path: "/",
     maxAge: 0,
   });
+  // A failed or rejected sign-in must never leave a previous admin session active,
+  // otherwise the browser keeps admin access and the error page redirects to /admin.
+  response.cookies.set(SESSION_COOKIE, "", {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+    maxAge: 0,
+  });
   return response;
 }
 

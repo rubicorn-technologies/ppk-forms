@@ -132,7 +132,7 @@ The catalogue ships with realistic **seed data** and **local SVG illustrations**
 ## Security notes
 
 - Admin APIs verify the signed session cookie on the server for every request; state-changing requests also check the request origin.
-- Admin sign-in is Google OAuth only — no passwords are stored or accepted. The Google ID token is verified against Google's JWKS (signature, issuer, audience, expiry, verified email) and the email must be in `ADMIN_EMAILS`.
+- Admin sign-in is Google OAuth only — no passwords are stored or accepted. The Google ID token is verified against Google's JWKS (signature, issuer, audience, expiry, verified email) and the email must be in `ADMIN_EMAILS`. Every request re-checks the session email against `ADMIN_EMAILS`, and starting or failing a sign-in clears any previous admin session.
 - Sign-in attempts are throttled per IP (5 failures → 15-minute lock).
 - Uploaded images are validated by MIME type and size and re-encoded through sharp.
 - The admin area is excluded from search engines (`robots: noindex`).

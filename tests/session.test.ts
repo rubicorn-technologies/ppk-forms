@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   SESSION_SUBJECT,
   createSessionToken,
+  isSessionAllowed,
   verifySessionToken,
   type SessionPayload,
 } from "@/lib/auth/session";
@@ -48,5 +49,16 @@ describe("session tokens", () => {
     expect(verifySessionToken("only-one-part", SECRET)).toBeNull();
     expect(verifySessionToken("a.b.c", SECRET)).toBeNull();
     expect(verifySessionToken("abc.def", "")).toBeNull();
+  });
+
+  it("only allows sessions whose email is on the admin allowlist", () => {
+    const allowed = ["admin@example.com", "owner@gmail.com"];
+    expect(isSessionAllowed("ADMIN@example.com", allowed, true)).toBe(true);
+    expect(isSessionAllowed("someone@example.com", allowed, true)).toBe(false);
+    expect(isSessionAllowed(undefined, allowed, true)).toBe(false);
+    expect(isSessionAllowed("", allowed, true)).toBe(false);
+    // An empty allowlist denies everyone in production, but stays usable in local dev.
+    expect(isSessionAllowed("admin@example.com", [], true)).toBe(false);
+    expect(isSessionAllowed("admin@example.com", [], false)).toBe(true);
   });
 });
